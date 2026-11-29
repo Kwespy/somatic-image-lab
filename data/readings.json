@@ -448,5 +448,15 @@
     "date": "2026-11-28",
     "error_es": "testigo",
     "error_en": "witness"
+  },
+  {
+    "number": 46,
+    "slug": "046-jonathan-crary-techniques-of-the-observer",
+    "author": "Jonathan Crary",
+    "title_es": "Técnicas del observador",
+    "title_en": "Techniques of the Observer",
+    "date": "2026-11-29",
+    "error_es": "coreografía",
+    "error_en": "choreography"
   }
 ]
