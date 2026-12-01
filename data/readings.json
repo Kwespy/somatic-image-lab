@@ -488,5 +488,15 @@
     "date": "2026-12-01",
     "error_es": "reunión",
     "error_en": "meeting"
+  },
+  {
+    "number": 50,
+    "slug": "050-shoshana-zuboff-the-age-of-surveillance-capitalism",
+    "author": "Shoshana Zuboff",
+    "title_es": "La edad del capitalismo de vigilancia",
+    "title_en": "The Age of Surveillance Capitalism",
+    "date": "2026-12-01",
+    "error_es": "recibo",
+    "error_en": "receipt"
   }
 ]
