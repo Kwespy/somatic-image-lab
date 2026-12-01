@@ -478,5 +478,15 @@
     "date": "2026-12-01",
     "error_es": "rúbrica",
     "error_en": "rubric"
+  },
+  {
+    "number": 49,
+    "slug": "049-tarleton-gillespie-custodians-of-the-internet",
+    "author": "Tarleton Gillespie",
+    "title_es": "Los custodios de internet",
+    "title_en": "Custodians of the Internet",
+    "date": "2026-12-01",
+    "error_es": "acta",
+    "error_en": "minutes"
   }
 ]
