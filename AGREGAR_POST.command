@@ -1,5 +1,5 @@
 #!/bin/bash
-SITE="/Users/kwy/Library/Mobile Documents/com~apple~CloudDocs/TSIL_PUBLISH"
+SITE="$(cd "$(dirname "$0")" && pwd)"
 cd "$SITE" || exit 1
 
 ZIPS=()

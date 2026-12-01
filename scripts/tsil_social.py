@@ -32,6 +32,14 @@ def extract_class_lang(page, cls, lang):
     return strip_tags(m.group('body')) if m else ''
 
 
+def extract_first_class_lang(page, classes, lang):
+    for cls in classes:
+        value = extract_class_lang(page, cls, lang)
+        if value:
+            return value
+    return ''
+
+
 def split_title(title):
     title = (title or '').strip()
     if ':' in title:
@@ -88,14 +96,26 @@ def concepts_for(band, error_word, lang):
 
 
 def reading_data(item, page):
-    band = {lang: extract_class_lang(page, 'text', lang) for lang in ('es', 'en')}
-    err_ctx = {lang: extract_class_lang(page, 'error-context', lang) for lang in ('es', 'en')}
-    err_word = {
-        'es': extract_class_lang(page, 'error-word', 'es') or item.get('error_es', ''),
-        'en': extract_class_lang(page, 'error-word', 'en') or item.get('error_en', ''),
+    band = {
+        lang: extract_first_class_lang(page, ('text', 'band', 'motion'), lang)
+        for lang in ('es', 'en')
     }
-    lead = {lang: extract_class_lang(page, 'article-lead', lang) for lang in ('es', 'en')}
-    ante = {lang: extract_class_lang(page, 'article-ante', lang) for lang in ('es', 'en')}
+    err_ctx = {
+        lang: extract_first_class_lang(page, ('error-context', 'context'), lang)
+        for lang in ('es', 'en')
+    }
+    err_word = {
+        'es': extract_first_class_lang(page, ('error-word', 'word'), 'es') or item.get('error_es', ''),
+        'en': extract_first_class_lang(page, ('error-word', 'word'), 'en') or item.get('error_en', ''),
+    }
+    lead = {
+        lang: extract_first_class_lang(page, ('article-lead', 'lead'), lang)
+        for lang in ('es', 'en')
+    }
+    ante = {
+        lang: extract_first_class_lang(page, ('article-ante', 'ante'), lang)
+        for lang in ('es', 'en')
+    }
     desc = {lang: short_description(lead[lang]) for lang in ('es', 'en')}
     titles = {'es': item['title_es'], 'en': item['title_en']}
     parts, concepts = {}, {}
@@ -220,6 +240,25 @@ def remove_old(page):
 
 def patch_html(page, d):
     page = remove_old(page)
+    html_tag = re.search(r'<html\b[^>]*>', page, flags=re.I)
+    if html_tag:
+        tag = html_tag.group(0)
+        if re.search(r'\slang=["\'][^"\']*["\']', tag, flags=re.I):
+            tag = re.sub(r'(\s)lang=["\'][^"\']*["\']', r'\1lang="en"', tag, count=1, flags=re.I)
+        else:
+            tag = tag[:-1] + ' lang="en">'
+        if re.search(r'\sdata-lang=["\'][^"\']*["\']', tag, flags=re.I):
+            tag = re.sub(r'(\s)data-lang=["\'][^"\']*["\']', r'\1data-lang="en"', tag, count=1, flags=re.I)
+        else:
+            tag = tag[:-1] + ' data-lang="en">'
+        page = page[:html_tag.start()] + tag + page[html_tag.end():]
+    page = re.sub(
+        r'<title>.*?</title>',
+        '<title>' + esc(d['title']['en'] + ' — ' + d['author'] + ' | The Somatic Image Lab') + '</title>',
+        page,
+        count=1,
+        flags=re.I | re.S,
+    )
     page = page.replace('<span>KWY-A⁰¹RTBORG</span>', '<span class="tsil-secret-story">KWY-A⁰¹RTBORG</span>')
     if '</head>' in page:
         page = page.replace('</head>', meta_block(d) + '\n' + SOCIAL_CSS + '\n</head>', 1)

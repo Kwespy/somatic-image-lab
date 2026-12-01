@@ -2,6 +2,7 @@
 from pathlib import Path
 from datetime import datetime, timezone
 import zipfile,tempfile,shutil,json,sys,re,subprocess,html
+from urllib.parse import urlsplit, urlunsplit
 from tsil_social import apply_social_to_reading
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -102,6 +103,30 @@ def slugify(s):
     s=s.translate(str.maketrans("áéíóúüñÁÉÍÓÚÜÑ","aeiouunAEIOUUN")).lower().strip()
     return re.sub(r"-+","-",re.sub(r"[^a-z0-9]+","-",s)).strip("-")
 
+
+def normalize_internal_index_links(page):
+    """Use clean directory URLs in anchors while keeping index.html on disk."""
+    def replace(match):
+        prefix, quote, href = match.groups()
+        parsed = urlsplit(href)
+        if parsed.scheme and parsed.scheme not in ("http", "https"):
+            return match.group(0)
+        if parsed.netloc and parsed.netloc != urlsplit(DOMAIN).netloc:
+            return match.group(0)
+        path = parsed.path
+        if not path.endswith("index.html"):
+            return match.group(0)
+        clean_path = path[:-len("index.html")] or "./"
+        clean = urlunsplit((parsed.scheme, parsed.netloc, clean_path, parsed.query, parsed.fragment))
+        return prefix + quote + clean + quote
+
+    return re.sub(
+        r'(<a\b[^>]*\bhref\s*=\s*)(["\'])([^"\']+)\2',
+        replace,
+        page,
+        flags=re.I,
+    )
+
 def unpack(src):
     p=Path(src).expanduser().resolve()
     if not p.exists(): die("ERROR: no encuentro "+str(p))
@@ -115,7 +140,7 @@ def unpack(src):
 
 def render_card(it):
     n=f'{int(it["number"]):03d}'
-    return f"""<a class="post-card" href="../readings/{html.escape(it["slug"])}/index.html">
+    return f"""<a class="post-card" href="../readings/{html.escape(it["slug"])}/">
   <div class="post-number">{n}</div>
   <div>
     <h2 class="post-title" data-copy="es">{html.escape(it["title_es"])}</h2>
@@ -154,7 +179,7 @@ def update_home(items):
 </div>
 """
     s=s.replace("<!-- POSTS_START -->",rb+"\n<!-- POSTS_START -->",1)
-    HOME.write_text(s,encoding="utf-8")
+    HOME.write_text(normalize_internal_index_links(s),encoding="utf-8")
 
 def strip_tags(s):
     return re.sub(r'<[^>]+>','',s).strip()
@@ -233,7 +258,7 @@ def ensure_error_machine_intro(page):
 
 def carry_section(own_es,own_en,prev,nxt,prev_es,prev_en):
     if prev:
-        left=f"""<a class="prev" href="../{html.escape(prev["slug"])}/index.html">
+        left=f"""<a class="prev" href="../{html.escape(prev["slug"])}/">
   <div>
     <div class="nav-label" data-copy="es">← viene de {int(prev["number"]):03d} · {html.escape(prev["author"])}</div>
     <div class="nav-label" data-copy="en">← comes from {int(prev["number"]):03d} · {html.escape(prev["author"])}</div>
@@ -252,7 +277,7 @@ def carry_section(own_es,own_en,prev,nxt,prev_es,prev_en):
 </div>"""
 
     if nxt:
-        right=f"""<a class="next" href="../{html.escape(nxt["slug"])}/index.html">
+        right=f"""<a class="next" href="../{html.escape(nxt["slug"])}/">
   <div>
     <div class="nav-label" data-copy="es">va hacia {int(nxt["number"]):03d} · {html.escape(nxt["author"])} →</div>
     <div class="nav-label" data-copy="en">goes to {int(nxt["number"]):03d} · {html.escape(nxt["author"])} →</div>
@@ -317,7 +342,7 @@ def rebuild_carry_flow(items):
             page=re.sub(pattern,new,page,count=1,flags=re.I|re.S)
         else:
             print("AVISO: no encontré sección ARRASTRE en",it["slug"])
-        p.write_text(page,encoding="utf-8")
+        p.write_text(normalize_internal_index_links(page),encoding="utf-8")
 
 def _applescript_escape(s):
     return str(s).replace("\\","\\\\").replace('"','\\"').replace("\n","\\n")
@@ -348,22 +373,42 @@ def update_sitemap(items=None):
     reading is included automatically when the normal publish workflow runs.
     Backups and local preview folders are intentionally excluded.
     """
+    items = items or json.loads(DATA.read_text(encoding="utf-8"))
+    public_paths = [ROOT / "index.html", HOME, ROOT / "residencia" / "index.html"]
+    public_paths.extend(
+        READINGS / item["slug"] / "index.html"
+        for item in sorted(items, key=lambda value: int(value["number"]))
+    )
+
     urls=[]
-    for html_path in sorted(ROOT.rglob("index.html")):
-        relative=html_path.relative_to(ROOT)
-        if any(part.startswith(".") or part.startswith("_") or
-               part.startswith("BACKUP") or part == "preview"
-               for part in relative.parts):
+    for html_path in public_paths:
+        if not html_path.exists():
             continue
+        relative=html_path.relative_to(ROOT)
         if relative.parent == Path("."):
             url=DOMAIN+"/"
         else:
             url=DOMAIN+"/"+relative.parent.as_posix()+"/"
-        urls.append((url,html_path.stat().st_mtime))
+        status=subprocess.run(
+            ["git", "status", "--porcelain", "--", relative.as_posix()],
+            cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        )
+        if status.returncode == 0 and status.stdout.strip():
+            modified=datetime.now(timezone.utc).date().isoformat()
+        else:
+            history=subprocess.run(
+                ["git", "log", "-1", "--format=%cs", "--", relative.as_posix()],
+                cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            )
+            modified=history.stdout.strip()
+            if not modified:
+                modified=datetime.fromtimestamp(
+                    html_path.stat().st_mtime, tz=timezone.utc
+                ).date().isoformat()
+        urls.append((url,modified))
 
     lines=[]
-    for url,mtime in urls:
-        modified=datetime.fromtimestamp(mtime,tz=timezone.utc).date().isoformat()
+    for url,modified in urls:
         lines.append(
             "  <url>\n"
             f"    <loc>{url}</loc>\n"
@@ -469,7 +514,7 @@ def main():
                 dest=READINGS/slug
                 dest.mkdir(parents=True,exist_ok=True)
 
-                page=ensure_error_machine_intro(hp.read_text(encoding="utf-8"))
+                page=normalize_internal_index_links(ensure_error_machine_intro(hp.read_text(encoding="utf-8")))
                 page=re.sub(r'(lectura / )\d+',r'\g<1>'+f'{num:03d}',page)
                 page=re.sub(r'(reading / )\d+',r'\g<1>'+f'{num:03d}',page)
                 (dest/"index.html").write_text(page,encoding="utf-8")
@@ -492,7 +537,7 @@ def main():
                 dest=READINGS/slug
                 dest.mkdir(parents=True,exist_ok=True)
 
-                page=ensure_error_machine_intro(hp.read_text(encoding="utf-8"))
+                page=normalize_internal_index_links(ensure_error_machine_intro(hp.read_text(encoding="utf-8")))
                 page=re.sub(r'(lectura / )\d+',r'\g<1>'+f'{num:03d}',page)
                 page=re.sub(r'(reading / )\d+',r'\g<1>'+f'{num:03d}',page)
                 (dest/"index.html").write_text(page,encoding="utf-8")
@@ -533,15 +578,6 @@ def main():
         )
         update_home(items)
         rebuild_carry_flow(items)
-        update_sitemap(items)
-
-        # Do not claim success if a new reading is missing from the public list,
-        # the sitemap, or the link from the preceding reading.
-        check_script=ROOT/"scripts"/"verify_reading_publish.py"
-        for number in sorted({int(a["number"]) for a in actions}):
-            result=subprocess.run([sys.executable,str(check_script),str(number)],cwd=ROOT)
-            if result.returncode:
-                die(f"ERROR: el paquete del reading {number:03d} quedó incompleto.")
 
         # Story + metadata + social images for created/updated posts.
         action_numbers={int(a["number"]) for a in actions}
@@ -549,6 +585,18 @@ def main():
             if int(it["number"]) in action_numbers:
                 print(f'SOCIAL {int(it["number"]):03d} ...')
                 apply_social_to_reading(ROOT,it,generate=False)
+
+        # Metadata changes are part of the HTML update, so generate lastmod
+        # only after the final reading files have been written.
+        update_sitemap(items)
+
+        # Do not claim success if a new reading is missing from the public list,
+        # the sitemap, metadata, or the link from the preceding reading.
+        check_script=ROOT/"scripts"/"verify_reading_publish.py"
+        for number in sorted({int(a["number"]) for a in actions}):
+            result=subprocess.run([sys.executable,str(check_script),str(number)],cwd=ROOT)
+            if result.returncode:
+                die(f"ERROR: el paquete del reading {number:03d} quedó incompleto.")
 
         # Publication is a separate, explicit step after local review.
 

@@ -7,7 +7,7 @@
 # (y recursos si los hay) dentro de la carpeta _proximo_reading/.
 
 set -e
-SITE="/Users/kwy/Library/Mobile Documents/com~apple~CloudDocs/TSIL_PUBLISH"
+SITE="$(cd "$(dirname "$0")" && pwd)"
 STAGING="$SITE/_proximo_reading"
 cd "$SITE" || exit 1
 
