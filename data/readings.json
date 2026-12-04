@@ -498,5 +498,15 @@
     "date": "2026-12-01",
     "error_es": "boleta",
     "error_en": "receipt"
+  },
+  {
+    "number": 51,
+    "slug": "051-safiya-umoja-noble-algorithms-of-oppression",
+    "author": "Safiya Umoja Noble",
+    "date": "2026-12-02",
+    "title_es": "Algoritmos de opresión",
+    "title_en": "Algorithms of Oppression",
+    "error_es": "turno",
+    "error_en": "turn"
   }
 ]
