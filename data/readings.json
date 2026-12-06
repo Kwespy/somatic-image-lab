@@ -508,5 +508,15 @@
     "title_en": "Algorithms of Oppression",
     "error_es": "turno",
     "error_en": "turn"
+  },
+  {
+    "number": 52,
+    "slug": "052-kate-crawford-atlas-of-ai",
+    "author": "Kate Crawford",
+    "date": "2026-12-06",
+    "title_es": "Atlas de la inteligencia artificial",
+    "title_en": "Atlas of AI",
+    "error_es": "aduana",
+    "error_en": "customs"
   }
 ]
