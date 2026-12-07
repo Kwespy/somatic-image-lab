@@ -6,24 +6,29 @@ const questionBlock = document.getElementById('question');
 const questionAuthor = document.getElementById('question-author');
 const questionBook = document.getElementById('question-book');
 const questionPrompt = document.getElementById('question-prompt');
-let lastQuestion = -1;
+const orderedQuestions=questions.slice().sort((a,b)=>Number(b.id)-Number(a.id));
+const questionStorageKey='tsil-home-last-reading';
+let questionIndex=0;
+try {
+  const previousId=localStorage.getItem(questionStorageKey);
+  const previousIndex=orderedQuestions.findIndex(reading=>reading.id===previousId);
+  if(previousIndex>=0)questionIndex=(previousIndex+1)%orderedQuestions.length;
+} catch {}
 function showQuestion() {
-  let index = Math.floor(Math.random()*questions.length);
-  if (index === lastQuestion) index = (index+1+Math.floor(Math.random()*(questions.length-1)))%questions.length;
-  lastQuestion = index;
-  const reading = questions[index];
+  const reading=orderedQuestions[questionIndex];
   questionAuthor.textContent = reading.author;
   questionBook.textContent = reading.book;
   questionPrompt.textContent = reading.question;
   questionLink.href = '/readings/' + reading.slug + '/';
   questionLink.setAttribute('aria-label', reading.author + ', ' + reading.book + '. ' + reading.question + ' — leer el reading ' + reading.id);
   questionBlock.classList.toggle('long', reading.question.length > 95);
+  try {localStorage.setItem(questionStorageKey,reading.id);} catch {}
+  questionIndex=(questionIndex+1)%orderedQuestions.length;
 }
 document.getElementById('another-question').addEventListener('click',showQuestion);
 showQuestion();
 
 const visual = document.getElementById('visual');
-const tiltButton = document.getElementById('tilt');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try {
