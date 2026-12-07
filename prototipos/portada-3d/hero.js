@@ -184,12 +184,12 @@ if (renderer) {
     ctx.fillStyle='rgb(154,154,154)';
     ctx.beginPath();
     ctx.moveTo(.39*side,.84*side);
-    ctx.bezierCurveTo(.36*side,.77*side,.36*side,.48*side,.38*side,.39*side);
-    ctx.bezierCurveTo(.39*side,.34*side,.42*side,.33*side,.43*side,.31*side);
-    ctx.ellipse(.50*side,.30*side,.135*side,.115*side,0,0,Math.PI*2);
-    ctx.bezierCurveTo(.60*side,.33*side,.63*side,.36*side,.63*side,.42*side);
+    ctx.bezierCurveTo(.37*side,.75*side,.36*side,.51*side,.37*side,.42*side);
+    ctx.bezierCurveTo(.38*side,.36*side,.42*side,.34*side,.50*side,.34*side);
+    ctx.bezierCurveTo(.59*side,.34*side,.63*side,.38*side,.63*side,.43*side);
     ctx.bezierCurveTo(.64*side,.54*side,.63*side,.77*side,.61*side,.84*side);
     ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.ellipse(.50*side,.29*side,.13*side,.115*side,0,0,Math.PI*2);ctx.fill();
     ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='rgb(154,154,154)';ctx.lineWidth=.085*side;
     ctx.beginPath();ctx.moveTo(.40*side,.42*side);ctx.bezierCurveTo(.36*side,.33*side,.34*side,.24*side,.32*side,.14*side);ctx.stroke();
     ctx.beginPath();ctx.moveTo(.61*side,.42*side);ctx.bezierCurveTo(.66*side,.32*side,.69*side,.23*side,.69*side,.14*side);ctx.stroke();

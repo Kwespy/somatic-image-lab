@@ -16,7 +16,7 @@
   let baseBounds=visual.getBoundingClientRect();
   const depthPlanes=document.createElement('div');
   depthPlanes.className='depth-planes';
-  depthPlanes.style.cssText='position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible';
+  depthPlanes.style.cssText='position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden';
   visual.append(depthPlanes);
   const surfaces=['background','figure','crowd'].map(name=>{
     const canvas=document.createElement('canvas');
@@ -29,12 +29,12 @@
   function figureMask(ctx,w,h){
     ctx.fillStyle='#fff';ctx.strokeStyle='#fff';ctx.lineCap='round';ctx.lineJoin='round';
     ctx.beginPath();ctx.moveTo(.39*w,.84*h);
-    ctx.bezierCurveTo(.36*w,.77*h,.36*w,.48*h,.38*w,.39*h);
-    ctx.bezierCurveTo(.39*w,.34*h,.42*w,.33*h,.43*w,.31*h);
-    ctx.ellipse(.50*w,.30*h,.135*w,.115*h,0,0,Math.PI*2);
-    ctx.bezierCurveTo(.60*w,.33*h,.63*w,.36*h,.63*w,.42*h);
-    ctx.bezierCurveTo(.64*w,.54*h,.63*w,.77*h,.61*w,.84*h);ctx.closePath();ctx.fill();
-    ctx.beginPath();ctx.moveTo(.40*w,.42*h);ctx.bezierCurveTo(.36*w,.33*h,.34*w,.24*h,.32*w,.14*h);
+    ctx.bezierCurveTo(.37*w,.75*h,.36*w,.51*h,.37*w,.42*h);
+    ctx.bezierCurveTo(.38*w,.36*h,.42*w,.34*h,.50*w,.34*h);
+    ctx.bezierCurveTo(.59*w,.34*h,.63*w,.38*h,.63*w,.43*h);
+    ctx.bezierCurveTo(.64*w,.55*h,.63*w,.77*h,.61*w,.84*h);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.ellipse(.50*w,.29*h,.13*w,.115*h,0,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.moveTo(.40*w,.42*h);ctx.bezierCurveTo(.36*w,.33*h,.34*w,.23*h,.32*w,.14*h);
     ctx.moveTo(.61*w,.42*h);ctx.bezierCurveTo(.66*w,.32*h,.69*w,.23*h,.69*w,.14*h);
     ctx.lineWidth=.085*w;ctx.stroke();
     ctx.beginPath();ctx.ellipse(.32*w,.105*h,.05*w,.075*h,-.15,0,Math.PI*2);
@@ -83,8 +83,8 @@
     layer.style.transform=`translate3d(${x}px,${y}px,0)`;
     const intensity=Math.min(1,Math.hypot(depthCurrentX,depthCurrentY));
     for(const {name,canvas} of surfaces){
-      const factor=name==='background'?.18:name==='figure'?1.0:1.65;
-      const expansion=name==='background'?.025:name==='figure'?.11:.18;
+      const factor=name==='background'?.18:name==='figure'?.75:1.3;
+      const expansion=name==='background'?.025:name==='figure'?.08:.15;
       canvas.style.transform=`translate3d(${x*factor}px,${y*factor}px,0) scale(${1+intensity*expansion})`;
     }
     if(Math.abs(depthX-depthCurrentX)+Math.abs(depthY-depthCurrentY)>.004)depthFrame=requestAnimationFrame(animateDepth);
