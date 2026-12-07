@@ -215,6 +215,8 @@ if (renderer) {
     stack.rotation.x=-currentY*.045;
     stack.position.x=currentX*size*.012;
     stack.position.y=-currentY*size*.012;
+    renderer.domElement.style.transformOrigin='center';
+    renderer.domElement.style.transform=`translate3d(${currentX*28}px,${-currentY*28}px,0) scale(1.08)`;
     if (meshes[3]) meshes[3].rotation.z=.14+currentX*.075;
     renderer.render(scene,camera);
   }

@@ -28,6 +28,19 @@
     });
   }
 
+  function moveDepth(x,y){
+    depthX=x;depthY=y;
+    if(visual.classList.contains('ready')){
+      const canvas=visual.querySelector('canvas');
+      if(canvas){
+        canvas.style.transformOrigin='center';
+        canvas.style.transform=`translate3d(${x*28}px,${y*28}px,0) scale(1.08)`;
+        return;
+      }
+    }
+    image.style.transform=`translate(calc(-50% + ${x*28}px),calc(-50% + ${y*28}px)) scale(1.06)`;
+  }
+
   pieces.forEach((piece,i)=>{
     piece.panel=document.createElement('div');
     piece.panel.setAttribute('aria-hidden','true');
@@ -45,13 +58,11 @@
 
   addEventListener('pointermove',event=>{
     if(event.pointerType==='touch')return;
-    depthX=(event.clientX/innerWidth-.5)*2;
-    depthY=(event.clientY/innerHeight-.5)*2;
-    visual.style.transform=`translate3d(${depthX*10}px,${depthY*10}px,0)`;
+    moveDepth((event.clientX/innerWidth-.5)*2,(event.clientY/innerHeight-.5)*2);
   },{passive:true});
   addEventListener('pointerout',event=>{
     if(event.relatedTarget)return;
-    visual.style.transform='translate3d(0,0,0)';
+    moveDepth(0,0);
   });
   addEventListener('resize',draw,{passive:true});
   if(image.complete)draw();else image.addEventListener('load',draw,{once:true});
