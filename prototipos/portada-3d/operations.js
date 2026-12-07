@@ -12,7 +12,22 @@
     {number:'03',name:'multitud',crop:[.04,.68,.44,.27],dx:-.16,dy:.12}
   ];
   let active=-1;
-  let depthX=0,depthY=0;
+  let depthX=0,depthY=0,depthCurrentX=0,depthCurrentY=0,depthFrame=0;
+  let baseBounds=visual.getBoundingClientRect();
+
+  function setDepth(x,y){
+    depthX=Math.max(-1,Math.min(1,x));
+    depthY=Math.max(-1,Math.min(1,y));
+    if(!depthFrame)depthFrame=requestAnimationFrame(animateDepth);
+  }
+  function animateDepth(){
+    depthFrame=0;
+    depthCurrentX+=(depthX-depthCurrentX)*.18;
+    depthCurrentY+=(depthY-depthCurrentY)*.18;
+    visual.style.setProperty('--depth-x',`${depthCurrentX*42}px`);
+    visual.style.setProperty('--depth-y',`${-depthCurrentY*42}px`);
+    if(Math.abs(depthX-depthCurrentX)+Math.abs(depthY-depthCurrentY)>.004)depthFrame=requestAnimationFrame(animateDepth);
+  }
 
   function draw(){
     const box=image.getBoundingClientRect();
@@ -56,14 +71,34 @@
     piece.marker.addEventListener('click',()=>{active=active===i?-1:i;draw()});
   });
 
-  addEventListener('pointermove',event=>{
+  visual.addEventListener('pointermove',event=>{
     if(event.pointerType==='touch')return;
-    moveDepth((event.clientX/innerWidth-.5)*2,(event.clientY/innerHeight-.5)*2);
+    setDepth((event.clientX-baseBounds.left)/baseBounds.width*2-1,(event.clientY-baseBounds.top)/baseBounds.height*2-1);
   },{passive:true});
   addEventListener('pointerout',event=>{
     if(event.relatedTarget)return;
-    moveDepth(0,0);
+    setDepth(0,0);
   });
-  addEventListener('resize',draw,{passive:true});
+  addEventListener('resize',()=>{baseBounds=visual.getBoundingClientRect();draw();},{passive:true});
   if(image.complete)draw();else image.addEventListener('load',draw,{once:true});
+
+  const tilt=document.getElementById('tilt');
+  if(tilt&&'DeviceOrientationEvent'in window&&matchMedia('(pointer:coarse)').matches){
+    tilt.classList.add('available');
+    let neutral=null,started=false;
+    const orientation=event=>{
+      if(!Number.isFinite(event.gamma)||!Number.isFinite(event.beta))return;
+      if(!neutral)neutral={gamma:event.gamma,beta:event.beta};
+      setDepth((event.gamma-neutral.gamma)/17,(event.beta-neutral.beta)/17);
+      tilt.textContent='Inclinación activa';
+    };
+    tilt.addEventListener('click',async()=>{
+      if(started)return;
+      try{
+        if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted')throw new Error('Permission not granted');
+        addEventListener('deviceorientation',orientation,{passive:true});
+        started=true;tilt.textContent='Mueve el móvil ↗';
+      }catch(error){tilt.textContent='Usa el dedo ↗';}
+    });
+  }
 })();

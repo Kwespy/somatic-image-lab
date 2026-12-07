@@ -90,8 +90,9 @@ if (renderer) {
   let selected=-1;
 
   function pointerMove(clientX,clientY) {
-    targetX=THREE.MathUtils.clamp((clientX/innerWidth-.5)*2,-1,1);
-    targetY=THREE.MathUtils.clamp((clientY/innerHeight-.5)*2,-1,1);
+    const rect=visual.getBoundingClientRect();
+    targetX=THREE.MathUtils.clamp(((clientX-rect.left)/rect.width-.5)*2,-1,1);
+    targetY=THREE.MathUtils.clamp(((clientY-rect.top)/rect.height-.5)*2,-1,1);
     if (imageReady) schedule();
   }
 
@@ -215,8 +216,6 @@ if (renderer) {
     stack.rotation.x=-currentY*.045;
     stack.position.x=currentX*size*.012;
     stack.position.y=-currentY*size*.012;
-    renderer.domElement.style.transformOrigin='center';
-    renderer.domElement.style.transform=`translate3d(${currentX*28}px,${-currentY*28}px,0) scale(1.08)`;
     if (meshes[3]) meshes[3].rotation.z=.14+currentX*.075;
     renderer.render(scene,camera);
   }
@@ -248,11 +247,6 @@ if (renderer) {
     imageReady=true;resize();visual.classList.add('ready');
   },undefined,()=>{/* Keep the still photograph on load failure. */});
 
-  function move(clientX,clientY) {
-    targetX=THREE.MathUtils.clamp((clientX/innerWidth-.5)*2,-1,1);
-    targetY=THREE.MathUtils.clamp((clientY/innerHeight-.5)*2,-1,1);
-    if (imageReady) schedule();
-  }
   visual.addEventListener('pointermove',event=>pointerMove(event.clientX,event.clientY),{passive:true});
   visual.addEventListener('pointerdown',event=>pointerMove(event.clientX,event.clientY),{passive:true});
   addEventListener('pointerout',event=>{
@@ -260,33 +254,5 @@ if (renderer) {
     targetX=targetY=0;if (imageReady) schedule();
   });
   addEventListener('resize',()=>{if (imageReady) resize();},{passive:true});
-  if ('DeviceOrientationEvent' in window && matchMedia('(pointer:coarse)').matches) {
-    tiltButton.classList.add('available');
-    let neutral=null,seen=false,started=false;
-    const orientation=event=>{
-      if (!Number.isFinite(event.gamma) || !Number.isFinite(event.beta)) return;
-      if (!neutral) neutral={gamma:event.gamma,beta:event.beta};
-      const deltaX=event.gamma-neutral.gamma;
-      const deltaY=event.beta-neutral.beta;
-      targetX=THREE.MathUtils.clamp(deltaX/23,-1,1);
-      targetY=THREE.MathUtils.clamp(deltaY/23,-1,1);
-      if (imageReady) schedule();
-      if (!seen) {seen=true;tiltButton.textContent='Inclinación activa';}
-    };
-    tiltButton.addEventListener('click',async()=>{
-      if (started) return;
-      try {
-        if (typeof DeviceOrientationEvent.requestPermission==='function') {
-          const permission=await DeviceOrientationEvent.requestPermission();
-          if (permission!=='granted') throw new Error('Permission not granted');
-        }
-        addEventListener('deviceorientation',orientation,{passive:true});
-        started=true;
-        tiltButton.textContent='Mueve el móvil ↗';
-      } catch(error) {
-        tiltButton.textContent='Usa el dedo ↗';
-      }
-    });
-  }
 }
 
