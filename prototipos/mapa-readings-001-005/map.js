@@ -4,7 +4,7 @@ const copy = {
   es: {
     prototype:'prototipo / 001–005', title:'Una imagen, cinco preguntas', info:'Sobre la fotografía',
     hint:'Cinco maneras de mirar', field:'Santiago de Chile / 2019',
-    follow:'Seguir esta pregunta', local:'Prueba local · no publicada',
+    follow:'Seguir esta pregunta', local:'Prototipo en revisión',
     credit:'Foto: SRiffo, Plaza de la Dignidad, 13.12.2019. Recortes y capas: intervenciones de TSIL, no fotografías adicionales. Adaptaciones de la imagen bajo CC BY-SA 4.0.',
     source:'Fuente y licencia ↗', read:'Leer el reading ↗',
     original:'Ver original', return:'Volver a la lectura', move:'Arrastra sobre la foto para mover el encuadre',
@@ -13,7 +13,7 @@ const copy = {
   en: {
     prototype:'prototype / 001–005', title:'One image, five questions', info:'About the photograph',
     hint:'Five ways of looking', field:'Santiago, Chile / 2019',
-    follow:'Follow this question', local:'Local test · unpublished',
+    follow:'Follow this question', local:'Prototype for review',
     credit:'Photo: SRiffo, Plaza de la Dignidad, 13 Dec 2019. Crops and layers are TSIL interventions, not additional photographs. Image adaptations under CC BY-SA 4.0.',
     source:'Source and license ↗', read:'Read the reading ↗',
     original:'View original', return:'Return to reading', move:'Drag across the photograph to move the frame',
@@ -26,7 +26,7 @@ const originalButton=$('original-toggle');
 const photograph=new Image();
 photograph.src='./protesta-plaza-dignidad-sriffo.jpg';
 let savedLanguage;
-try{savedLanguage=localStorage.getItem('tsil-lang');}catch(error){}
+try{savedLanguage=localStorage.getItem('tsil-map-lang');}catch(error){}
 let language=savedLanguage==='en'?'en':'es';
 let selected='001', showOriginal=false, imageReady=false;
 let focus={x:500,y:370};
@@ -62,12 +62,10 @@ function drawImage(mode){
     photo(ctx);
     ctx.fillStyle='rgba(15,15,13,.28)';ctx.fillRect(0,0,W,H);
     ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.strokeRect(28,78,608,552);
-    ctx.fillStyle='#fff';label(ctx,'IMAGEN COMPLETA',43,107);
     const sx=980,sw=1030;
     ctx.fillStyle='rgba(12,12,10,.63)';ctx.fillRect(676,64,298,585);
     ctx.drawImage(photograph,sx,0,sw,photograph.naturalHeight,691,80,268,512);
     ctx.strokeStyle='#ee4a20';ctx.lineWidth=3;ctx.strokeRect(691,80,268,512);
-    ctx.fillStyle='#fff';label(ctx,'RECORTE VERTICAL',692,625);
   }else if(mode==='002'){
     photo(ctx);
     ctx.fillStyle='rgba(18,18,16,.76)';ctx.fillRect(0,imageTop,W,imageHeight);
@@ -95,8 +93,6 @@ function drawImage(mode){
     ctx.globalAlpha=.88;photo(ctx,24,52,1000,740);ctx.restore();
     ctx.strokeStyle='#eee9df';ctx.lineWidth=2;ctx.strokeRect(151,125,690,445);
     ctx.strokeStyle='#ee4a20';ctx.lineWidth=2;ctx.strokeRect(173,146,690,445);
-    ctx.fillStyle='#eee9df';label(ctx,'REGISTRO / 2019',28,88);
-    label(ctx,'LECTURA / AHORA',730,636);
     ctx.strokeStyle='#eee9df';ctx.lineWidth=1;line(ctx,50,106,800,606);
   }else{
     photo(ctx);
@@ -110,7 +106,6 @@ function drawImage(mode){
     ctx.strokeStyle='#ee4a20';ctx.lineWidth=4;ctx.strokeRect(x,y,330,250);
     ctx.strokeStyle='#f5f2e9';ctx.lineWidth=1;
     line(ctx,x+165,y+114,x+165,y+136);line(ctx,x+154,y+125,x+176,y+125);
-    ctx.fillStyle='#f5f2e9';label(ctx,'01 / 16',18,83);
   }
   return surface;
 }
@@ -172,7 +167,7 @@ function select(id){
 }
 function setLanguage(lang){
   language=lang;document.documentElement.lang=lang;
-  try{localStorage.setItem('tsil-lang',lang);}catch(error){}
+  try{localStorage.setItem('tsil-map-lang',lang);}catch(error){}
   document.querySelectorAll('[data-i18n]').forEach(element=>element.textContent=copy[lang][element.dataset.i18n]);
   document.querySelectorAll('[data-lang]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lang===lang)));
   imageArea.setAttribute('aria-label',copy[lang].visual);
