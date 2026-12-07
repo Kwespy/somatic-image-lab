@@ -24,8 +24,11 @@
     depthFrame=0;
     depthCurrentX+=(depthX-depthCurrentX)*.18;
     depthCurrentY+=(depthY-depthCurrentY)*.18;
-    visual.style.setProperty('--depth-x',`${depthCurrentX*42}px`);
-    visual.style.setProperty('--depth-y',`${-depthCurrentY*42}px`);
+    const travel=Math.min(115,Math.max(50,innerWidth*.08));
+    const x=depthCurrentX*travel,y=-depthCurrentY*travel;
+    visual.style.setProperty('--depth-x',`${x}px`);
+    visual.style.setProperty('--depth-y',`${y}px`);
+    layer.style.transform=`translate3d(${x}px,${y}px,0)`;
     if(Math.abs(depthX-depthCurrentX)+Math.abs(depthY-depthCurrentY)>.004)depthFrame=requestAnimationFrame(animateDepth);
   }
 
@@ -41,19 +44,6 @@
       piece.marker.style.cssText=`position:absolute;left:${left+width/2-17}px;top:${top+height/2-17}px;width:35px;height:35px;border:1px solid #ff5a2c;border-radius:50%;background:#101112dd;color:#eeece7;font:700 11px Arial;cursor:pointer;z-index:7;pointer-events:auto`;
       piece.marker.setAttribute('aria-pressed',String(active===i));
     });
-  }
-
-  function moveDepth(x,y){
-    depthX=x;depthY=y;
-    if(visual.classList.contains('ready')){
-      const canvas=visual.querySelector('canvas');
-      if(canvas){
-        canvas.style.transformOrigin='center';
-        canvas.style.transform=`translate3d(${x*28}px,${y*28}px,0) scale(1.08)`;
-        return;
-      }
-    }
-    image.style.transform=`translate(calc(-50% + ${x*28}px),calc(-50% + ${y*28}px)) scale(1.06)`;
   }
 
   pieces.forEach((piece,i)=>{

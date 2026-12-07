@@ -211,7 +211,7 @@ if (renderer) {
     // The Atlas operation moves the image pixels, not the colour values.
     const intensity=Math.min(1,Math.hypot(currentX,currentY));
     warpMaterial.uniforms.uDirection.value.set(currentX,currentY).normalize();
-    warpMaterial.uniforms.uAmount.value=intensity*.17;
+    warpMaterial.uniforms.uAmount.value=intensity*.32;
     stack.rotation.y=currentX*.055;
     stack.rotation.x=-currentY*.045;
     stack.position.x=currentX*size*.012;
