@@ -21,7 +21,7 @@ a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outlin
 .visual:after{content:"";position:absolute;left:8%;top:10%;width:34%;height:44%;border-left:1px solid rgba(255,255,255,.32);border-top:1px solid rgba(255,255,255,.32);pointer-events:none}
 .fallback{position:absolute;width:min(78%,72vh);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);object-fit:cover;filter:saturate(.76) contrast(1.09);box-shadow:0 25px 90px rgba(0,0,0,.4)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .55s}
-.ready canvas{opacity:1}.ready .fallback{opacity:0}
+.ready canvas{opacity:1}.ready .fallback{opacity:0}.ready .depth-planes{display:none}
 .reticle{position:absolute;inset:0;z-index:2;pointer-events:none}.reticle i{position:absolute;width:18px;height:18px;border-color:rgba(241,237,230,.86);border-style:solid}.reticle i:nth-child(1){left:10%;top:14%;border-width:1px 0 0 1px}.reticle i:nth-child(2){right:8%;top:14%;border-width:1px 1px 0 0}.reticle i:nth-child(3){left:10%;bottom:14%;border-width:0 0 1px 1px}.reticle i:nth-child(4){right:8%;bottom:14%;border-width:0 1px 1px 0}
 .title{position:absolute;z-index:5;left:5.7vw;top:21%;margin:0;font-size:clamp(62px,8.7vw,154px);line-height:.79;font-weight:900;letter-spacing:-.088em;text-transform:uppercase;text-shadow:0 6px 24px rgba(3,5,7,.35);pointer-events:none}.title span{display:block}.title .last{white-space:nowrap;color:var(--pink)}.title .last em{font-style:normal;color:var(--ink)}
 .slash{display:inline-block!important;color:var(--orange);font-weight:400;transform:translateY(-.04em) rotate(-17deg);margin-right:.07em}
@@ -52,7 +52,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;
     <nav class="footer" aria-label="Explorar The Somatic Image Lab"><a href="../../readings-map/">The Error Machine ↗</a><a href="../../residencia/">T.S.I.L. Open Call 2028 ↗</a></nav>
   </main>
 </div>
-<script src="./operations.js?v=f657411"></script>
-<script type="module" src="./hero.js?v=f657411"></script>
+<script src="./operations.js?v=f657413"></script>
+<script type="module" src="./hero.js?v=f657413"></script>
 </body>
 </html>

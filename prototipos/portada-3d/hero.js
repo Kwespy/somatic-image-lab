@@ -95,6 +95,11 @@ if (renderer) {
     targetY=THREE.MathUtils.clamp(((clientY-rect.top)/rect.height-.5)*2,-1,1);
     if (imageReady) schedule();
   }
+  addEventListener('tsil-depth-motion',event=>{
+    targetX=THREE.MathUtils.clamp(event.detail.x,-1,1);
+    targetY=THREE.MathUtils.clamp(event.detail.y,-1,1);
+    if(imageReady)schedule();
+  });
 
   function selectPiece(index) {
     selected=index===selected?-1:index;
@@ -162,18 +167,51 @@ if (renderer) {
     }
   }
 
-  function buildDepthMap(img) {
-    const side=256;
-    const source=document.createElement('canvas');
-    source.width=source.height=side;
-    const sourceCtx=source.getContext('2d',{willReadFrequently:true});
-    sourceCtx.filter='blur(2px)';
-    sourceCtx.drawImage(img,0,0,side,side);
-    const pixels=sourceCtx.getImageData(0,0,side,side).data;
+  function buildDepthMap() {
+    const side=512;
+    const mask=document.createElement('canvas');
+    mask.width=mask.height=side;
+    const ctx=mask.getContext('2d',{willReadFrequently:true});
+    const background=ctx.createLinearGradient(0,0,0,side);
+    background.addColorStop(0,'rgb(18,18,18)');
+    background.addColorStop(.48,'rgb(27,27,27)');
+    background.addColorStop(.66,'rgb(48,48,48)');
+    background.addColorStop(.76,'rgb(65,65,65)');
+    background.addColorStop(1,'rgb(76,76,76)');
+    ctx.fillStyle=background;ctx.fillRect(0,0,side,side);
+
+    // Middle plane: the pink figure, including its raised arms and hands.
+    ctx.fillStyle='rgb(154,154,154)';
+    ctx.beginPath();
+    ctx.moveTo(.39*side,.84*side);
+    ctx.bezierCurveTo(.36*side,.77*side,.36*side,.48*side,.38*side,.39*side);
+    ctx.bezierCurveTo(.39*side,.34*side,.42*side,.33*side,.43*side,.31*side);
+    ctx.ellipse(.50*side,.30*side,.135*side,.115*side,0,0,Math.PI*2);
+    ctx.bezierCurveTo(.60*side,.33*side,.63*side,.36*side,.63*side,.42*side);
+    ctx.bezierCurveTo(.64*side,.54*side,.63*side,.77*side,.61*side,.84*side);
+    ctx.closePath();ctx.fill();
+    ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='rgb(154,154,154)';ctx.lineWidth=.085*side;
+    ctx.beginPath();ctx.moveTo(.40*side,.42*side);ctx.bezierCurveTo(.36*side,.33*side,.34*side,.24*side,.32*side,.14*side);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(.61*side,.42*side);ctx.bezierCurveTo(.66*side,.32*side,.69*side,.23*side,.69*side,.14*side);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(.32*side,.105*side,.05*side,.075*side,-.15,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(.69*side,.105*side,.05*side,.075*side,.15,0,Math.PI*2);ctx.fill();
+
+    // Nearest plane: the crowd overlaps the lower part of the costume.
+    ctx.fillStyle='rgb(232,232,232)';ctx.beginPath();
+    ctx.moveTo(0,.66*side);ctx.lineTo(.08*side,.62*side);ctx.lineTo(.17*side,.67*side);
+    ctx.lineTo(.24*side,.65*side);ctx.lineTo(.34*side,.72*side);ctx.lineTo(.42*side,.69*side);
+    ctx.lineTo(.50*side,.75*side);ctx.lineTo(.59*side,.71*side);ctx.lineTo(.68*side,.74*side);
+    ctx.lineTo(.78*side,.67*side);ctx.lineTo(.88*side,.69*side);ctx.lineTo(1,.65*side);
+    ctx.lineTo(side,side);ctx.lineTo(0,side);ctx.closePath();ctx.fill();
+
+    const softened=document.createElement('canvas');softened.width=softened.height=side;
+    const softCtx=softened.getContext('2d',{willReadFrequently:true});
+    softCtx.filter='blur(2px)';softCtx.drawImage(mask,0,0);
+    const pixels=softCtx.getImageData(0,0,side,side).data;
     const luminance=new Uint8Array(side*side);
     for (let y=0;y<side;y++) for (let x=0;x<side;x++) {
       const i=(y*side+x)*4;
-      luminance[(side-1-y)*side+x]=Math.round(pixels[i]*.2126+pixels[i+1]*.7152+pixels[i+2]*.0722);
+      luminance[(side-1-y)*side+x]=pixels[i];
     }
     const depth=new THREE.DataTexture(luminance,side,side,THREE.RedFormat);
     depth.minFilter=depth.magFilter=THREE.LinearFilter;
@@ -211,7 +249,7 @@ if (renderer) {
     // The Atlas operation moves the image pixels, not the colour values.
     const intensity=Math.min(1,Math.hypot(currentX,currentY));
     warpMaterial.uniforms.uDirection.value.set(currentX,currentY).normalize();
-    warpMaterial.uniforms.uAmount.value=intensity*.32;
+    warpMaterial.uniforms.uAmount.value=intensity*.52;
     stack.rotation.y=currentX*.055;
     stack.rotation.x=-currentY*.045;
     stack.position.x=currentX*size*.012;
@@ -242,7 +280,7 @@ if (renderer) {
     texture.minFilter=texture.magFilter=THREE.LinearFilter;
     const image=texture.image;
     warpMaterial.uniforms.uPhoto.value=texture;
-    warpMaterial.uniforms.uDepth.value=buildDepthMap(image);
+    warpMaterial.uniforms.uDepth.value=buildDepthMap();
     echoMaterial.map=texture;echoMaterial.needsUpdate=true;
     imageReady=true;resize();visual.classList.add('ready');
   },undefined,()=>{/* Keep the still photograph on load failure. */});
