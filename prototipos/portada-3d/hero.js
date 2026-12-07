@@ -106,6 +106,7 @@ if (renderer) {
       item.line.classList.toggle('active',i===selected);
       item.marker.setAttribute('aria-pressed',String(i===selected));
     });
+    dispatchEvent(new CustomEvent('tsil-dissection-select',{detail:{index:selected}}));
     render();
   }
 
@@ -182,7 +183,7 @@ if (renderer) {
   function build() {
     clear();
     size=Math.min(w*.75,h*.86,680);
-    if (w<700) size=Math.min(w*.77,h*.71,490);
+    if (w<700) size=Math.min(w*.88,h*.88,490);
     const first=plane(echoMaterial,-100);
     first.position.set(-size*.105,size*.085,-100);first.rotation.z=-.075;
     const second=plane(echoMaterial,-60);
