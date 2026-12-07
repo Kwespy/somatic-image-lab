@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outlin
 .visual:before{content:"";position:absolute;inset:4% 4% 5%;border:1px solid rgba(238,236,231,.17);transform:rotate(-5deg);pointer-events:none}
 .visual:after{content:"";position:absolute;left:8%;top:10%;width:34%;height:44%;border-left:1px solid rgba(255,255,255,.32);border-top:1px solid rgba(255,255,255,.32);pointer-events:none}
 .fallback{position:absolute;width:min(78%,72vh);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);object-fit:cover;filter:saturate(.76) contrast(1.09);box-shadow:0 25px 90px rgba(0,0,0,.4)}
-.depth-fallback{position:absolute;width:min(78%,72vh);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);object-fit:cover;filter:saturate(.76) contrast(1.09);box-shadow:0 25px 90px rgba(0,0,0,.4);pointer-events:none;z-index:1;opacity:1}
+.depth-fallback{position:absolute;width:min(78%,72vh);height:auto;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);object-fit:cover;filter:saturate(.76) contrast(1.09);box-shadow:0 25px 90px rgba(0,0,0,.4);pointer-events:none;z-index:1;opacity:1}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .55s}
 .ready canvas{opacity:1}.ready .fallback{opacity:0}.ready .depth-fallback{display:none}
 .reticle{position:absolute;inset:0;z-index:2;pointer-events:none}.reticle i{position:absolute;width:18px;height:18px;border-color:rgba(241,237,230,.86);border-style:solid}.reticle i:nth-child(1){left:10%;top:14%;border-width:1px 0 0 1px}.reticle i:nth-child(2){right:8%;top:14%;border-width:1px 1px 0 0}.reticle i:nth-child(3){left:10%;bottom:14%;border-width:0 0 1px 1px}.reticle i:nth-child(4){right:8%;bottom:14%;border-width:0 1px 1px 0}
@@ -57,7 +57,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;
     <nav class="footer" aria-label="Explorar The Somatic Image Lab"><a href="/readings-map/">The Error Machine ↗</a><a href="/residencia/">T.S.I.L. Open Call 2028 ↗</a></nav>
   </main>
 </div>
-<script src="/prototipos/portada-3d/operations.js?v=depth-original-3"></script>
+<script src="/prototipos/portada-3d/operations.js?v=depth-original-4"></script>
 <script type="module" src="/prototipos/portada-3d/hero.js?v=depth-original-2"></script>
 </body>
 </html>
