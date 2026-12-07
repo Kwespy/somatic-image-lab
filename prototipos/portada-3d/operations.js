@@ -21,7 +21,7 @@
   const surfaces=['background','figure','crowd'].map(name=>{
     const canvas=document.createElement('canvas');
     canvas.className=`depth-plane depth-${name}`;
-    canvas.style.cssText='position:absolute;left:0;top:0;pointer-events:none;will-change:transform';
+    canvas.style.cssText='position:absolute;left:0;top:0;right:auto;bottom:auto;inset:auto;opacity:1;pointer-events:none;will-change:transform';
     depthPlanes.append(canvas);
     return {name,canvas};
   });
