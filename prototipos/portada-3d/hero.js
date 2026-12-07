@@ -89,6 +89,12 @@ if (renderer) {
   ];
   let selected=-1;
 
+  function pointerMove(clientX,clientY) {
+    targetX=THREE.MathUtils.clamp((clientX/innerWidth-.5)*2,-1,1);
+    targetY=THREE.MathUtils.clamp((clientY/innerHeight-.5)*2,-1,1);
+    if (imageReady) schedule();
+  }
+
   function selectPiece(index) {
     selected=index===selected?-1:index;
     const piece=pieces[selected];
@@ -245,8 +251,8 @@ if (renderer) {
     targetY=THREE.MathUtils.clamp((clientY/innerHeight-.5)*2,-1,1);
     if (imageReady) schedule();
   }
-  addEventListener('pointermove',event=>move(event.clientX,event.clientY),{passive:true});
-  visual.addEventListener('pointerdown',event=>move(event.clientX,event.clientY),{passive:true});
+  visual.addEventListener('pointermove',event=>pointerMove(event.clientX,event.clientY),{passive:true});
+  visual.addEventListener('pointerdown',event=>pointerMove(event.clientX,event.clientY),{passive:true});
   addEventListener('pointerout',event=>{
     if (event.relatedTarget) return;
     targetX=targetY=0;if (imageReady) schedule();
