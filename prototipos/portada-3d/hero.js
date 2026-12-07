@@ -125,8 +125,11 @@ if (renderer) {
     piece.marker.addEventListener('mouseleave',()=>{
       if (matchMedia('(hover:hover)').matches && selected===index) selectPiece(index);
     });
+    piece.marker.addEventListener('pointerdown',event=>{
+      if (event.pointerType==='touch') {event.preventDefault();selectPiece(index);}
+    });
     piece.marker.addEventListener('click',event=>{
-      if (event.detail===0 || event.pointerType!=='mouse') selectPiece(index);
+      if (event.detail===0) selectPiece(index);
     });
     layer.append(piece.marker);
   }
