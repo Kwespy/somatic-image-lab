@@ -56,6 +56,7 @@ if (renderer) {
     uniforms: {
       uPhoto: {value:null}, uDepth: {value:null},
       uDirection: {value:new THREE.Vector2(1,0)}, uAmount: {value:0},
+      uUvScale: {value:new THREE.Vector2(1,1)}, uUvOffset: {value:new THREE.Vector2(0,0)},
     },
     vertexShader: `varying vec2 vUv;
       void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
@@ -63,12 +64,15 @@ if (renderer) {
       uniform sampler2D uDepth;
       uniform vec2 uDirection;
       uniform float uAmount;
+      uniform vec2 uUvScale;
+      uniform vec2 uUvOffset;
       varying vec2 vUv;
       // Reflection fills pixels displaced beyond the photographic frame.
       vec2 reflected(vec2 p){return 1.0-abs(mod(p,2.0)-1.0);}
       void main(){
-        float estimatedDepth=texture2D(uDepth,vUv).r;
-        vec2 source=reflected(vUv-uDirection*estimatedDepth*uAmount);
+        vec2 baseUv=vUv*uUvScale+uUvOffset;
+        float estimatedDepth=texture2D(uDepth,baseUv).r;
+        vec2 source=reflected(vUv-uDirection*estimatedDepth*uAmount)*uUvScale+uUvOffset;
         vec4 photo=texture2D(uPhoto,source);
         gl_FragColor=vec4(photo.rgb,1.0);
         #include <tonemapping_fragment>
@@ -76,7 +80,7 @@ if (renderer) {
       }`
   });
   const meshes = [];
-  let w=0,h=0,size=0,frame=0;
+  let w=0,h=0,size=0,frame=0,planeWidth=0,planeHeight=0,uvScaleX=1,uvScaleY=1,uvOffsetX=0,uvOffsetY=0,imageAspect=1;
   let targetX=0,targetY=0,currentX=0,currentY=0;
   let imageReady=false;
   const layer=document.getElementById('dissection');
@@ -138,15 +142,19 @@ if (renderer) {
   function positionPieces() {
     const stage=document.querySelector('.stage').getBoundingClientRect();
     const bounds=visual.getBoundingClientRect();
-    const imageX=bounds.left-stage.left+(w-size)/2;
-    const imageY=bounds.top-stage.top+(h-size)/2;
+    const mobile=w<=600;
+    const imageX=bounds.left-stage.left+(mobile?0:(w-size)/2);
+    const imageY=bounds.top-stage.top+(mobile?0:(h-size)/2);
     for (const piece of pieces) {
       const [x,y,width,height]=piece.crop;
-      const left=imageX+x*size,top=imageY+y*size;
-      const panelWidth=width*size,panelHeight=height*size;
+      const left=mobile?imageX+((x-uvOffsetX)/uvScaleX)*w:imageX+x*size;
+      const top=mobile?imageY+((y-uvOffsetY)/uvScaleY)*h:imageY+y*size;
+      const panelWidth=mobile?width/uvScaleX*w:width*size;
+      const panelHeight=mobile?height/uvScaleY*h:height*size;
       const cx=left+panelWidth/2,cy=top+panelHeight/2;
-      piece.marker.style.left=`${cx-17.5}px`;
-      piece.marker.style.top=`${cy-17.5}px`;
+      const markerSize=mobile?44:35;
+      piece.marker.style.left=`${cx-markerSize/2}px`;
+      piece.marker.style.top=`${cy-markerSize/2}px`;
       piece.line.setAttribute('x1',cx);piece.line.setAttribute('y1',cy);
       piece.line.setAttribute('x2',cx);piece.line.setAttribute('y2',cy);
     }
@@ -178,21 +186,25 @@ if (renderer) {
     }
     meshes.length=0;
   }
-  function plane(material,z) {
-    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(size,size),material);
+  function plane(material,z,width=planeWidth,height=planeHeight) {
+    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
     mesh.position.z=z;stack.add(mesh);meshes.push(mesh);
     return mesh;
   }
   function build() {
     clear();
     size=Math.min(w*.75,h*.86,680);
-    if (w<700) size=Math.min(w*.88,h*.88,490);
+    planeWidth=size;planeHeight=size;
+    if (w<=600) {size=Math.min(w,h);planeWidth=w;planeHeight=h;}
     const first=plane(echoMaterial,-100);
+    first.visible=w>600;
     first.position.set(-size*.105,size*.085,-100);first.rotation.z=-.075;
     const second=plane(echoMaterial,-60);
+    second.visible=w>600;
     second.position.set(size*.13,-size*.09,-60);second.rotation.z=.065;
-    plane(warpMaterial,20);
+    plane(warpMaterial,20,planeWidth,planeHeight);
     const glass=new THREE.Mesh(new THREE.PlaneGeometry(size*.22,size*1.14),glassMaterial);
+    glass.visible=w>600;
     glass.position.set(size*.47,0,38);glass.rotation.z=.14;
     stack.add(glass);meshes.push(glass);
     render();
@@ -221,6 +233,13 @@ if (renderer) {
   function resize() {
     const rect=visual.getBoundingClientRect();w=Math.round(rect.width);h=Math.round(rect.height);
     if (!w || !h) return;
+    const mobile=w<=600;
+    const viewportAspect=mobile?w/h:1;
+    uvScaleX=viewportAspect<imageAspect?viewportAspect/imageAspect:1;
+    uvScaleY=viewportAspect>imageAspect?imageAspect/viewportAspect:1;
+    uvOffsetX=(1-uvScaleX)/2;uvOffsetY=(1-uvScaleY)/2;
+    warpMaterial.uniforms.uUvScale.value.set(uvScaleX,uvScaleY);
+    warpMaterial.uniforms.uUvOffset.value.set(uvOffsetX,uvOffsetY);
     camera.left=-w/2;camera.right=w/2;camera.top=h/2;camera.bottom=-h/2;
     camera.updateProjectionMatrix();renderer.setSize(w,h,false);build();
     positionPieces();
@@ -231,6 +250,7 @@ if (renderer) {
     texture.colorSpace=THREE.SRGBColorSpace;
     texture.minFilter=texture.magFilter=THREE.LinearFilter;
     const image=texture.image;
+    imageAspect=image.naturalWidth/image.naturalHeight||1;
     warpMaterial.uniforms.uPhoto.value=texture;
     warpMaterial.uniforms.uDepth.value=buildDepthMap(image);
     echoMaterial.map=texture;echoMaterial.needsUpdate=true;
