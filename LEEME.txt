@@ -11,6 +11,26 @@ mezclen y se contaminen para producir errores y abrir nuevas preguntas.
 El diseño ya tiene una base. Se puede modificar la portada y la estructura,
 pero la prioridad es explorar cómo funciona esta idea.
 
+CARPETA ACTIVA DEL PROYECTO
+
+La carpeta activa del proyecto está en:
+/Users/kwy/Desktop/PROYECTOS/TSIL_PUBLISH
+
+Todo el trabajo, las pruebas y las publicaciones se preparan desde esta carpeta
+local del Escritorio. No trabajar desde iCloud ni sincronizarlo, salvo que lo
+pida expresamente.
+
+La carpeta exports/ contiene Stories, imágenes, captions y Reels temporales.
+Se generan para descargarlos al computador y enviarlos manualmente al teléfono.
+No se suben a GitHub ni se publican en el sitio. Puedo borrar su contenido local
+cuando ya lo haya descargado y enviado; si después necesito un recurso, Codex
+puede volver a generarlo.
+
+El Reading 045, su Story-pregunta, el enlace desde el 044, la tarjeta de Máquina
+del Error, los datos y el sitemap están ya en la carpeta del Escritorio. En la
+puesta al día del 28 de noviembre de 2026 coincidían con los archivos publicados
+en GitHub. Eso no implica que todos los cambios locales estén publicados.
+
 CÓMO TRABAJAMOS
 
 1. Propongo y discuto ideas en Codex, en español.
@@ -21,20 +41,56 @@ CÓMO TRABAJAMOS
 4. Cuando esté listo y yo pida publicarlo, subimos los cambios seleccionados
    a GitHub. Probar localmente siempre va antes de publicar.
 
+Si pido primero «solo el texto», Codex presenta la propuesta en español por el
+chat y no cambia el HTML hasta que yo indique que la almacene. Al integrarla,
+prepara también la versión inglesa para conservar el sitio bilingüe.
+
 ATAJO PARA UNA LECTURA COMPLETA
 
-Puedo escribirle a Codex: «haz read [autora, autor o texto]». Codex busca la
-fuente disponible, evita repeticiones con las lecturas anteriores, prepara la
-lectura en español e inglés, la prueba localmente y crea sus dos Stories, el
-Reel con pregunta inicial y el caption para Instagram. El resultado queda
-listo en este computador; no se publica ni se sube a GitHub hasta que escriba
-explícitamente «publica» o «haz read y publica».
+Puedo escribirle a Codex: «haz read [autora, autor o texto]». Primero presenta
+el texto completo en español por el chat. Después de que lo revise y apruebe,
+prepara el reading en español e inglés y las pruebas locales. Los materiales
+sociales solo se generan cuando los pido: se guardan en exports/ para
+descargarlos al computador y enviarlos al teléfono; nunca se suben a GitHub ni
+se publican. El reading solo se publica cuando yo lo indique expresamente
+después de revisarlo.
+También puedo escribir «siguiente reading» (o «sgte read»). En ese caso no
+necesito elegir autora o autor: Codex revisa los TXT disponibles en Google
+Drive, compara con las lecturas ya publicadas y selecciona una autora o autor
+que todavía no aparezca en TSIL. Prepara el reading completo en español e
+inglés, genera solo la Story-pregunta en inglés con la composición aprobada
+del Reading 025 y la guarda en exports/, fuera de la carpeta del HTML, para descargarla al computador y enviarla al teléfono. El contenido de exports/ no se publica ni se sube a GitHub.
+Entrega la imagen, el enlace público previsto y un caption en inglés por el
+chat; no guarda el caption como archivo. Ese caption plantea otra pregunta,
+distinta pero complementaria a la impresa en la Story. Deja el reading preparado localmente. Solo lo publica cuando yo lo indique
+expresamente después de revisar el texto. No genera Reel, MP4 ni otros recursos
+sociales salvo que los pida.
 
-También puedo escribir «sgte read». En ese caso no necesito elegir autora o
-autor: Codex revisa los TXT disponibles en Google Drive, compara con las
-lecturas ya publicadas y selecciona una autora o autor que todavía no aparezca
-en TSIL. Luego prepara exactamente el mismo paquete local y espera mi orden de
-publicar.
+ATAJO PARA ACTUALIZAR LOS READINGS ANTIGUOS
+
+Puedo escribir «actualiza siguiente reading» o «actualiza sgte reading». Esto no
+crea una lectura nueva: Codex toma el número siguiente al último reading antiguo
+que modernizamos. Si escribo un número, por ejemplo «actualiza Reading 012», usa
+ese. Antes de cambiarlo, revisa su TXT exacto en Google Drive, la página actual y
+la estructura aprobada; si ya había cambios locales, guarda una copia de retorno.
+
+La corrección usa como disciplina interna cuatro movimientos: comprobar la
+evidencia, separar las partes del problema, ordenar desde lo simple a lo complejo
+y revisar que no falte nada. Este método nunca aparece dentro del reading: no se
+nombra a Descartes, no se agregan cuatro títulos ni se convierte el texto en una
+enumeración. El resultado debe sentirse como una cápsula simple, inteligente y
+amable de leer, sin ideas ni frases repetidas y sin perder las explicaciones que
+una persona nueva necesita.
+
+Codex reemplaza la estructura antigua por la vigente, revisa español e inglés,
+enlaces y pantalla móvil. Deja el reading local, sin commit ni publicación, hasta
+que yo escriba «publica».
+
+Después puedo pedir «link, caption y story». Salvo que indique otra cosa, recibo
+una Story-pregunta en inglés, el enlace canónico y un caption corto en inglés. El
+caption contiene una pregunta distinta pero complementaria a la impresa en la
+Story. Codex revisa el PNG final y corrige cualquier etiqueta heredada de otro
+reading antes de entregarlo.
 
 La máquina virtual todavía no existe. Su configuración y despliegue quedan
 pendientes para cuando decida retomar ese tema.
@@ -96,6 +152,19 @@ Antes de publicar, Codex debe revisar los TXT de Google Drive y comprobar que
 no se repitan autora, palabra de error ni conceptos centrales de los readings
 ya publicados.
 
+El Reading 035 es la plantilla estructural. Los Readings 010 y 011 sirven como
+referencias editoriales recientes para la escritura en cápsula, la franja de
+conceptos y las correcciones móviles. Esto incluye estructura bilingüe,
+cabecera, pregunta breve bajo la autoría, introducción, secciones editoriales,
+Máquina de Error, navegación y cierre. Al modernizar una lectura antigua, la
+estructura nueva reemplaza la anterior: no se agregan secciones nuevas dejando
+debajo «proposición incompleta» o «bifurcación», ni se copian estilos duplicados
+acumulados en archivos antiguos.
+
+En la franja conceptual, cada palabra lleva la misma sombra naranja
+desregistrada del título principal. Las flechas quedan limpias. El efecto se
+aplica en español e inglés y se revisa también en una pantalla estrecha.
+
 La lectura debe explicar sus ideas en este orden:
 
 1. «En 1 minuto» presenta el argumento con palabras claras. Si aparece un
@@ -128,6 +197,18 @@ responder con sus propias frases, hay que reescribirlo. Esta comprobación se
 hace en español e inglés y también sirve para detectar metáforas vagas,
 saltos de sentido o frases que suenan bien pero no explican nada.
 
+Para ordenar la revisión, Codex aplica internamente cuatro movimientos. Primero
+comprueba que cada afirmación y atribución esté sostenida por la fuente. Después
+separa argumento, conceptos, ejemplo, condiciones de lectura e intervención de
+TSIL. Luego reconstruye la explicación desde lo más simple hasta sus
+consecuencias para la imagen. Finalmente revisa que no falte ninguna definición,
+relación, traducción, enlace o prueba. Este procedimiento es invisible: no se
+nombra ni se reproduce como esquema dentro del reading.
+
+La meta no es acortar por acortar. Se elimina una repetición cuando la segunda
+frase no añade nada; se conserva cuando define un concepto, aporta evidencia,
+prueba el argumento o abre una consecuencia nueva. Así cada sección avanza.
+
 GENERAR UNA IMAGEN PARA INSTAGRAM
 
 1. Pedir a Codex que abra el servicio local indicado arriba.
@@ -136,7 +217,10 @@ GENERAR UNA IMAGEN PARA INSTAGRAM
 4. Pulsar «Generar vista previa». Python usa las plantillas existentes y Brave
    para renderizar únicamente esa imagen. Las stories eligen una variante ASCII
    al azar; los posts usan el diseño aprobado y el enlace la plantilla fija en inglés.
-5. Revisarla y pulsar «Descargar imagen». Se descarga desde el navegador para
+5. Revisar que la pregunta, el título, la autoría y los metadatos estén completos
+   en 1080 × 1920. La etiqueta del campo central debe corresponder a esa lectura;
+   no puede quedar un rótulo heredado, como «Operational Image», si no corresponde.
+6. Pulsar «Descargar imagen». Se descarga desde el navegador para
    publicarla manualmente en Instagram. Generar otra sustituye la vista previa.
 
 El servicio debe permanecer abierto durante la generación. No necesita una
@@ -152,10 +236,25 @@ CREAR UN REEL EN UN CLIC
 
 Para no tener que editar videos cada vez, puedo hacer doble clic en
 CREAR_REEL.command. Solo escribo el numero de la lectura (por ejemplo 028) y
-elijo el idioma. El lanzador crea un Reel vertical de 14 segundos: comienza con
-la pregunta de apertura, la lleva a una falla tipografica y termina en la
-grafica final de esa lectura. Tambien abre el archivo en Finder y
-copia un texto breve para Instagram.
+elijo el idioma. El lanzador crea un Reel vertical de 14 segundos con esta
+secuencia fija:
+
+1. De 0 a 7 segundos aparece completa la Story-pregunta. El flyer, la pregunta,
+   el título, la autoría, la retícula y los demás datos permanecen quietos.
+   Solo se mueven las cinco barras del dibujo central. Cada barra es un objeto
+   independiente y se desplaza de forma continua, suave y desfasada, con una
+   estética computacional sobria. Nunca se anima cortando o desplazando trozos
+   de la imagen completa, porque eso genera saltos y puede tapar el título.
+2. De 7 a 12 segundos aparece la falla tipográfica. El número del reading y la
+   etiqueta completa de la Máquina de Error permanecen juntos y desaparecen al
+   mismo tiempo al terminar esta parte.
+3. De 12 a 14 segundos la gráfica final queda quieta para poder leerla.
+
+Antes de entregarlo, Codex revisa varios fotogramas y el MP4 completo para
+comprobar que el flyer no se corte, el título nunca quede tapado, el movimiento
+no salte y el archivo mida 1080 × 1920, dure 14 segundos y pueda reproducirse.
+El lanzador también abre el archivo en Finder y copia un texto breve para
+Instagram.
 
 El Reel se renderiza con Google Chrome en segundo plano para no interrumpir
 Brave. No tengo que cerrar ni configurar Brave para usar este lanzador.
@@ -176,9 +275,17 @@ Repositorio: https://github.com/Kwespy/somatic-image-lab
 Rama principal: main
 Dominio indicado en CNAME: thesomaticimagelab.kurtwespyianatos.com
 
-La guía anterior describía GitHub Pages desde main, en la raíz del repositorio.
-La configuración activa de Pages debe comprobarse antes de una próxima
-publicación; CNAME por sí solo no confirma el despliegue.
+Esta carpeta ya contiene trabajo local pendiente, incluso archivos marcados en
+el índice de Git para un futuro commit. La referencia local origin/main puede
+estar desactualizada aunque la página pública ya muestre lecturas nuevas. Antes
+de publicar, comprobar GitHub y el estado local, reconciliar con cuidado y
+seleccionar solo los archivos de la publicación acordada. No hacer un commit
+general ni un push para «poner al día» la carpeta.
+
+GitHub Pages publica desde main en el dominio personalizado. Esta configuración
+fue comprobada el 19 de octubre de 2026. Aun así, cada publicación debe esperar
+a que termine correctamente el proceso «pages build and deployment»: que el
+commit esté en GitHub no significa por sí solo que el sitio público ya cambió.
 
 Antes de subir cambios, revisar los archivos que se incluirán. Claude.dmg es
 un instalador dentro de esta carpeta y no forma parte del sitio: no debe subirse.
@@ -192,13 +299,17 @@ ejecuta esta comprobación sobre lo que realmente se seleccionó para subir:
 python3 scripts/verify_reading_publish.py 029 --staged
 
 Si falta una pieza, la publicación se detiene antes del push. Después del push,
-Codex revisa la URL de la lectura y la lista de Máquina de Error públicas.
+Codex espera el despliegue y revisa que la URL de la lectura muestre el texto
+nuevo y que su tarjeta aparezca en la lista pública de Máquina de Error.
 
 El lanzador publicar-nuevo.command también aplica esta comprobación. Solo se
 usa con los archivos rastreados sin cambios pendientes: así no mezcla un nuevo
 reading con trabajo local no relacionado. Para hacer push desde Codex, GitHub
-debe estar autenticado para este usuario de macOS mediante una credencial de
-GitHub o una clave SSH; no basta con tener el repositorio clonado.
+puede estar autenticado mediante una credencial local, una clave SSH o la
+conexión de GitHub disponible en Codex. Si el push del terminal no tiene
+credenciales, Codex comprueba primero la rama, el SHA y el archivo exacto antes
+de usar la conexión. Después reconcilia el historial local sin descartar los
+demás cambios pendientes.
 
 VOLVER ATRÁS
 
