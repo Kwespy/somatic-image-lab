@@ -1,5 +1,5 @@
-import * as THREE from './vendor/three.module.js';
-import { questions } from './questions.js';
+import * as THREE from '/prototipos/portada-3d/vendor/three.module.js';
+import { questions } from '/prototipos/portada-3d/questions.js';
 
 const questionLink = document.getElementById('question-link');
 const questionBlock = document.getElementById('question');
@@ -15,7 +15,7 @@ function showQuestion() {
   questionAuthor.textContent = reading.author;
   questionBook.textContent = reading.book;
   questionPrompt.textContent = reading.question;
-  questionLink.href = '../../readings/' + reading.slug + '/';
+  questionLink.href = '/readings/' + reading.slug + '/';
   questionLink.setAttribute('aria-label', reading.author + ', ' + reading.book + '. ' + reading.question + ' — leer el reading ' + reading.id);
   questionBlock.classList.toggle('long', reading.question.length > 95);
 }
@@ -51,7 +51,6 @@ if (renderer) {
     uniforms: {
       uPhoto: {value:null}, uDepth: {value:null},
       uDirection: {value:new THREE.Vector2(1,0)}, uAmount: {value:0},
-      uCrop: {value:new THREE.Vector4(0,0,0,0)}, uCut: {value:0}
     },
     vertexShader: `varying vec2 vUv;
       void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
@@ -59,8 +58,6 @@ if (renderer) {
       uniform sampler2D uDepth;
       uniform vec2 uDirection;
       uniform float uAmount;
-      uniform vec4 uCrop;
-      uniform float uCut;
       varying vec2 vUv;
       // Reflection fills pixels displaced beyond the photographic frame.
       vec2 reflected(vec2 p){return 1.0-abs(mod(p,2.0)-1.0);}
@@ -68,10 +65,7 @@ if (renderer) {
         float estimatedDepth=texture2D(uDepth,vUv).r;
         vec2 source=reflected(vUv-uDirection*estimatedDepth*uAmount);
         vec4 photo=texture2D(uPhoto,source);
-        vec2 topUv=vec2(vUv.x,1.0-vUv.y);
-        float inside=step(uCrop.x,topUv.x)*step(topUv.x,uCrop.x+uCrop.z)
-                    *step(uCrop.y,topUv.y)*step(topUv.y,uCrop.y+uCrop.w);
-        gl_FragColor=vec4(photo.rgb,1.0-uCut*inside);
+        gl_FragColor=vec4(photo.rgb,1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
@@ -103,11 +97,7 @@ if (renderer) {
 
   function selectPiece(index) {
     selected=index===selected?-1:index;
-    const piece=pieces[selected];
-    warpMaterial.uniforms.uCut.value=piece?1:0;
-    if (piece) warpMaterial.uniforms.uCrop.value.set(...piece.crop);
     pieces.forEach((item,i)=>{
-      item.panel.classList.toggle('active',i===selected);
       item.line.classList.toggle('active',i===selected);
       item.marker.setAttribute('aria-pressed',String(i===selected));
     });
@@ -117,11 +107,6 @@ if (renderer) {
   for (const [index,piece] of pieces.entries()) {
     piece.line=document.createElementNS('http://www.w3.org/2000/svg','line');
     lines.append(piece.line);
-    piece.panel=document.createElement('div');
-    piece.panel.className='fragment';
-    piece.panel.dataset.number=piece.number;
-    piece.panel.setAttribute('aria-hidden','true');
-    layer.append(piece.panel);
     piece.marker=document.createElement('button');
     piece.marker.className='marker';
     piece.marker.type='button';
@@ -150,68 +135,26 @@ if (renderer) {
       const [x,y,width,height]=piece.crop;
       const left=imageX+x*size,top=imageY+y*size;
       const panelWidth=width*size,panelHeight=height*size;
-      const desiredX=piece.dx*size,desiredY=piece.dy*size;
-      const tx=THREE.MathUtils.clamp(desiredX,12-left,stage.width-12-left-panelWidth);
-      const ty=THREE.MathUtils.clamp(desiredY,55-top,stage.height-108-top-panelHeight);
-      Object.assign(piece.panel.style,{
-        left:`${left}px`,top:`${top}px`,width:`${panelWidth}px`,height:`${panelHeight}px`,
-        backgroundSize:`${size}px ${size}px`,backgroundPosition:`${-x*size}px ${-y*size}px`
-      });
-      piece.panel.style.setProperty('--tx',`${tx}px`);
-      piece.panel.style.setProperty('--ty',`${ty}px`);
       const cx=left+panelWidth/2,cy=top+panelHeight/2;
       piece.marker.style.left=`${cx-17.5}px`;
       piece.marker.style.top=`${cy-17.5}px`;
       piece.line.setAttribute('x1',cx);piece.line.setAttribute('y1',cy);
-      piece.line.setAttribute('x2',cx+tx);piece.line.setAttribute('y2',cy+ty);
+      piece.line.setAttribute('x2',cx);piece.line.setAttribute('y2',cy);
     }
   }
 
-  function buildDepthMap() {
-    const side=512;
-    const mask=document.createElement('canvas');
-    mask.width=mask.height=side;
-    const ctx=mask.getContext('2d',{willReadFrequently:true});
-    const background=ctx.createLinearGradient(0,0,0,side);
-    background.addColorStop(0,'rgb(18,18,18)');
-    background.addColorStop(.48,'rgb(27,27,27)');
-    background.addColorStop(.66,'rgb(48,48,48)');
-    background.addColorStop(.76,'rgb(65,65,65)');
-    background.addColorStop(1,'rgb(76,76,76)');
-    ctx.fillStyle=background;ctx.fillRect(0,0,side,side);
-
-    // Middle plane: the pink figure, including its raised arms and hands.
-    ctx.fillStyle='rgb(154,154,154)';
-    ctx.beginPath();
-    ctx.moveTo(.39*side,.84*side);
-    ctx.bezierCurveTo(.37*side,.75*side,.36*side,.51*side,.37*side,.42*side);
-    ctx.bezierCurveTo(.38*side,.36*side,.42*side,.34*side,.50*side,.34*side);
-    ctx.bezierCurveTo(.59*side,.34*side,.63*side,.38*side,.63*side,.43*side);
-    ctx.bezierCurveTo(.64*side,.54*side,.63*side,.77*side,.61*side,.84*side);
-    ctx.closePath();ctx.fill();
-    ctx.beginPath();ctx.ellipse(.50*side,.29*side,.13*side,.115*side,0,0,Math.PI*2);ctx.fill();
-    ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='rgb(154,154,154)';ctx.lineWidth=.085*side;
-    ctx.beginPath();ctx.moveTo(.40*side,.42*side);ctx.bezierCurveTo(.36*side,.33*side,.34*side,.24*side,.32*side,.14*side);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(.61*side,.42*side);ctx.bezierCurveTo(.66*side,.32*side,.69*side,.23*side,.69*side,.14*side);ctx.stroke();
-    ctx.beginPath();ctx.ellipse(.32*side,.105*side,.05*side,.075*side,-.15,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.ellipse(.69*side,.105*side,.05*side,.075*side,.15,0,Math.PI*2);ctx.fill();
-
-    // Nearest plane: the crowd overlaps the lower part of the costume.
-    ctx.fillStyle='rgb(232,232,232)';ctx.beginPath();
-    ctx.moveTo(0,.66*side);ctx.lineTo(.08*side,.62*side);ctx.lineTo(.17*side,.67*side);
-    ctx.lineTo(.24*side,.65*side);ctx.lineTo(.34*side,.72*side);ctx.lineTo(.42*side,.69*side);
-    ctx.lineTo(.50*side,.75*side);ctx.lineTo(.59*side,.71*side);ctx.lineTo(.68*side,.74*side);
-    ctx.lineTo(.78*side,.67*side);ctx.lineTo(.88*side,.69*side);ctx.lineTo(1,.65*side);
-    ctx.lineTo(side,side);ctx.lineTo(0,side);ctx.closePath();ctx.fill();
-
-    const softened=document.createElement('canvas');softened.width=softened.height=side;
-    const softCtx=softened.getContext('2d',{willReadFrequently:true});
-    softCtx.filter='blur(2px)';softCtx.drawImage(mask,0,0);
-    const pixels=softCtx.getImageData(0,0,side,side).data;
+  function buildDepthMap(img) {
+    const side=256;
+    const source=document.createElement('canvas');
+    source.width=source.height=side;
+    const sourceCtx=source.getContext('2d',{willReadFrequently:true});
+    sourceCtx.filter='blur(2px)';
+    sourceCtx.drawImage(img,0,0,side,side);
+    const pixels=sourceCtx.getImageData(0,0,side,side).data;
     const luminance=new Uint8Array(side*side);
     for (let y=0;y<side;y++) for (let x=0;x<side;x++) {
       const i=(y*side+x)*4;
-      luminance[(side-1-y)*side+x]=pixels[i];
+      luminance[(side-1-y)*side+x]=Math.round(pixels[i]*.2126+pixels[i+1]*.7152+pixels[i+2]*.0722);
     }
     const depth=new THREE.DataTexture(luminance,side,side,THREE.RedFormat);
     depth.minFilter=depth.magFilter=THREE.LinearFilter;
@@ -249,7 +192,7 @@ if (renderer) {
     // The Atlas operation moves the image pixels, not the colour values.
     const intensity=Math.min(1,Math.hypot(currentX,currentY));
     warpMaterial.uniforms.uDirection.value.set(currentX,currentY).normalize();
-    warpMaterial.uniforms.uAmount.value=intensity*.52;
+    warpMaterial.uniforms.uAmount.value=intensity*.17;
     stack.rotation.y=currentX*.055;
     stack.rotation.x=-currentY*.045;
     stack.position.x=currentX*size*.012;
@@ -275,14 +218,16 @@ if (renderer) {
   }
 
   const loader=new THREE.TextureLoader();
-  loader.load('./imagen.jpg',texture=>{
+    loader.load('/prototipos/portada-3d/imagen.jpg',texture=>{
     texture.colorSpace=THREE.SRGBColorSpace;
     texture.minFilter=texture.magFilter=THREE.LinearFilter;
     const image=texture.image;
     warpMaterial.uniforms.uPhoto.value=texture;
-    warpMaterial.uniforms.uDepth.value=buildDepthMap();
+    warpMaterial.uniforms.uDepth.value=buildDepthMap(image);
     echoMaterial.map=texture;echoMaterial.needsUpdate=true;
-    imageReady=true;resize();visual.classList.add('ready');
+    imageReady=true;
+    resize();
+    visual.classList.add('ready');
   },undefined,()=>{/* Keep the still photograph on load failure. */});
 
   visual.addEventListener('pointermove',event=>pointerMove(event.clientX,event.clientY),{passive:true});
@@ -293,4 +238,3 @@ if (renderer) {
   });
   addEventListener('resize',()=>{if (imageReady) resize();},{passive:true});
 }
-

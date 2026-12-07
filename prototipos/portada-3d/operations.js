@@ -1,9 +1,10 @@
-// Interacciones visuales independientes de WebGL y Three.js.
+// Pixel displacement fallback for browsers where WebGL is unavailable.
 (() => {
   const layer=document.getElementById('dissection');
   const image=document.querySelector('.fallback');
   const stage=document.querySelector('.stage');
   const visual=document.getElementById('visual');
+  const tilt=document.getElementById('tilt');
   if(!layer||!image||!stage||!visual)return;
 
   const pieces=[
@@ -12,144 +13,123 @@
     {number:'03',name:'multitud',crop:[.04,.68,.44,.27],dx:-.16,dy:.12}
   ];
   let active=-1;
-  let depthX=0,depthY=0,depthCurrentX=0,depthCurrentY=0,depthFrame=0;
   let baseBounds=visual.getBoundingClientRect();
-  const depthPlanes=document.createElement('div');
-  depthPlanes.className='depth-planes';
-  depthPlanes.style.cssText='position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden';
-  visual.append(depthPlanes);
-  const surfaces=['background','figure','crowd'].map(name=>{
-    const canvas=document.createElement('canvas');
-    canvas.className=`depth-plane depth-${name}`;
-    canvas.style.cssText='position:absolute;left:0;top:0;right:auto;bottom:auto;inset:auto;opacity:1;pointer-events:none;will-change:transform';
-    depthPlanes.append(canvas);
-    return {name,canvas};
-  });
+  let width=0,height=0,sourcePixels=null,depthValues=null,outputPixels=null;
+  let targetX=0,targetY=0,currentX=0,currentY=0,frame=0;
+  const warpCanvas=document.createElement('canvas');
+  warpCanvas.className='depth-fallback';
+  warpCanvas.setAttribute('aria-hidden','true');
+  visual.append(warpCanvas);
+  const warpContext=warpCanvas.getContext('2d',{willReadFrequently:false});
 
-  function figureMask(ctx,w,h){
-    ctx.fillStyle='#fff';ctx.strokeStyle='#fff';ctx.lineCap='round';ctx.lineJoin='round';
-    ctx.beginPath();ctx.moveTo(.39*w,.84*h);
-    ctx.bezierCurveTo(.37*w,.75*h,.36*w,.51*h,.37*w,.42*h);
-    ctx.bezierCurveTo(.38*w,.36*h,.42*w,.34*h,.50*w,.34*h);
-    ctx.bezierCurveTo(.59*w,.34*h,.63*w,.38*h,.63*w,.43*h);
-    ctx.bezierCurveTo(.64*w,.55*h,.63*w,.77*h,.61*w,.84*h);ctx.closePath();ctx.fill();
-    ctx.beginPath();ctx.ellipse(.50*w,.29*h,.13*w,.115*h,0,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.moveTo(.40*w,.42*h);ctx.bezierCurveTo(.36*w,.33*h,.34*w,.23*h,.32*w,.14*h);
-    ctx.moveTo(.61*w,.42*h);ctx.bezierCurveTo(.66*w,.32*h,.69*w,.23*h,.69*w,.14*h);
-    ctx.lineWidth=.085*w;ctx.stroke();
-    ctx.beginPath();ctx.ellipse(.32*w,.105*h,.05*w,.075*h,-.15,0,Math.PI*2);
-    ctx.ellipse(.69*w,.105*h,.05*w,.075*h,.15,0,Math.PI*2);ctx.fill();
-  }
-  function crowdMask(ctx,w,h){
-    ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(0,.66*h);ctx.lineTo(.08*w,.62*h);ctx.lineTo(.17*w,.67*h);
-    ctx.lineTo(.24*w,.65*h);ctx.lineTo(.34*w,.72*h);ctx.lineTo(.42*w,.69*h);ctx.lineTo(.50*w,.75*h);
-    ctx.lineTo(.59*w,.71*h);ctx.lineTo(.68*w,.74*h);ctx.lineTo(.78*w,.67*h);ctx.lineTo(.88*w,.69*h);
-    ctx.lineTo(w,.65*h);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fill();
-  }
-  function paintDepthPlanes(){
+  function prepareWarp(){
     if(!image.complete||!image.naturalWidth)return;
-    const imageRect=image.getBoundingClientRect(),visualRect=visual.getBoundingClientRect();
-    const scale=visualRect.width/(visual.offsetWidth||visualRect.width);
-    const w=imageRect.width/scale,h=imageRect.height/scale,dpr=Math.min(devicePixelRatio||1,2);
-    Object.assign(depthPlanes.style,{left:`${(imageRect.left-visualRect.left)/scale}px`,top:`${(imageRect.top-visualRect.top)/scale}px`,width:`${w}px`,height:`${h}px`});
-    for(const {name,canvas} of surfaces){
-      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-      canvas.style.width=`${w}px`;canvas.style.height=`${h}px`;
-      const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.drawImage(image,0,0,w,h);
-      if(name==='figure'||name==='crowd'){
-        ctx.globalCompositeOperation='destination-in';
-        if(name==='figure')figureMask(ctx,w,h);else crowdMask(ctx,w,h);
-      }else{
-        ctx.globalCompositeOperation='destination-out';figureMask(ctx,w,h);crowdMask(ctx,w,h);
-      }
-      ctx.globalCompositeOperation='source-over';
+    width=image.naturalWidth;height=image.naturalHeight;
+    warpCanvas.width=width;warpCanvas.height=height;
+    const source=document.createElement('canvas');source.width=width;source.height=height;
+    const sourceContext=source.getContext('2d',{willReadFrequently:true});
+    sourceContext.drawImage(image,0,0,width,height);
+    sourcePixels=sourceContext.getImageData(0,0,width,height).data;
+    const depthCanvas=document.createElement('canvas');depthCanvas.width=depthCanvas.height=256;
+    const depthContext=depthCanvas.getContext('2d',{willReadFrequently:true});
+    depthContext.filter='blur(2px)';depthContext.drawImage(image,0,0,256,256);
+    const depthPixels=depthContext.getImageData(0,0,256,256).data;
+    depthValues=new Float32Array(width*height);
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const mx=Math.min(255,Math.floor(x/width*256));
+      const my=Math.min(255,Math.floor(y/height*256));
+      const i=(my*256+mx)*4;
+      depthValues[y*width+x]=(depthPixels[i]*.2126+depthPixels[i+1]*.7152+depthPixels[i+2]*.0722)/255;
     }
+    outputPixels=warpContext.createImageData(width,height);
+    drawWarp();
+  }
+
+  function reflected(value,max){
+    if(max<1)return 0;
+    const span=max*2;
+    let position=((value%span)+span)%span;
+    if(position>max)position=span-position;
+    return Math.round(position);
+  }
+
+  function drawWarp(){
+    if(!sourcePixels||!depthValues||!outputPixels)return;
+    const shiftX=currentX*.17*width,shiftY=currentY*.17*height;
+    const source=sourcePixels,destination=outputPixels.data;
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const i=y*width+x,depth=depthValues[i];
+      const sx=reflected(x-shiftX*depth,width-1);
+      const sy=reflected(y-shiftY*depth,height-1);
+      const from=(sy*width+sx)*4,to=i*4;
+      destination[to]=source[from];destination[to+1]=source[from+1];
+      destination[to+2]=source[from+2];destination[to+3]=source[from+3];
+    }
+    warpContext.putImageData(outputPixels,0,0);
   }
 
   function setDepth(x,y){
-    depthX=Math.max(-1,Math.min(1,x));
-    depthY=Math.max(-1,Math.min(1,y));
-    dispatchEvent(new CustomEvent('tsil-depth-motion',{detail:{x:depthX,y:depthY}}));
-    if(!depthFrame)depthFrame=requestAnimationFrame(animateDepth);
+    targetX=Math.max(-1,Math.min(1,x));
+    targetY=Math.max(-1,Math.min(1,y));
+    dispatchEvent(new CustomEvent('tsil-depth-motion',{detail:{x:targetX,y:targetY}}));
+    if(!frame)frame=requestAnimationFrame(animateDepth);
   }
   function animateDepth(){
-    depthFrame=0;
-    depthCurrentX+=(depthX-depthCurrentX)*.18;
-    depthCurrentY+=(depthY-depthCurrentY)*.18;
-    const travel=Math.min(115,Math.max(50,innerWidth*.08));
-    const x=depthCurrentX*travel,y=-depthCurrentY*travel;
-    visual.style.setProperty('--depth-x',`${x}px`);
-    visual.style.setProperty('--depth-y',`${y}px`);
-    layer.style.transform=`translate3d(${x}px,${y}px,0)`;
-    const intensity=Math.min(1,Math.hypot(depthCurrentX,depthCurrentY));
-    for(const {name,canvas} of surfaces){
-      const factor=name==='background'?.18:name==='figure'?.75:1.3;
-      const expansion=name==='background'?.025:name==='figure'?.08:.15;
-      canvas.style.transform=`translate3d(${x*factor}px,${y*factor}px,0) scale(${1+intensity*expansion})`;
-    }
-    if(Math.abs(depthX-depthCurrentX)+Math.abs(depthY-depthCurrentY)>.004)depthFrame=requestAnimationFrame(animateDepth);
+    frame=0;
+    currentX+=(targetX-currentX)*.14;
+    currentY+=(targetY-currentY)*.14;
+    drawWarp();
+    if(Math.abs(targetX-currentX)+Math.abs(targetY-currentY)>.003)frame=requestAnimationFrame(animateDepth);
   }
 
-  function draw(){
+  function drawDissection(){
     const box=image.getBoundingClientRect();
-    const frame=stage.getBoundingClientRect();
+    const frameBox=stage.getBoundingClientRect();
     pieces.forEach((piece,i)=>{
       const [x,y,w,h]=piece.crop;
-      const left=box.left-frame.left+x*box.width;
-      const top=box.top-frame.top+y*box.height;
-      const width=w*box.width,height=h*box.height;
-      piece.panel.style.cssText=`position:absolute;left:${left}px;top:${top}px;width:${width}px;height:${height}px;background-image:url('./imagen.jpg');background-repeat:no-repeat;background-size:${box.width}px ${box.height}px;background-position:${-x*box.width}px ${-y*box.height}px;outline:1px solid #ff5a2c;box-shadow:0 12px 30px #0008;opacity:${active===i?1:0};transform:translate(${active===i?piece.dx*box.width:0}px,${active===i?piece.dy*box.height:0}px) scale(${active===i?1.06:1});transition:transform .5s,opacity .2s;pointer-events:none;z-index:6`;
-      piece.marker.style.cssText=`position:absolute;left:${left+width/2-17}px;top:${top+height/2-17}px;width:35px;height:35px;border:1px solid #ff5a2c;border-radius:50%;background:#101112dd;color:#eeece7;font:700 11px Arial;cursor:pointer;z-index:7;pointer-events:auto`;
-      piece.marker.setAttribute('aria-pressed',String(active===i));
+      const bounds=visual.getBoundingClientRect();
+      const left=bounds.left-frameBox.left+(bounds.width-box.width)/2+x*box.width;
+      const top=bounds.top-frameBox.top+(bounds.height-box.height)/2+y*box.height;
+      const marker=piece.marker;
+      marker.style.cssText=`position:absolute;left:${left+w*box.width/2-17}px;top:${top+h*box.height/2-17}px;width:35px;height:35px;border:1px solid #ff5a2c;border-radius:50%;background:#101112dd;color:#eeece7;font:700 11px Arial;cursor:pointer;z-index:7;pointer-events:auto;opacity:${active===i?1:.72};`;
+      marker.setAttribute('aria-pressed',String(active===i));
     });
   }
 
   pieces.forEach((piece,i)=>{
-    piece.panel=document.createElement('div');
-    piece.panel.setAttribute('aria-hidden','true');
-    layer.append(piece.panel);
-    piece.marker=document.createElement('button');
-    piece.marker.type='button';
-    piece.marker.className='fallback-marker';
-    piece.marker.textContent=piece.number;
-    piece.marker.setAttribute('aria-label',`Separar fragmento ${piece.number}: ${piece.name}`);
-    layer.append(piece.marker);
-    piece.marker.addEventListener('mouseenter',()=>{active=i;draw()});
-    piece.marker.addEventListener('mouseleave',()=>{if(active===i){active=-1;draw()}});
-    piece.marker.addEventListener('click',()=>{active=active===i?-1:i;draw()});
+    piece.marker=document.createElement('button');piece.marker.type='button';piece.marker.className='fallback-marker';
+    piece.marker.textContent=piece.number;piece.marker.setAttribute('aria-label',`Separar fragmento ${piece.number}: ${piece.name}`);layer.append(piece.marker);
+    piece.marker.addEventListener('mouseenter',()=>{active=i;drawDissection()});
+    piece.marker.addEventListener('mouseleave',()=>{if(active===i){active=-1;drawDissection()}});
+    piece.marker.addEventListener('click',()=>{active=active===i?-1:i;drawDissection()});
   });
 
   visual.addEventListener('pointermove',event=>{
     if(event.pointerType==='touch')return;
     setDepth((event.clientX-baseBounds.left)/baseBounds.width*2-1,(event.clientY-baseBounds.top)/baseBounds.height*2-1);
   },{passive:true});
+  visual.addEventListener('pointerdown',event=>setDepth((event.clientX-baseBounds.left)/baseBounds.width*2-1,(event.clientY-baseBounds.top)/baseBounds.height*2-1),{passive:true});
   visual.addEventListener('pointerleave',()=>setDepth(0,0),{passive:true});
-  addEventListener('pointerout',event=>{
-    if(event.relatedTarget)return;
-    setDepth(0,0);
-  });
-  addEventListener('resize',()=>{baseBounds=visual.getBoundingClientRect();draw();paintDepthPlanes();},{passive:true});
-  if(image.complete){draw();paintDepthPlanes();}else image.addEventListener('load',()=>{draw();paintDepthPlanes();},{once:true});
-  visual.classList.contains('ready')&&depthPlanes.remove();
-  new MutationObserver(()=>{if(visual.classList.contains('ready'))depthPlanes.remove();}).observe(visual,{attributes:true,attributeFilter:['class']});
+  addEventListener('resize',()=>{baseBounds=visual.getBoundingClientRect();prepareWarp();drawDissection();},{passive:true});
+  if(image.complete){prepareWarp();drawDissection();}else image.addEventListener('load',()=>{prepareWarp();drawDissection();},{once:true});
 
-  const tilt=document.getElementById('tilt');
-  if(tilt&&'DeviceOrientationEvent'in window&&matchMedia('(pointer:coarse)').matches){
+  const removeFallback=()=>{if(visual.classList.contains('ready'))warpCanvas.remove()};
+  new MutationObserver(removeFallback).observe(visual,{attributes:true,attributeFilter:['class']});
+  if('DeviceOrientationEvent'in window&&matchMedia('(pointer:coarse)').matches){
     tilt.classList.add('available');
     let neutral=null,started=false;
     const orientation=event=>{
       if(!Number.isFinite(event.gamma)||!Number.isFinite(event.beta))return;
       if(!neutral)neutral={gamma:event.gamma,beta:event.beta};
-      setDepth((event.gamma-neutral.gamma)/17,(event.beta-neutral.beta)/17);
+      setDepth((event.gamma-neutral.gamma)/23,(event.beta-neutral.beta)/23);
       tilt.textContent='Inclinación activa';
     };
     tilt.addEventListener('click',async()=>{
       if(started)return;
       try{
         if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted')throw new Error('Permission not granted');
-        addEventListener('deviceorientation',orientation,{passive:true});
-        started=true;tilt.textContent='Mueve el móvil ↗';
-      }catch(error){tilt.textContent='Usa el dedo ↗';}
+        addEventListener('deviceorientation',orientation,{passive:true});started=true;tilt.textContent='Mueve el móvil ↗';
+      }catch(error){tilt.textContent='Usa el dedo ↗'}
     });
   }
 })();
