@@ -89,7 +89,9 @@
   function drawDissection(){
     const box=image.getBoundingClientRect();
     const frameBox=stage.getBoundingClientRect();
-    pieces.forEach((piece,i)=>{
+    addEventListener('tsil-dissection-select',event=>{active=event.detail.index;drawDissection();});
+
+  pieces.forEach((piece,i)=>{
       const [x,y,w,h]=piece.crop;
       const bounds=visual.getBoundingClientRect();
       const left=bounds.left-frameBox.left+(bounds.width-box.width)/2+x*box.width;
@@ -126,7 +128,7 @@
   const removeFallback=()=>{
     if(!visual.classList.contains('ready'))return;
     warpCanvas.remove();
-    for(const piece of pieces){piece.marker.remove();piece.fragment.remove();}
+    for(const piece of pieces)piece.marker.remove();
   };
   new MutationObserver(removeFallback).observe(visual,{attributes:true,attributeFilter:['class']});
   if('DeviceOrientationEvent'in window&&matchMedia('(pointer:coarse)').matches){
