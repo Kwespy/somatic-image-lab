@@ -136,9 +136,8 @@ function select(id){
   const count=String(readings.length).padStart(3,'0');
   $('index').textContent=id+' / '+count;
   $('field-number').textContent=id+' / '+count;
-  $('word').textContent=item[language].word;
   $('question').textContent=item[language].question;
-  $('author').textContent=item.author;
+  $('intro').textContent=item[language].intro;
   $('read-link').href='../../readings/'+item.slug+'/';
   $('read-link').textContent=copy[language].read;
   const interactive=id==='002'||id==='005';
@@ -148,10 +147,9 @@ function select(id){
   readings.forEach((reading,position)=>{
     const button=document.createElement('button');
     button.type='button';button.setAttribute('aria-current',String(reading.id===id));
-    button.setAttribute('aria-label',reading.id+' '+reading.author+': '+reading[language].word);
+    button.setAttribute('aria-label',reading.id+' '+reading.author);
     const number=document.createElement('span');number.className='num';number.textContent=reading.id;
-    const name=document.createElement('span');name.className='name';name.textContent=reading[language].word;
-    button.append(number,name);button.addEventListener('click',()=>select(reading.id));nav.append(button);
+    button.append(number);button.addEventListener('click',()=>select(reading.id));nav.append(button);
     if(position===index)requestAnimationFrame(()=>button.scrollIntoView({block:'nearest',inline:'center'}));
   });
   $('prev-reading').disabled=index===0;
