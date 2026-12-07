@@ -19,7 +19,8 @@ button,a{color:inherit;font:inherit}button{cursor:pointer}a:focus-visible,button
 header{position:absolute;z-index:3;top:0;left:0;right:0;padding:17px clamp(18px,3vw,48px);display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid rgba(255,255,255,.55);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 header a{text-decoration:none}header a:hover{text-decoration:underline}.right{display:flex;align-items:center;gap:18px}.lang{display:flex;gap:6px}.lang button{border:0;background:none;padding:3px 4px;opacity:.65}.lang button[aria-pressed=true]{color:var(--orange);opacity:1}
 .original-toggle{position:absolute;top:76px;right:clamp(18px,3vw,48px);z-index:2;background:rgba(15,15,13,.44);border:1px solid rgba(255,255,255,.75);padding:7px 11px;font-size:11px}.original-toggle:hover{background:var(--orange);border-color:var(--orange)}
-.panel{position:absolute;z-index:2;left:clamp(18px,3vw,48px);bottom:119px;max-width:min(620px,calc(100vw - 36px));text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.panel{position:absolute;z-index:2;isolation:isolate;left:clamp(18px,3vw,48px);bottom:119px;max-width:min(620px,calc(100vw - 36px));text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.panel:before{content:"";position:absolute;z-index:-1;inset:-11px -24px -11px -12px;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,4,.78),rgba(5,5,4,.45) 83%,transparent)}
 .panel-top{display:flex;flex-direction:column}.index{font-size:11px;letter-spacing:.14em;color:var(--orange);margin-bottom:10px}.question{font-size:clamp(22px,2.7vw,35px);line-height:1.1;letter-spacing:-.035em;margin:0 0 14px;max-width:600px}.intro{font-size:clamp(14px,1.3vw,17px);line-height:1.38;margin:0 0 15px;max-width:590px}.read-link{font-size:12px;text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:4px;align-self:flex-start}.read-link:hover{color:var(--orange)}
 .rail{position:absolute;z-index:3;left:clamp(18px,3vw,48px);right:clamp(18px,3vw,48px);bottom:49px;display:flex;align-items:stretch;border-top:1px solid rgba(255,255,255,.65)}
 .rail-control{flex:0 0 35px;background:rgba(12,12,11,.5);border:0;border-right:1px solid rgba(255,255,255,.35);font-size:21px;padding:0 4px}.rail-control:last-child{border-right:0;border-left:1px solid rgba(255,255,255,.35)}.rail-control:disabled{opacity:.35;cursor:default}
@@ -49,6 +50,6 @@ footer details{position:relative}footer summary{cursor:pointer;list-style:none}f
   </main>
   <footer><details><summary data-i18n="info">Sobre la fotografía</summary><div class="credit-card"><p data-i18n="credit">Foto: SRiffo, Plaza de la Dignidad, 13.12.2019. Recortes y capas: intervenciones de TSIL, no fotografías adicionales. Adaptaciones de la imagen bajo CC BY-SA 4.0.</p><a href="https://commons.wikimedia.org/wiki/File:Protesta_en_Plaza_de_la_Dignidad,_13-12-2019_durante_las_protestas_de_2019_en_Chile_(DSC_2986_v2).jpg" target="_blank" rel="noopener noreferrer" data-i18n="source">Fuente y licencia ↗</a></div></details></footer>
 </div>
-<script type="module" src="./map.js?v=20261207d"></script>
+<script type="module" src="./map.js?v=20261207e"></script>
 </body>
 </html>

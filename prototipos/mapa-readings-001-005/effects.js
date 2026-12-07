@@ -164,9 +164,9 @@ export function drawEffect(ctx,id,{photo,focus,language,photograph,W,H,mobile}){
       vignette();for(let i=0;i<4;i++){const x=220+i*170;rect(x,260,145,210,i===0?hot:ink,2);text('0'+(i+1),x+18,302,i===0?hot:ink,21);}
       arrow(750,500,280,500);tag(t('ORDEN DE APARICIÓN','ORDER OF APPEARANCE'),605,145);break;
     case '052': // Solo cambia la etiqueta; la fotografía permanece idéntica.
-      vignette();rect(165,180,670,365,ink,2);const label=f>500?t('DISTURBIO','RIOT'):t('PROTESTA','PROTEST');
-      tag(label,565,235);line(240,480,760,480,ink,2);dot(f,480,12,hot);
-      text(t('PROTESTA','PROTEST'),220,518,ink,12);text(t('DISTURBIO','RIOT'),705,518,ink,12);break;
+      vignette();rect(165,160,670,240,ink,2);const label=f>500?t('DISTURBIO','RIOT'):t('PROTESTA','PROTEST');
+      tag(label,565,215);line(240,325,760,325,ink,2);dot(f,325,12,hot);
+      text(t('PROTESTA','PROTEST'),220,370,ink,12);text(t('DISTURBIO','RIOT'),705,370,ink,12);break;
     default: break;
   }
 }

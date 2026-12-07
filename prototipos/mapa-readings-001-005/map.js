@@ -1,5 +1,5 @@
 import { readings } from './data.js?v=20261207b';
-import { drawEffect, activeEffects } from './effects.js?v=20261207d';
+import { drawEffect, activeEffects } from './effects.js?v=20261207e';
 
 const copy = {
   es: {
