@@ -1,27 +1,23 @@
-import { readings, paths } from './data.js';
+import { readings } from './data.js';
 
 const copy = {
   es: {
-    prototype:'prototipo / 001–005', title:'Una imagen, cinco preguntas', info:'Sobre la fotografía',
-    hint:'Cinco maneras de mirar', field:'Santiago de Chile / 2019',
-    follow:'Seguir esta pregunta', local:'Prototipo en revisión',
+    info:'Sobre la fotografía', field:'Santiago de Chile / 2019',
     credit:'Foto: SRiffo, Plaza de la Dignidad, 13.12.2019. Recortes y capas: intervenciones de TSIL, no fotografías adicionales. Adaptaciones de la imagen bajo CC BY-SA 4.0.',
     source:'Fuente y licencia ↗', read:'Leer el reading ↗',
     original:'Ver original', return:'Volver a la lectura', move:'Arrastra sobre la foto para mover el encuadre',
-    visual:'Fotografía intervenida que cambia con cada lectura', nav:'Cinco lecturas', failed:'No se pudo cargar la fotografía'
+    visual:'Fotografía de una protesta con preguntas de readings publicados', nav:'Lecturas publicadas', previous:'Lectura anterior', next:'Lectura siguiente', failed:'No se pudo cargar la fotografía'
   },
   en: {
-    prototype:'prototype / 001–005', title:'One image, five questions', info:'About the photograph',
-    hint:'Five ways of looking', field:'Santiago, Chile / 2019',
-    follow:'Follow this question', local:'Prototype for review',
+    info:'About the photograph', field:'Santiago, Chile / 2019',
     credit:'Photo: SRiffo, Plaza de la Dignidad, 13 Dec 2019. Crops and layers are TSIL interventions, not additional photographs. Image adaptations under CC BY-SA 4.0.',
     source:'Source and license ↗', read:'Read the reading ↗',
     original:'View original', return:'Return to reading', move:'Drag across the photograph to move the frame',
-    visual:'Photograph changing with each reading', nav:'Five readings', failed:'The photograph could not be loaded'
+    visual:'Protest photograph with questions from published readings', nav:'Published readings', previous:'Previous reading', next:'Next reading', failed:'The photograph could not be loaded'
   }
 };
 const $=id=>document.getElementById(id);
-const canvas=$('field'), imageArea=$('image-area'), nav=$('reading-nav'), pathList=$('path-list');
+const canvas=$('field'), imageArea=$('image-area'), nav=$('reading-nav');
 const originalButton=$('original-toggle');
 const photograph=new Image();
 photograph.src='./protesta-plaza-dignidad-sriffo.jpg';
@@ -94,7 +90,7 @@ function drawImage(mode){
     ctx.strokeStyle='#eee9df';ctx.lineWidth=2;ctx.strokeRect(151,125,690,445);
     ctx.strokeStyle='#ee4a20';ctx.lineWidth=2;ctx.strokeRect(173,146,690,445);
     ctx.strokeStyle='#eee9df';ctx.lineWidth=1;line(ctx,50,106,800,606);
-  }else{
+  }else if(mode==='005'){
     photo(ctx);
     ctx.fillStyle='rgba(15,15,13,.18)';ctx.fillRect(0,imageTop,W,imageHeight);
     ctx.strokeStyle='rgba(240,238,231,.61)';ctx.lineWidth=1;
@@ -106,6 +102,9 @@ function drawImage(mode){
     ctx.strokeStyle='#ee4a20';ctx.lineWidth=4;ctx.strokeRect(x,y,330,250);
     ctx.strokeStyle='#f5f2e9';ctx.lineWidth=1;
     line(ctx,x+165,y+114,x+165,y+136);line(ctx,x+154,y+125,x+176,y+125);
+  }else{
+    // Las lecturas siguientes muestran la toma sin una intervención inventada para ellas.
+    photo(ctx);
   }
   return surface;
 }
@@ -133,11 +132,12 @@ function select(id){
   originalButton.setAttribute('aria-pressed','false');
   originalButton.textContent=copy[language].original;
   const item=readings.find(reading=>reading.id===id);
-  $('index').textContent=id+' / 005';
-  $('field-number').textContent=id+' / 005';
+  const index=readings.findIndex(reading=>reading.id===id);
+  const count=String(readings.length).padStart(3,'0');
+  $('index').textContent=id+' / '+count;
+  $('field-number').textContent=id+' / '+count;
   $('word').textContent=item[language].word;
   $('question').textContent=item[language].question;
-  $('gesture').textContent=item[language].gesture;
   $('author').textContent=item.author;
   $('read-link').href='../../readings/'+item.slug+'/';
   $('read-link').textContent=copy[language].read;
@@ -145,24 +145,17 @@ function select(id){
   imageArea.classList.toggle('interactive',interactive);
   $('interaction').textContent=interactive?copy[language].move:'';
   nav.replaceChildren();
-  readings.forEach(reading=>{
+  readings.forEach((reading,position)=>{
     const button=document.createElement('button');
     button.type='button';button.setAttribute('aria-current',String(reading.id===id));
     button.setAttribute('aria-label',reading.id+' '+reading.author+': '+reading[language].word);
     const number=document.createElement('span');number.className='num';number.textContent=reading.id;
     const name=document.createElement('span');name.className='name';name.textContent=reading[language].word;
     button.append(number,name);button.addEventListener('click',()=>select(reading.id));nav.append(button);
+    if(position===index)requestAnimationFrame(()=>button.scrollIntoView({block:'nearest',inline:'center'}));
   });
-  pathList.replaceChildren();
-  paths.filter(path=>path.from===id||path.to===id).forEach(path=>{
-    const target=path.from===id?path.to:path.from;
-    const next=readings.find(reading=>reading.id===target);
-    const button=document.createElement('button');button.type='button';
-    const number=document.createElement('b');number.textContent=target+' ↗';
-    button.append(number,document.createTextNode(path[language]));
-    button.setAttribute('aria-label',next[language].word+': '+path[language]);
-    button.addEventListener('click',()=>select(target));pathList.append(button);
-  });
+  $('prev-reading').disabled=index===0;
+  $('next-reading').disabled=index===readings.length-1;
   updateVisual();
 }
 function setLanguage(lang){
@@ -172,6 +165,8 @@ function setLanguage(lang){
   document.querySelectorAll('[data-lang]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lang===lang)));
   imageArea.setAttribute('aria-label',copy[lang].visual);
   nav.setAttribute('aria-label',copy[lang].nav);
+  $('prev-reading').setAttribute('aria-label',copy[lang].previous);
+  $('next-reading').setAttribute('aria-label',copy[lang].next);
   select(selected);
 }
 function setFocus(event){
@@ -193,6 +188,14 @@ function init(){
     $('field').replaceWith(Object.assign(document.createElement('p'),{textContent:copy[language].failed}));
   });
   document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
+  $('prev-reading').addEventListener('click',()=>{
+    const index=readings.findIndex(reading=>reading.id===selected);
+    if(index>0)select(readings[index-1].id);
+  });
+  $('next-reading').addEventListener('click',()=>{
+    const index=readings.findIndex(reading=>reading.id===selected);
+    if(index<readings.length-1)select(readings[index+1].id);
+  });
   originalButton.addEventListener('click',()=>{
     showOriginal=!showOriginal;
     originalButton.setAttribute('aria-pressed',String(showOriginal));
