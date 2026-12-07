@@ -87,26 +87,33 @@
   }
 
   function drawDissection(){
+    if(!image.complete||!image.naturalWidth)return;
     const box=image.getBoundingClientRect();
     const frameBox=stage.getBoundingClientRect();
-    addEventListener('tsil-dissection-select',event=>{active=event.detail.index;drawDissection();});
-
-  pieces.forEach((piece,i)=>{
+    pieces.forEach((piece,i)=>{
       const [x,y,w,h]=piece.crop;
       const bounds=visual.getBoundingClientRect();
-      const left=bounds.left-frameBox.left+(bounds.width-box.width)/2+x*box.width;
-      const top=bounds.top-frameBox.top+(bounds.height-box.height)/2+y*box.height;
+      const mobile=matchMedia('(max-width:600px)').matches;
+      const coverScale=mobile?Math.max(bounds.width/image.naturalWidth,bounds.height/image.naturalHeight):1;
+      const renderedWidth=mobile?image.naturalWidth*coverScale:box.width;
+      const renderedHeight=mobile?image.naturalHeight*coverScale:box.height;
+      const originX=bounds.left-frameBox.left+(bounds.width-renderedWidth)/2;
+      const originY=bounds.top-frameBox.top+(bounds.height-renderedHeight)/2;
+      const left=originX+x*renderedWidth;
+      const top=originY+y*renderedHeight;
       const marker=piece.marker;
-      marker.style.cssText=`position:absolute;left:${left+w*box.width/2-17}px;top:${top+h*box.height/2-17}px;width:35px;height:35px;border:1px solid #ff5a2c;border-radius:50%;background:#101112dd;color:#eeece7;font:700 11px Arial;cursor:pointer;z-index:7;pointer-events:auto;opacity:${active===i?1:.72};`;
+      const markerSize=mobile?44:35;
+      marker.style.cssText=`position:absolute;left:${left+w*renderedWidth/2-markerSize/2}px;top:${top+h*renderedHeight/2-markerSize/2}px;width:${markerSize}px;height:${markerSize}px;border:1px solid #ff5a2c;border-radius:50%;background:#101112dd;color:#eeece7;font:700 11px Arial;cursor:pointer;z-index:7;pointer-events:auto;opacity:${active===i?1:.72};`;
       marker.setAttribute('aria-pressed',String(active===i));
       const fragment=piece.fragment;
       fragment.style.left=`${left}px`;fragment.style.top=`${top}px`;
-      fragment.style.width=`${w*box.width}px`;fragment.style.height=`${h*box.height}px`;
+      fragment.style.width=`${w*renderedWidth}px`;fragment.style.height=`${h*renderedHeight}px`;
       fragment.style.opacity=active===i?'1':'0';
-      fragment.style.transform=active===i?`translate(${piece.dx*box.width}px,${piece.dy*box.height}px) scale(1.025)`:'translate(0,0) scale(1)';
+      fragment.style.transform=active===i?`translate(${piece.dx*renderedWidth}px,${piece.dy*renderedHeight}px) scale(1.025)`:'translate(0,0) scale(1)';
     });
   }
 
+  addEventListener('tsil-dissection-select',event=>{active=event.detail.index;drawDissection();});
   pieces.forEach((piece,i)=>{
     piece.marker=document.createElement('button');piece.marker.type='button';piece.marker.className='fallback-marker';
     piece.marker.textContent=piece.number;piece.marker.setAttribute('aria-label',`Separar fragmento ${piece.number}: ${piece.name}`);layer.append(piece.marker);
