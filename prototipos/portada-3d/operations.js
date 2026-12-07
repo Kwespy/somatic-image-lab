@@ -4,7 +4,6 @@
   const image=document.querySelector('.fallback');
   const stage=document.querySelector('.stage');
   const visual=document.getElementById('visual');
-  const tilt=document.getElementById('tilt');
   if(!layer||!image||!stage||!visual)return;
 
   const pieces=[
@@ -124,23 +123,27 @@
   addEventListener('resize',()=>{baseBounds=visual.getBoundingClientRect();prepareWarp();drawDissection();},{passive:true});
   if(image.complete){prepareWarp();drawDissection();}else image.addEventListener('load',()=>{prepareWarp();drawDissection();},{once:true});
 
-  const removeFallback=()=>{if(visual.classList.contains('ready'))warpCanvas.remove()};
+  const removeFallback=()=>{
+    if(!visual.classList.contains('ready'))return;
+    warpCanvas.remove();
+    for(const piece of pieces){piece.marker.remove();piece.fragment.remove();}
+  };
   new MutationObserver(removeFallback).observe(visual,{attributes:true,attributeFilter:['class']});
   if('DeviceOrientationEvent'in window&&matchMedia('(pointer:coarse)').matches){
-    tilt.classList.add('available');
     let neutral=null,started=false;
     const orientation=event=>{
       if(!Number.isFinite(event.gamma)||!Number.isFinite(event.beta))return;
       if(!neutral)neutral={gamma:event.gamma,beta:event.beta};
       setDepth((event.gamma-neutral.gamma)/23,(event.beta-neutral.beta)/23);
-      tilt.textContent='Inclinación activa';
     };
-    tilt.addEventListener('click',async()=>{
+    const startOrientation=async()=>{
       if(started)return;
       try{
-        if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted')throw new Error('Permission not granted');
-        addEventListener('deviceorientation',orientation,{passive:true});started=true;tilt.textContent='Mueve el móvil ↗';
-      }catch(error){tilt.textContent='Usa el dedo ↗'}
-    });
+        if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted')return;
+        addEventListener('deviceorientation',orientation,{passive:true});started=true;
+      }catch{}
+    };
+    if(typeof DeviceOrientationEvent.requestPermission==='function')visual.addEventListener('pointerdown',startOrientation,{once:true,passive:true});
+    else {addEventListener('deviceorientation',orientation,{passive:true});started=true;}
   }
 })();
