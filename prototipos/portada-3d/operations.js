@@ -55,7 +55,7 @@
 
   function drawWarp(){
     if(!sourcePixels||!depthValues||!outputPixels)return;
-    const shiftX=currentX*.17*width,shiftY=currentY*.17*height;
+    const shiftX=currentX*.27*width,shiftY=currentY*.27*height;
     const source=sourcePixels,destination=outputPixels.data;
     for(let y=0;y<height;y++)for(let x=0;x<width;x++){
       const i=y*width+x,depth=depthValues[i];
@@ -105,7 +105,6 @@
   });
 
   visual.addEventListener('pointermove',event=>{
-    if(event.pointerType==='touch')return;
     setDepth((event.clientX-baseBounds.left)/baseBounds.width*2-1,(event.clientY-baseBounds.top)/baseBounds.height*2-1);
   },{passive:true});
   visual.addEventListener('pointerdown',event=>setDepth((event.clientX-baseBounds.left)/baseBounds.width*2-1,(event.clientY-baseBounds.top)/baseBounds.height*2-1),{passive:true});
