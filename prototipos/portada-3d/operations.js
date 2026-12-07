@@ -49,8 +49,9 @@
   function paintDepthPlanes(){
     if(!image.complete||!image.naturalWidth)return;
     const imageRect=image.getBoundingClientRect(),visualRect=visual.getBoundingClientRect();
-    const w=imageRect.width,h=imageRect.height,dpr=Math.min(devicePixelRatio||1,2);
-    Object.assign(depthPlanes.style,{left:`${imageRect.left-visualRect.left}px`,top:`${imageRect.top-visualRect.top}px`,width:`${w}px`,height:`${h}px`});
+    const scale=visualRect.width/(visual.offsetWidth||visualRect.width);
+    const w=imageRect.width/scale,h=imageRect.height/scale,dpr=Math.min(devicePixelRatio||1,2);
+    Object.assign(depthPlanes.style,{left:`${(imageRect.left-visualRect.left)/scale}px`,top:`${(imageRect.top-visualRect.top)/scale}px`,width:`${w}px`,height:`${h}px`});
     for(const {name,canvas} of surfaces){
       canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
       canvas.style.width=`${w}px`;canvas.style.height=`${h}px`;
@@ -80,10 +81,11 @@
     visual.style.setProperty('--depth-x',`${x}px`);
     visual.style.setProperty('--depth-y',`${y}px`);
     layer.style.transform=`translate3d(${x}px,${y}px,0)`;
+    const intensity=Math.min(1,Math.hypot(depthCurrentX,depthCurrentY));
     for(const {name,canvas} of surfaces){
-      const factor=name==='background'?.22:name==='figure'?.82:1.28;
-      const scale=name==='background'?1.06:name==='figure'?1.10:1.16;
-      canvas.style.transform=`translate3d(${x*factor}px,${y*factor}px,0) scale(${scale})`;
+      const factor=name==='background'?.18:name==='figure'?1.0:1.65;
+      const expansion=name==='background'?.025:name==='figure'?.11:.18;
+      canvas.style.transform=`translate3d(${x*factor}px,${y*factor}px,0) scale(${1+intensity*expansion})`;
     }
     if(Math.abs(depthX-depthCurrentX)+Math.abs(depthY-depthCurrentY)>.004)depthFrame=requestAnimationFrame(animateDepth);
   }
@@ -121,6 +123,7 @@
     if(event.pointerType==='touch')return;
     setDepth((event.clientX-baseBounds.left)/baseBounds.width*2-1,(event.clientY-baseBounds.top)/baseBounds.height*2-1);
   },{passive:true});
+  visual.addEventListener('pointerleave',()=>setDepth(0,0),{passive:true});
   addEventListener('pointerout',event=>{
     if(event.relatedTarget)return;
     setDepth(0,0);
