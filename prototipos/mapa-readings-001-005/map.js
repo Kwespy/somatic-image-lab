@@ -1,5 +1,5 @@
 import { readings } from './data.js?v=20261207b';
-import { drawEffect, activeEffects } from './effects.js?v=20261207e';
+import { drawEffect, activeEffects } from './effects.js?v=20261207g';
 
 const copy = {
   es: {
@@ -18,7 +18,8 @@ const copy = {
   }
 };
 const $=id=>document.getElementById(id);
-const canvas=$('field'), imageArea=$('image-area'), nav=$('reading-nav');
+const canvas=$('field'), imageArea=$('image-area'), nav=$('reading-nav'), labelLayer=$('effect-labels');
+const surface=document.createElement('canvas');
 const originalButton=$('original-toggle');
 const photograph=new Image();
 photograph.src='./protesta-plaza-dignidad-sriffo.jpg';
@@ -45,15 +46,17 @@ function background(ctx){
 function line(ctx,x1,y1,x2,y2){
   ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
 }
-function label(ctx,text,x,y){
-  ctx.font='600 13px Arial, sans-serif';ctx.fillText(text,x,y);
-}
 function drawImage(mode,mobile=false){
-  const surface=document.createElement('canvas');
-  surface.width=W;surface.height=H;
+  const scale=Math.min(3,Math.max(1,canvas.width/W,canvas.height/H));
+  const sw=Math.round(W*scale),sh=Math.round(H*scale);
+  if(surface.width!==sw||surface.height!==sh){surface.width=sw;surface.height=sh;}
   const ctx=surface.getContext('2d');
+  ctx.setTransform(scale,0,0,scale,0,0);
+  ctx.clearRect(0,0,W,H);
+  const labels=[];
+  const addLabel=(text,x,y,color,size,kind='plain')=>labels.push({text,x,y,color,size,kind});
   background(ctx);
-  if(showOriginal){photo(ctx);return surface;}
+  if(showOriginal){photo(ctx);return {surface,labels,scale};}
   if(mode==='001'){
     // El retrato vertical es un recorte de la misma toma, nunca una segunda fotografía.
     photo(ctx);
@@ -76,13 +79,11 @@ function drawImage(mode,mobile=false){
     });
   }else if(mode==='003'){
     photo(ctx);
-    ctx.fillStyle='rgba(17,17,15,.88)';ctx.fillRect(0,552,W,188);
-    ctx.fillStyle='#f0eee7';ctx.font='600 32px Arial, sans-serif';
-    ctx.fillText('13.12.2019',32,603);
-    ctx.font='17px Arial, sans-serif';ctx.fillText('PLAZA DE LA DIGNIDAD · SANTIAGO',32,638);
-    ctx.fillText('SRiffo / WIKIMEDIA COMMONS',32,669);
-    ctx.strokeStyle='#ee4a20';ctx.lineWidth=4;line(ctx,32,705,966,705);
-    ctx.fillStyle='#ee4a20';ctx.fillRect(32,705,154,4);
+    ctx.fillStyle='rgba(17,17,15,.88)';ctx.fillRect(620,166,355,192);
+    addLabel('13.12.2019',640,222,'#f0eee7',30);
+    addLabel('PLAZA DE LA DIGNIDAD · SANTIAGO',640,263,'#f0eee7',12);
+    addLabel('SRiffo / WIKIMEDIA COMMONS',640,300,'#f0eee7',12);
+    ctx.fillStyle='#ee4a20';ctx.fillRect(640,329,295,4);
   }else if(mode==='004'){
     photo(ctx);
     ctx.fillStyle='rgba(16,16,14,.32)';ctx.fillRect(0,imageTop,W,imageHeight);
@@ -104,9 +105,9 @@ function drawImage(mode,mobile=false){
     ctx.strokeStyle='#f5f2e9';ctx.lineWidth=1;
     line(ctx,x+165,y+114,x+165,y+136);line(ctx,x+154,y+125,x+176,y+125);
   }else{
-    drawEffect(ctx,mode,{photo,focus,language,photograph,W,H,mobile});
+    drawEffect(ctx,mode,{photo,focus,language,photograph,W,H,mobile,label:addLabel});
   }
-  return surface;
+  return {surface,labels,scale};
 }
 function updateVisual(){
   if(!imageReady)return;
@@ -114,26 +115,45 @@ function updateVisual(){
   if(!ctx)return;
   const aspect=canvas.width/canvas.height;
   const mobile=aspect<.72;
-  const source=drawImage(selected,mobile);
+  const {surface:source,labels,scale}=drawImage(selected,mobile);
   const sourceAspect=W/H;
   let sx=0,sy=0,sw=W,sh=H;
   if(aspect>sourceAspect){sh=W/aspect;sy=(H-sh)/2;}
   else{sw=H*aspect;sx=(W-sw)/2;}
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  const inset=mobile&&!showOriginal&&Number(selected)>5;
+  const inset=mobile&&!showOriginal;
   if(inset){
     photo(ctx,0,0,canvas.width,canvas.height);
     ctx.fillStyle='rgba(8,8,7,.28)';ctx.fillRect(0,0,canvas.width,canvas.height);
-  }else ctx.drawImage(source,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
+  }else ctx.drawImage(source,sx*scale,sy*scale,sw*scale,sh*scale,0,0,canvas.width,canvas.height);
+  let box;
   if(inset){
     const width=Math.min(canvas.width*.94,canvas.height*.65);
     const height=width*H/W;
     const left=(canvas.width-width)/2;
     const top=canvas.height*.16;
     ctx.fillStyle='rgba(8,8,7,.6)';ctx.fillRect(left-5,top-5,width+10,height+10);
-    ctx.drawImage(source,0,0,W,H,left,top,width,height);
+    ctx.drawImage(source,0,0,source.width,source.height,left,top,width,height);
     ctx.strokeStyle='#f2eee5';ctx.lineWidth=Math.max(2,canvas.width/240);ctx.strokeRect(left,top,width,height);
+    box={left,top,width,height};
   }
+  const cssW=imageArea.clientWidth,cssH=imageArea.clientHeight;
+  const ratio=cssW/canvas.width;
+  const elements=labels.map(({text,x,y,color,size,kind})=>{
+    const element=document.createElement('span');
+    element.className='effect-label'+(kind==='tag'?' tag':'');
+    element.textContent=text;
+    const px=inset?box.left+x/W*box.width:(x-sx)/sw*canvas.width;
+    const py=inset?box.top+y/H*box.height:(y-sy)/sh*canvas.height;
+    const fontScale=inset?box.width/W:canvas.width/sw;
+    element.style.left=`${px*ratio}px`;
+    element.style.top=`${py*ratio}px`;
+    element.style.fontSize=`${Math.max(inset?10:9,Math.min(46,size*fontScale*ratio))}px`;
+    element.style.color=color;
+    if(kind==='tag')element.style.maxWidth=`${Math.max(50,cssW-px*ratio-9)}px`;
+    return element;
+  });
+  labelLayer.replaceChildren(...elements);
 }
 function resize(){
   const w=imageArea.clientWidth,h=imageArea.clientHeight;
@@ -185,6 +205,13 @@ function setLanguage(lang){
 function setFocus(event){
   const bounds=canvas.getBoundingClientRect();
   const w=bounds.width,h=bounds.height;
+  if(w/h<.72&&!showOriginal){
+    const width=Math.min(w*.94,h*.65),height=width*H/W;
+    const left=(w-width)/2,top=h*.16;
+    focus.x=Math.max(0,Math.min(W,(event.clientX-bounds.left-left)/width*W));
+    focus.y=Math.max(0,Math.min(H,(event.clientY-bounds.top-top)/height*H));
+    updateVisual();return;
+  }
   const imageAspect=W/H, aspect=w/h;
   const visibleW=aspect>imageAspect?w:h*imageAspect;
   const visibleH=aspect>imageAspect?w/imageAspect:h;

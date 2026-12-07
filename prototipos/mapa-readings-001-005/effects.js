@@ -4,15 +4,15 @@ const ink='#f2eee5', hot='#ff5a2c', dark='rgba(12,12,11,.78)';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const activeEffects=new Set(['007','008','011','018','021','027','029','030','033','036','043','045','050','052']);
 
-export function drawEffect(ctx,id,{photo,focus,language,photograph,W,H,mobile}){
+export function drawEffect(ctx,id,{photo,focus,language,photograph,W,H,mobile,label}){
   const t=(es,en)=>language==='en'?en:es;
   const line=(x,y,X,Y,color=ink,width=2)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke();};
   const rect=(x,y,w,h,color=ink,width=2)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.strokeRect(x,y,w,h);};
   const fill=(x,y,w,h,color=dark)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
   const dot=(x,y,r=5,color=hot)=>{ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();};
   const circle=(x,y,r,color=ink,width=2)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();};
-  const text=(s,x,y,color=ink,size=13)=>{ctx.fillStyle=color;ctx.font=`600 ${size*(mobile?1.45:1)}px Arial, sans-serif`;ctx.fillText(s,x,y);};
-  const tag=(s,x=665,y=135)=>{const w=Math.min(360,Math.max(92,s.length*(mobile?10:8)+23));fill(x,y-(mobile?32:22),w,mobile?43:32,'rgba(12,12,11,.82)');text(s,x+10,y,ink,12);};
+  const text=(s,x,y,color=ink,size=13)=>label(s,x,y,color,size);
+  const tag=(s,x=665,y=135)=>label(s,x,y,ink,12,'tag');
   const arrow=(x,y,X,Y,color=hot)=>{line(x,y,X,Y,color,2);const a=Math.atan2(Y-y,X-x);line(X,Y,X-12*Math.cos(a-.5),Y-12*Math.sin(a-.5),color,2);line(X,Y,X-12*Math.cos(a+.5),Y-12*Math.sin(a+.5),color,2);};
   const crop=(x,y,w,h,dx,dy,dw,dh)=>{ctx.drawImage(photograph,x,y,w,h,dx,dy,dw,dh);};
   const window=(x,y,w,h)=>{fill(0,0,W,H,'rgba(8,9,10,.64)');ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();photo(ctx);ctx.restore();rect(x,y,w,h,hot,3);};
@@ -75,7 +75,7 @@ export function drawEffect(ctx,id,{photo,focus,language,photograph,W,H,mobile}){
       line(x,145,x+25,260,hot,3);line(x+25,260,x-17,365,hot,3);line(x-17,365,x+12,510,hot,3);tag(t('FALLA DEL ENCUADRE','FRAME FAILURE'),665,135);break;
     case '022': // La cantidad de participantes no decide por sí sola el poder.
       vignette();for(let i=0;i<7;i++){circle(215+i*96,255,25,ink,2);line(215+i*96,280,215+i*96,380,ink,2);}
-      rect(355,420,300,105,hot,2);text(t('¿QUIÉN DECIDE?','WHO DECIDES?'),393,481,ink,20);for(let i=0;i<7;i++)arrow(215+i*96,385,470,420,ink);break;
+      rect(645,388,280,105,hot,2);text(t('¿QUIÉN DECIDE?','WHO DECIDES?'),674,449,ink,20);for(let i=0;i<7;i++)arrow(215+i*96,385,720,388,ink);break;
     case '023': // La apariencia inmediata conserva un tiempo de producción oculto.
       vignette();for(let i=0;i<8;i++)rect(170+i*43,205+i*18,390,245,i===7?hot:ink,1);
       for(let i=0;i<6;i++)dot(250+i*82,575,5,hot);tag(t('ARCHIVO · ENERGÍA · TIEMPO','ARCHIVE · ENERGY · TIME'),570,155);break;
@@ -92,7 +92,7 @@ export function drawEffect(ctx,id,{photo,focus,language,photograph,W,H,mobile}){
       vignette();ctx.save();ctx.beginPath();ctx.arc(f,g,174,0,Math.PI*2);ctx.clip();photo(ctx,-175,-130,1330,990);ctx.restore();circle(f,g,174,hot,3);
       for(let i=0;i<20;i++)dot(f-120+(i*49)%235,g-105+(i*71)%210,1.3,'rgba(240,238,230,.6)');tag(t('CERCA DE LA SUPERFICIE','CLOSE TO THE SURFACE'),635,145);break;
     case '028': // Un archivo sin nombre deja abierta la relación que lo transmite.
-      vignette();rect(225,185,570,360,ink,2);fill(225,474,570,71,'rgba(10,10,9,.8)');text(t('NOMBRE: __________________','NAME: __________________'),252,516,ink,17);
+      vignette();rect(225,135,570,310,ink,2);fill(225,384,570,61,'rgba(10,10,9,.8)');text(t('NOMBRE: __________________','NAME: __________________'),252,422,ink,17);
       tag(t('¿QUIÉN RECUERDA?','WHO REMEMBERS?'),625,145);break;
     case '029': // Un diagrama desordena el cliché reconocible.
       vignette();for(let i=0;i<15;i++){let x=280+i*37,y=210+(i%3)*53;line(x,y,x+135,y+140,i%4?ink:hot,8);}
@@ -156,7 +156,7 @@ export function drawEffect(ctx,id,{photo,focus,language,photograph,W,H,mobile}){
       tag(t('FUERA DEL CENTRO','AWAY FROM THE CENTRE'),625,145);break;
     case '049': // Publicar no equivale a ser visto: filtro en el camino.
       vignette();rect(225,205,250,275,ink,2);rect(650,205,250,275,ink,2);fill(540,180,60,355,'rgba(10,10,9,.92)');rect(540,180,60,355,hot,2);
-      arrow(475,343,540,343);line(540,230,600,460,hot,5);text(t('PUBLICADA','POSTED'),275,510,ink,14);text(t('VISIBLE','VISIBLE'),727,510,ink,14);break;
+      arrow(475,343,540,343);line(540,230,600,460,hot,5);text(t('PUBLICADA','POSTED'),275,192,ink,14);text(t('VISIBLE','VISIBLE'),727,192,ink,14);break;
     case '050': // Pausas y desplazamientos dejan una secuencia calculable.
       vignette();for(let i=0;i<7;i++){const x=240+i*91,y=250+Math.sin(i*1.5)*90;dot(x,y,8,i===6?hot:ink);if(i)arrow(240+(i-1)*91,250+Math.sin((i-1)*1.5)*90,x,y,hot);}
       circle(f,g,60,hot,2);tag(t('RASTROS → PREDICCIÓN','TRACES → PREDICTION'),630,145);break;
