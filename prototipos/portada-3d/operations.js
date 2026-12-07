@@ -25,6 +25,11 @@
   function prepareWarp(){
     if(!image.complete||!image.naturalWidth)return;
     width=image.naturalWidth;height=image.naturalHeight;
+    for(const piece of pieces){
+      const [x,y,w,h]=piece.crop;
+      piece.fragment.width=Math.round(w*width);piece.fragment.height=Math.round(h*height);
+      piece.fragment.getContext('2d').drawImage(image,x*width,y*height,w*width,h*height,0,0,piece.fragment.width,piece.fragment.height);
+    }
     warpCanvas.width=width;warpCanvas.height=height;
     const source=document.createElement('canvas');source.width=width;source.height=height;
     const sourceContext=source.getContext('2d',{willReadFrequently:true});
@@ -93,12 +98,19 @@
       const marker=piece.marker;
       marker.style.cssText=`position:absolute;left:${left+w*box.width/2-17}px;top:${top+h*box.height/2-17}px;width:35px;height:35px;border:1px solid #ff5a2c;border-radius:50%;background:#101112dd;color:#eeece7;font:700 11px Arial;cursor:pointer;z-index:7;pointer-events:auto;opacity:${active===i?1:.72};`;
       marker.setAttribute('aria-pressed',String(active===i));
+      const fragment=piece.fragment;
+      fragment.style.left=`${left}px`;fragment.style.top=`${top}px`;
+      fragment.style.width=`${w*box.width}px`;fragment.style.height=`${h*box.height}px`;
+      fragment.style.opacity=active===i?'1':'0';
+      fragment.style.transform=active===i?`translate(${piece.dx*box.width}px,${piece.dy*box.height}px) scale(1.025)`:'translate(0,0) scale(1)';
     });
   }
 
   pieces.forEach((piece,i)=>{
     piece.marker=document.createElement('button');piece.marker.type='button';piece.marker.className='fallback-marker';
     piece.marker.textContent=piece.number;piece.marker.setAttribute('aria-label',`Separar fragmento ${piece.number}: ${piece.name}`);layer.append(piece.marker);
+    piece.fragment=document.createElement('canvas');piece.fragment.className='fallback-fragment';piece.fragment.setAttribute('aria-hidden','true');
+    piece.fragment.style.cssText='position:absolute;z-index:6;pointer-events:none;opacity:0;box-shadow:0 12px 30px #0009;outline:1px solid #ff5a2c;transition:transform .35s ease,opacity .2s ease';layer.append(piece.fragment);
     piece.marker.addEventListener('mouseenter',()=>{active=i;drawDissection()});
     piece.marker.addEventListener('mouseleave',()=>{if(active===i){active=-1;drawDissection()}});
     piece.marker.addEventListener('click',()=>{active=active===i?-1:i;drawDissection()});
