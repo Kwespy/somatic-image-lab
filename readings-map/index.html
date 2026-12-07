@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de lecturas — The Somatic Image Lab</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#f4f1e9;--orange:#ff5a2c;--shade:#121210}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--shade);color:var(--ink);font:15px/1.35 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.shell{position:relative;width:100%;height:100vh;height:100dvh;min-height:500px;overflow:hidden}
+.image-area{position:absolute;inset:0;background:#1a1917}.image-area img,.image-area canvas{position:absolute;inset:0;display:block;width:100%;height:100%}.image-area img{object-fit:cover}.image-area.interactive canvas{cursor:move;touch-action:none}
+.image-area:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.4),transparent 25%,transparent 55%,rgba(0,0,0,.75))}
+.effect-labels{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}.effect-label{position:absolute;display:block;white-space:nowrap;line-height:1;font-family:Arial,Helvetica,sans-serif;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.65);transform:translateY(-85%)}.effect-label.tag{padding:7px 10px;background:rgba(12,12,11,.86);transform:translateY(-78%)}
+.field-label{position:absolute;left:clamp(18px,3vw,48px);top:76px;color:#fff;text-shadow:0 1px 5px #111;font-size:10px;letter-spacing:.13em;text-transform:uppercase;z-index:1}.field-number{display:none}
+.interaction{position:absolute;right:clamp(18px,3vw,48px);bottom:134px;z-index:1;font-size:11px;text-shadow:0 1px 5px #111}
+header{position:absolute;z-index:3;top:0;left:0;right:0;padding:17px clamp(18px,3vw,48px);display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid rgba(255,255,255,.55);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+header a{text-decoration:none}header a:hover{text-decoration:underline}.right{display:flex;align-items:center;gap:18px}.lang{display:flex;gap:6px}.lang button{border:0;background:none;padding:3px 4px;opacity:.65}.lang button[aria-pressed=true]{color:var(--orange);opacity:1}
+.all-readings{position:absolute;top:76px;right:clamp(18px,3vw,48px);z-index:2;text-decoration:none;background:rgba(15,15,13,.44);border:1px solid rgba(255,255,255,.75);padding:6px 9px;font-size:10px}.all-readings:hover{background:var(--orange);border-color:var(--orange)}
+.panel{position:absolute;z-index:2;isolation:isolate;left:clamp(18px,3vw,48px);bottom:119px;max-width:min(620px,calc(100vw - 36px));text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.panel:before{content:"";position:absolute;z-index:-1;inset:-11px -24px -11px -12px;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,4,.78),rgba(5,5,4,.45) 83%,transparent)}
+.panel-top{display:flex;flex-direction:column}.index{font-size:11px;letter-spacing:.14em;color:var(--orange);margin-bottom:10px}.question{font-size:clamp(22px,2.7vw,35px);line-height:1.1;letter-spacing:-.035em;margin:0 0 14px;max-width:600px}.intro{font-size:clamp(14px,1.3vw,17px);line-height:1.38;margin:0 0 15px;max-width:590px}.read-link{font-size:12px;text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:4px;align-self:flex-start}.read-link:hover{color:var(--orange)}
+.rail{position:absolute;z-index:3;left:clamp(18px,3vw,48px);right:clamp(18px,3vw,48px);bottom:49px;display:flex;align-items:stretch;border-top:1px solid rgba(255,255,255,.65)}
+.rail-control{flex:0 0 35px;background:rgba(12,12,11,.5);border:0;border-right:1px solid rgba(255,255,255,.35);font-size:21px;padding:0 4px}.rail-control:last-child{border-right:0;border-left:1px solid rgba(255,255,255,.35)}.rail-control:disabled{opacity:.35;cursor:default}
+nav{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 clamp(48px,6vw,78px);text-align:center;border:0;border-right:1px solid rgba(255,255,255,.35);background:transparent;padding:11px 5px;color:#c5c3bd;min-width:0;scroll-snap-align:start}nav button:last-child{border-right:0}nav button:hover,nav button[aria-current=true]{color:#fff}nav button[aria-current=true] .num{color:var(--orange)}
+nav .num{display:block;font-size:14px;letter-spacing:.06em}
+footer{position:absolute;z-index:3;bottom:0;left:0;right:0;min-height:39px;padding:8px clamp(18px,3vw,48px);border-top:1px solid rgba(255,255,255,.3);background:rgba(12,12,11,.62);font-size:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+footer details{position:relative}footer summary{cursor:pointer;list-style:none}footer summary::-webkit-details-marker{display:none}footer summary:after{content:" +";color:var(--orange)}footer details[open] summary:after{content:" −"}
+.credit-card{position:absolute;bottom:27px;left:0;width:min(410px,calc(100vw - 36px));padding:15px;background:rgba(16,16,14,.96);border:1px solid rgba(255,255,255,.6);line-height:1.5;box-shadow:0 7px 25px rgba(0,0,0,.3)}
+.credit-card p{margin:0 0 8px}.credit-card a{color:var(--orange)}
+@media(max-width:600px){
+ header{padding:14px 16px;font-size:9px}.right{gap:9px}.field-label{top:58px;left:16px;font-size:9px}.all-readings{top:56px;right:16px;font-size:9px;padding:5px 7px}
+ .panel{left:16px;bottom:116px;max-width:calc(100vw - 32px)}.question{font-size:clamp(18px,5.2vw,24px);margin-bottom:10px;max-width:95%}.intro{font-size:13px;line-height:1.32;margin-bottom:11px}.read-link{font-size:11px}
+ .rail{left:16px;right:16px;bottom:51px}.rail-control{flex-basis:27px;font-size:17px}nav button{flex-basis:46px;padding:10px 4px}nav .num{font-size:12px}
+ footer{padding:8px 16px;font-size:9px}.interaction{right:16px;top:97px;bottom:auto;font-size:10px}
+}
+@media(max-height:650px){.panel{bottom:106px}.question{font-size:18px}.intro{font-size:12px;line-height:1.25}.interaction{bottom:110px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="image-area" id="image-area" aria-label="Fotografía intervenida que cambia con cada lectura"><img src="../prototipos/mapa-readings-001-005/protesta-plaza-dignidad-sriffo.jpg" alt="Manifestación en Plaza de la Dignidad, Santiago de Chile, 13 de diciembre de 2019. Fotografía de SRiffo."><canvas id="field" aria-hidden="true"></canvas><div class="effect-labels" id="effect-labels" aria-hidden="true"></div><span class="field-label" data-i18n="field">Santiago de Chile / 2019</span><a class="all-readings" href="../maquina-del-error/" data-i18n="all">Ver todos los readings ↗</a><span class="interaction" id="interaction"></span><span class="field-number" id="field-number">001 / 052</span></div>
+  <header><a href="../">The Somatic Image Lab</a><div class="right"><div class="lang" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
+  <main>
+    <section class="panel" aria-live="polite"><div class="panel-top"><div class="index" id="index">001 / 052</div><h1 class="question" id="question"></h1><p class="intro" id="intro"></p><a class="read-link" id="read-link" href="../readings/001-peter-weibel/">Leer el reading ↗</a></div></section>
+    <div class="rail"><button class="rail-control" id="prev-reading" type="button" aria-label="Lectura anterior">←</button><nav id="reading-nav" aria-label="Lecturas publicadas"></nav><button class="rail-control" id="next-reading" type="button" aria-label="Lectura siguiente">→</button></div>
+  </main>
+  <footer><details><summary data-i18n="info">Sobre la fotografía</summary><div class="credit-card"><p data-i18n="credit">Foto: SRiffo, Plaza de la Dignidad, 13.12.2019. Recortes y capas: intervenciones de TSIL, no fotografías adicionales. Adaptaciones de la imagen bajo CC BY-SA 4.0.</p><a href="https://commons.wikimedia.org/wiki/File:Protesta_en_Plaza_de_la_Dignidad,_13-12-2019_durante_las_protestas_de_2019_en_Chile_(DSC_2986_v2).jpg" target="_blank" rel="noopener noreferrer" data-i18n="source">Fuente y licencia ↗</a></div></details></footer>
+</div>
+<script type="module" src="./map.js?v=20261207h"></script>
+</body>
+</html>
