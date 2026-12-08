@@ -247,7 +247,6 @@ export function drawEffect(ctx,id,{photo,focus,language,photograph,W,H,mobile,la
       ctx.save();ctx.beginPath();ctx.rect(mx,my,520,360);ctx.clip();photo(ctx,mx-65,my-35,650,430);ctx.restore();
       rect(mx,my,520,360,ink,2);rect(mx+15,my-14,520,360,hot,2);
       fill(mx+28,my+290,200,42,'rgba(9,10,11,.83)');text(t('IMAGEN SOLA','IMAGE ALONE'),mx+40,my+317,ink,12);
-      line(mx+534,my+60,mx+610,my+15,hot,2);
       tag(t('EL CONTEXTO QUEDA FUERA','CONTEXT FALLS OUTSIDE'),mx+470,my-28);break;
     default:
       vignette();
