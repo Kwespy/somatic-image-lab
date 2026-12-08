@@ -48,6 +48,7 @@ fi
 echo "3/5 · Verificando el paquete"
 /usr/bin/python3 "$SITE/scripts/verify_reading_publish.py" --all
 git add data/readings.json maquina-del-error/index.html sitemap.xml readings/ index.html assets/home/ scripts/add_post.py readings-map/index.html readings-map/map.js readings-map/effects.js readings-map/data.js assets/readings-map/
+git add -A prototipos/
 /usr/bin/python3 "$SITE/scripts/verify_reading_publish.py" --all --staged
 
 echo "4/5 · Registrando la publicación"
