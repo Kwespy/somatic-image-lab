@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 from datetime import datetime, timezone
-import zipfile,tempfile,shutil,json,sys,re,subprocess,html
+import zipfile,tempfile,shutil,json,sys,re,subprocess,html,hashlib
 from urllib.parse import urlsplit, urlunsplit
 from tsil_social import apply_social_to_reading
 
@@ -422,6 +422,80 @@ def update_sitemap(items=None):
         +"\n".join(lines)
         +'\n</urlset>\n',encoding="utf-8")
 
+def update_home_questions(items):
+    """Regenerate the homepage question catalog from published reading metadata."""
+    entries=[]
+    for item in sorted(items,key=lambda value:int(value["number"]),reverse=True):
+        page_path=READINGS/item["slug"]/"index.html"
+        if not page_path.is_file():
+            die(f"ERROR: falta el HTML del reading {int(item['number']):03d}.")
+        page=page_path.read_text(encoding="utf-8")
+        match=re.search(
+            r'<script\b[^>]*\bid=["\']tsil-social-data["\'][^>]*>(.*?)</script>',
+            page,flags=re.I|re.S
+        )
+        if not match:
+            die(f"ERROR: el reading {int(item['number']):03d} no tiene sus metadatos de pregunta.")
+        try:
+            metadata=json.loads(match.group(1))
+        except json.JSONDecodeError as error:
+            die(f"ERROR: metadatos inválidos en reading {int(item['number']):03d}: {error}")
+        question=metadata.get("ante",{})
+        question_es=re.sub(r"\s+"," ",str(question.get("es","")).strip())
+        question_en=re.sub(r"\s+"," ",str(question.get("en","")).strip())
+        if not question_es or not question_en:
+            die(f"ERROR: falta la pregunta en español o inglés del reading {int(item['number']):03d}.")
+        entries.append({
+            "id":f"{int(item['number']):03d}",
+            "slug":item["slug"],
+            "question":{"es":question_es,"en":question_en},
+            "author":item["author"],
+            "book":{"es":item["title_es"],"en":item["title_en"]}
+        })
+
+    catalog="// Generado por scripts/add_post.py desde los readings publicados.\n"
+    catalog+="export const questions = "+json.dumps(entries,ensure_ascii=False,indent=2)+";\n"
+    version=hashlib.sha256(catalog.encode("utf-8")).hexdigest()[:12]
+    (ROOT/"prototipos"/"portada-3d"/"questions.js").write_text(catalog,encoding="utf-8")
+
+    hero_path=ROOT/"prototipos"/"portada-3d"/"hero.js"
+    hero=hero_path.read_text(encoding="utf-8")
+    hero,hero_count=re.subn(
+        r"(from\s+['\"]/prototipos/portada-3d/questions\.js)(?:\?v=[^'\"]*)?(['\"])",
+        lambda match:match.group(1)+"?v="+version+match.group(2),
+        hero,count=1
+    )
+    if hero_count!=1:
+        die("ERROR: no encuentro la importación del catálogo en prototipos/portada-3d/hero.js.")
+    hero_path.write_text(hero,encoding="utf-8")
+
+    homepage_path=ROOT/"index.html"
+    homepage=homepage_path.read_text(encoding="utf-8")
+    latest=entries[0]
+    fallback_updates=[
+        (r'(<a\s+id="question-link"\s+href=")[^"]*(">)',
+         lambda match:match.group(1)+"/readings/"+latest["slug"]+"/"+match.group(2)),
+        (r'(<span\s+id="question-author">).*?(</span>)',
+         lambda match:match.group(1)+html.escape(latest["author"])+match.group(2)),
+        (r'(<cite\s+id="question-book">).*?(</cite>)',
+         lambda match:match.group(1)+html.escape(latest["book"]["es"])+match.group(2)),
+        (r'(<span\s+class="prompt"\s+id="question-prompt">).*?(</span>)',
+         lambda match:match.group(1)+html.escape(latest["question"]["es"])+match.group(2)),
+    ]
+    for pattern,replacement in fallback_updates:
+        homepage,updated=re.subn(pattern,replacement,homepage,count=1,flags=re.S)
+        if updated!=1:
+            die("ERROR: no puedo actualizar la pregunta inicial de respaldo en index.html.")
+    homepage,home_count=re.subn(
+        r'(<script\s+type="module"\s+src="/prototipos/portada-3d/hero\.js\?v=)[^"\s]+("></script>)',
+        lambda match:match.group(1)+"home-"+version+match.group(2),
+        homepage,count=1
+    )
+    if home_count!=1:
+        die("ERROR: no encuentro el módulo de portada en index.html.")
+    homepage_path.write_text(homepage,encoding="utf-8")
+    print(f"PORTADA ACTUALIZADA ✓  Reading {entries[0]['id']} — pregunta bilingüe")
+
 def batch_sort_key(src):
     name=Path(src).name
     m=re.search(r'POST[_ -]?(\d+)',name,re.I)
@@ -585,6 +659,8 @@ def main():
             if int(it["number"]) in action_numbers:
                 print(f'SOCIAL {int(it["number"]):03d} ...')
                 apply_social_to_reading(ROOT,it,generate=False)
+
+        update_home_questions(items)
 
         # Metadata changes are part of the HTML update, so generate lastmod
         # only after the final reading files have been written.

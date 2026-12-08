@@ -1,5 +1,5 @@
 import * as THREE from '/prototipos/portada-3d/vendor/three.module.js';
-import { questions } from '/prototipos/portada-3d/questions.js';
+import { questions } from '/prototipos/portada-3d/questions.js?v=18bc6c551954';
 
 const questionLink = document.getElementById('question-link');
 const questionBlock = document.getElementById('question');
@@ -12,91 +12,20 @@ const languageEs = document.getElementById('language-es');
 const languageEn = document.getElementById('language-en');
 const homeSlogan = document.getElementById('home-slogan');
 const orderedQuestions=questions.slice().sort((a,b)=>Number(b.id)-Number(a.id));
-const questionStorageKey='tsil-home-last-reading';
 const languageStorageKey='tsil-home-language';
-const englishQuestions={
-  '001':'What happened to painting when photography arrived?',
-  '002':'Where does the image end, and where does the device that makes it visible begin?',
-  '003':'Which account seems most convincing when a trace disappears, and what evidence could challenge it?',
-  '004':'What time of the image appears when a fragment is no longer treated as decoration?',
-  '005':'Which part of a photograph do you decide, and which part was already built into the device?',
-  '006':'What part of this image began before the screen existed?',
-  '007':'What does the interface do to an image while seeming only to display it?',
-  '008':'Where does a digital image finish taking shape: in the file, on the screen, or in your body?',
-  '009':'What disappears when we imagine information as separate from the bodies that produce it?',
-  '010':'What organizes your encounter with an image before you look at it?',
-  '011':'What habit is this update trying to preserve, and what new behavior does it require?',
-  '012':'What does the operation that produced this version leave outside the frame?',
-  '013':'How does each component sharpen the image we eventually see?',
-  '014':'What order of the world gains technical citizenship when an interface decides what can be seen, measured, and navigated?',
-  '015':'Who administers the room when access to one image depends on every other layer?',
-  '016':'What falls outside when we treat a painting as a closed object?',
-  '017':'Who answers for a desire the image cannot confirm?',
-  '018':'What signal organizes a decision without reaching your ears?',
-  '019':'What message is missing when an image acts without explaining what it detected?',
-  '020':'Who lets an image pass, and who is kept from its route?',
-  '021':'What failure begins to exist when an invention starts working?',
-  '022':'What kind of community does a work produce when everyone can enter, but not everyone can decide how participation works?',
-  '023':'What controls have already taken place before this image appeared?',
-  '024':'Who ends up above, below, or off the map when an image changes platform?',
-  '025':'What can a person shown in a photograph claim?',
-  '026':'What falls outside my attention when an image has already chosen the path I should follow to look at it?',
-  '027':'What bodily memory does an image activate when I cannot resolve it with my eyes?',
-  '028':'What relation goes missing when a photograph can only be found through the data someone wrote about it?',
-  '029':'What intervention changes an image enough for another force to appear, without turning that change into a new cliché?',
-  '030':'What is holding an image in place so that its way of seeing seems stable, and who decided that weight should stay?',
-  '031':'What, in this image, tells you where to look first?',
-  '032':'Which design decision in this post still shapes who can access it?',
-  '033':'What makes you recognize this image too quickly?',
-  '034':'When does an image really finish happening?',
-  '035':'What changes in this image when the place you look from changes?',
-  '036':'Why can a familiar scene make us uneasy?',
-  '037':'What changes when an experience becomes a photograph you can keep?',
-  '038':'Where does an image happen: in the object, on the screen, or in the body that looks at it?',
-  '039':'What appears when an image is placed beside another from a different time?',
-  '040':'What determines which image appears first when you search?',
-  '041':'Is a picture worth a thousand words, or does it say something in another way?',
-  '042':'Who decides where a body ends and a machine begins?',
-  '043':'Why must we change a photo for a system to accept our face?',
-  '044':'Why do some parts of the body appear red in a thermal camera?',
-  '045':'Can one image show us an entire place?',
-  '046':'Does Instagram teach us what to look at and what to ignore?',
-  '047':'Would we notice someone else?',
-  '048':'Who decides which gesture counts as participation?',
-  '049':'Who decides whether others get to see it?',
-  '050':'Who profits from what you do after looking at an image?',
-  '051':'Who decides which images deserve to be seen?',
-  '052':'Do you see the same thing?',
-  '053':'What happens when someone reviews an image without knowing its context?'
-};
-const englishBooks={
-  '001':'The Post-Media Condition','003':'Memory, History, Forgetting','004':'Before Time',
-  '005':'Towards a Philosophy of Photography','014':'The Question Concerning Technology in China: An Essay on Cosmotechnics',
-  '021':'The Original Accident','022':'Artificial Hells','023':'AI Art','024':'The Wretched of the Screen',
-  '025':'The Civil Contract of Photography','026':'An Introduction to Visual Culture','027':'The Skin of the Film',
-  '028':'Familiar Frames','029':'Painting: The Concept of the Diagram','030':'Balance',
-  '031':'The Syntax of the Image','032':'Do Artifacts Have Politics?','033':'Art and Illusion',
-  '034':'Art as Experience','035':'Ways of Seeing','036':'The Beautiful and the Sinister',
-  '037':'On Photography','038':'An Anthropology of Images','039':'Mnemosyne Atlas','040':'Algorithms of Oppression',
-  '041':'The Iconic Turn','042':'A Cyborg Manifesto','043':'Supersizing the Mind',
-  '044':'Postphenomenology and Technoscience','045':'Perspective as Symbolic Form',
-  '046':'Techniques of the Observer','047':'Workers Leaving the Factory','048':'The Minor Gesture',
-  '049':'Custodians of the Internet','050':'The Age of Surveillance Capitalism',
-  '051':'Algorithms of Oppression','052':'Atlas of AI','053':'Custodians of the Internet'
-};
 let language='es';
-try {if(localStorage.getItem(languageStorageKey)==='en')language='en';} catch {}
-let questionIndex=0,currentReading=null;
 try {
-  const previousId=localStorage.getItem(questionStorageKey);
-  const previousIndex=orderedQuestions.findIndex(reading=>reading.id===previousId);
-  if(previousIndex>=0)questionIndex=(previousIndex+1)%orderedQuestions.length;
-} catch {}
+  const savedLanguage=localStorage.getItem(languageStorageKey);
+  language=savedLanguage==='en'||savedLanguage==='es'
+    ? savedLanguage
+    : (navigator.language||'').toLowerCase().startsWith('es')?'es':'en';
+} catch {language=(navigator.language||'').toLowerCase().startsWith('es')?'es':'en';}
+let currentReading=orderedQuestions[0]||null;
 function renderQuestion(){
   if(!currentReading)return;
   const reading=currentReading;
-  const prompt=language==='en'?(englishQuestions[reading.id]||reading.question):reading.question;
-  const book=language==='en'?(englishBooks[reading.id]||reading.book):reading.book;
+  const prompt=reading.question[language]||reading.question.es;
+  const book=reading.book[language]||reading.book.es;
   questionAuthor.textContent=reading.author;
   questionBook.textContent=book;
   questionPrompt.textContent=prompt;
@@ -105,11 +34,11 @@ function renderQuestion(){
   questionLink.setAttribute('aria-label',`${reading.author}, ${book}. ${prompt} — ${language==='en'?'read the reading':'leer el reading'} ${reading.id}`);
   questionBlock.classList.toggle('long',prompt.length>95);
 }
-function showQuestion(){
-  currentReading=orderedQuestions[questionIndex];
+function showRandomQuestion(){
+  const candidates=orderedQuestions.filter(reading=>reading.id!==currentReading?.id);
+  if(!candidates.length)return;
+  currentReading=candidates[Math.floor(Math.random()*candidates.length)];
   renderQuestion();
-  try {localStorage.setItem(questionStorageKey,currentReading.id);} catch {}
-  questionIndex=(questionIndex+1)%orderedQuestions.length;
 }
 function setLanguage(next){
   language=next;
@@ -117,14 +46,14 @@ function setLanguage(next){
   homeSlogan.textContent=language==='en'?'IMAGES ARE NOT NEUTRAL':'LAS IMÁGENES NO SON NEUTRAS';
   languageEs.classList.toggle('selected',language==='es');
   languageEn.classList.toggle('selected',language==='en');
-  languageToggle.setAttribute('aria-label',language==='en'?'Cambiar a español':'Switch to English');
+  languageToggle.setAttribute('aria-label',language==='en'?'Switch to Spanish':'Cambiar a inglés');
   document.getElementById('another-question').setAttribute('aria-label',language==='en'?'Show another question':'Mostrar otra pregunta');
   try {localStorage.setItem(languageStorageKey,language);} catch {}
   renderQuestion();
 }
-languageToggle.addEventListener('click',()=>setLanguage(language==='es'?'en':'es'));
-document.getElementById('another-question').addEventListener('click',showQuestion);
-showQuestion();
+languageToggle.addEventListener('click',()=>setLanguage(language==='en'?'es':'en'));
+document.getElementById('another-question').addEventListener('click',showRandomQuestion);
+renderQuestion();
 setLanguage(language);
 const visual = document.getElementById('visual');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;

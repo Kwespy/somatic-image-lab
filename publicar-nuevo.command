@@ -47,7 +47,7 @@ fi
 # 3) Verificar y seleccionar solo los archivos que actualiza el importador.
 echo "3/5 · Verificando el paquete"
 /usr/bin/python3 "$SITE/scripts/verify_reading_publish.py" --all
-git add data/readings.json maquina-del-error/index.html sitemap.xml readings/
+git add data/readings.json maquina-del-error/index.html sitemap.xml readings/ index.html prototipos/portada-3d/hero.js prototipos/portada-3d/questions.js scripts/add_post.py
 /usr/bin/python3 "$SITE/scripts/verify_reading_publish.py" --all --staged
 
 echo "4/5 · Registrando la publicación"
