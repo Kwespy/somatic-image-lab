@@ -1,6 +1,6 @@
 import * as THREE from '/prototipos/portada-3d/vendor/three.module.js';
 import { readings } from '../prototipos/mapa-readings-001-005/data.js?v=71f165bc1c81';
-import { drawEffect, activeEffects } from './effects.js?v=20261208l';
+import { drawEffect, activeEffects } from './effects.js?v=mobile-20261208a';
 
 const copy={
   es:{info:'Sobre la fotografía',field:'Santiago de Chile / 2019',credit:'Foto: SRiffo, Plaza de la Dignidad, 13.12.2019. Recortes y capas: intervenciones de TSIL, no fotografías adicionales. Adaptaciones de la imagen bajo CC BY-SA 4.0.',source:'Fuente y licencia ↗',read:'Ir al reading ↗',all:'Ver todos los readings',move:'Arrastra la imagen para cambiar el encuadre',explore:'Mueve la imagen para explorar',visual:'Fotografía de una protesta intervenida según cada reading',previous:'Reading anterior',next:'Reading siguiente',select:'Seleccionar reading',failed:'No se pudo cargar la fotografía'},
@@ -138,7 +138,7 @@ function sceneLayout(){
     photoMesh.geometry.dispose();photoMesh.geometry=new THREE.PlaneGeometry(width,height);
     for(const frame of frameMeshes){imageGroup.remove(frame);frame.geometry.dispose();frame.material.dispose();}
     frameMeshes=[];
-    addFrame(width,height,0xd69caf,.72,-12,14,-12,.65);
+    addFrame(width,height,0xeeece7,.72,-12,14,-12,.65);
     baseGroupX=cx-w/2;baseGroupY=h/2-cy;
     imageGroup.position.set(baseGroupX,baseGroupY,0);
     imageGroup.rotation.set(0,0,-.008);
