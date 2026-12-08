@@ -374,7 +374,7 @@ def update_sitemap(items=None):
     Backups and local preview folders are intentionally excluded.
     """
     items = items or json.loads(DATA.read_text(encoding="utf-8"))
-    public_paths = [ROOT / "index.html", HOME, ROOT / "residencia" / "index.html"]
+    public_paths = [ROOT / "index.html", HOME, ROOT / "open-call" / "index.html"]
     public_paths.extend(
         READINGS / item["slug"] / "index.html"
         for item in sorted(items, key=lambda value: int(value["number"]))

@@ -98,8 +98,8 @@ def expected_canonical(relative):
 
 def expected_pages(items, staged):
     paths = ["index.html", "maquina-del-error/index.html"]
-    if file_exists("residencia/index.html", staged):
-        paths.append("residencia/index.html")
+    if file_exists("open-call/index.html", staged):
+        paths.append("open-call/index.html")
     paths.extend(f'readings/{item["slug"]}/index.html' for item in items)
     return paths
 

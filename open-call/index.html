@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>Online Open Call 2028 — The Somatic Image Lab</title>
+<meta name="description" content="Join The Somatic Image Lab for an online gathering about technical images, hybrid painting, shared practices and future ways to present work.">
+<meta name="author" content="Kurt Wesp Yianatos">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://thesomaticimagelab.kurtwespyianatos.com/open-call/">
+<meta property="og:site_name" content="The Somatic Image Lab">
+<meta property="og:title" content="Online Open Call 2028 — The Somatic Image Lab">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Join an online gathering to share practices, talk about images and connect with The Somatic Image Lab.">
+<meta property="og:url" content="https://thesomaticimagelab.kurtwespyianatos.com/open-call/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://thesomaticimagelab.kurtwespyianatos.com/assets/tsil-link-preview.png">
+<meta property="og:image:secure_url" content="https://thesomaticimagelab.kurtwespyianatos.com/assets/tsil-link-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Somatic Image Lab Open Call 2028">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Online Open Call 2028 — The Somatic Image Lab">
+<meta name="twitter:description" content="Join an online gathering to share practices, talk about images and connect with The Somatic Image Lab.">
+<meta name="twitter:image" content="https://thesomaticimagelab.kurtwespyianatos.com/assets/tsil-link-preview.png">
+<link rel="author" href="https://www.kurtwespyianatos.com/">
+
+<style>
+:root{
+  --paper:#f2efe7;
+  --ink:#0a0a0a;
+  --muted:#706b63;
+  --line:#bbb4aa;
+  --orange:#ff4b17;
+  --blue:#1447e6;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button{font:inherit}
+[data-copy]{display:none!important}
+html[data-lang="es"] [data-copy="es"],
+html[data-lang="en"] [data-copy="en"]{display:block!important}
+html[data-lang="es"] [data-inline="es"],
+html[data-lang="en"] [data-inline="en"]{display:inline!important}
+[data-inline]{display:none!important}
+
+.shell{
+  width:min(var(--max), calc(100% - 40px));
+  margin:0 auto;
+}
+.topbar{
+  min-height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.topbar a{
+  text-decoration:none;
+}
+.lang-switch{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.lang-switch button{
+  border:0;
+  background:none;
+  padding:2px 0;
+  color:var(--muted);
+  cursor:pointer;
+}
+.lang-switch button.active{
+  color:var(--ink);
+  border-bottom:1px solid currentColor;
+}
+
+/* core visual language: misregistration rather than "glitch" */
+.misregister{
+  position:relative;
+  display:inline-block;
+  isolation:isolate;
+}
+.misregister::after{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  transform:translate(6px,-3px);
+  color:transparent;
+  -webkit-text-stroke:1.2px var(--orange);
+  z-index:-1;
+  pointer-events:none;
+}
+
+.hero{
+  padding:76px 0 58px;
+}
+.hero h1{
+  margin:0;
+  font-size:clamp(62px,10.8vw,150px);
+  line-height:.79;
+  letter-spacing:-.075em;
+  font-weight:800;
+}
+.intro{
+  max-width:850px;
+  margin-top:44px;
+  font-size:clamp(22px,2.9vw,34px);
+  line-height:1.18;
+  letter-spacing:-.025em;
+}
+
+.motion-line{
+  position:relative;
+  margin:0 0 72px;
+  padding:26px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.motion-line .text{
+  position:relative;
+  font-size:clamp(26px,4.3vw,56px);
+  line-height:1.02;
+  letter-spacing:-.045em;
+}
+.motion-line .text::after{
+  content:attr(data-text);
+  position:absolute;
+  left:5px;
+  top:-2px;
+  color:var(--orange);
+  clip-path:inset(0 0 56% 0);
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:170px minmax(0,1fr);
+  gap:34px;
+  padding:25px 0 34px;
+  border-top:1px solid var(--line);
+}
+.eyebrow{
+  padding-top:4px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.copy{
+  max-width:760px;
+  font-size:18px;
+  line-height:1.48;
+}
+.copy p{margin:0 0 14px}
+
+.post-card{
+  display:grid;
+  grid-template-columns:64px minmax(0,1fr) auto;
+  gap:18px;
+  align-items:start;
+  padding:22px 0 24px;
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--line);
+  text-decoration:none;
+}
+.post-number{
+  padding-top:5px;
+  font-size:11px;
+  color:var(--muted);
+}
+.post-title{
+  margin:0 0 7px;
+  font-size:clamp(32px,4.8vw,58px);
+  line-height:.98;
+  letter-spacing:-.05em;
+  font-weight:600;
+}
+.post-author{
+  font-size:14px;
+  color:var(--muted);
+}
+.post-meta{
+  margin-top:14px;
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.error-pill{
+  display:inline-block;
+  margin-left:5px;
+  padding:3px 7px;
+  background:var(--orange);
+  color:#000;
+  transform:rotate(-.7deg);
+}
+.post-arrow{
+  font-size:32px;
+  line-height:1;
+}
+.footer{
+  margin-top:48px;
+  padding:20px 0 52px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+  font-size:11px;
+  color:var(--muted);
+}
+.footer a{
+  text-decoration:none;
+  border-bottom:1px solid currentColor;
+}
+
+/* post */
+.article-hero{
+  padding:64px 0 48px;
+}
+.article-kicker{
+  margin-bottom:14px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.article-title{
+  margin:0;
+  font-size:clamp(48px,8.8vw,112px);
+  line-height:.84;
+  letter-spacing:-.067em;
+  font-weight:800;
+}
+.article-author{
+  margin-top:16px;
+  font-size:18px;
+}
+.article-lead{
+  max-width:850px;
+  margin-top:36px;
+  font-size:clamp(21px,2.8vw,32px);
+  line-height:1.2;
+  letter-spacing:-.02em;
+}
+.section-title{
+  padding-top:4px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.large-copy{
+  font-size:clamp(22px,2.5vw,31px);
+  line-height:1.22;
+  letter-spacing:-.018em;
+}
+.large-copy p{
+  margin:0 0 18px;
+}
+.keep{
+  padding:13px 0;
+  border-top:1px solid var(--ink);
+  font-size:clamp(20px,2.2vw,28px);
+  line-height:1.22;
+}
+.threshold{
+  margin-top:18px;
+  padding:0 18px 18px;
+  background:rgba(0,0,0,.035);
+}
+.pressure{
+  border-left:4px solid var(--ink);
+  padding-left:16px;
+  font-size:clamp(25px,3vw,38px);
+  line-height:1.12;
+  letter-spacing:-.03em;
+}
+.incomplete{
+  padding:18px;
+  border:2px solid var(--ink);
+  font-size:clamp(26px,3.2vw,40px);
+  line-height:1.16;
+  letter-spacing:-.035em;
+}
+.branches{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.branch{
+  padding:15px;
+  border:1px solid var(--ink);
+  font-size:clamp(19px,2vw,26px);
+  line-height:1.25;
+}
+.residue{
+  margin-bottom:14px;
+  padding-left:15px;
+  border-left:2px solid var(--ink);
+  font-size:clamp(19px,2vw,27px);
+  line-height:1.25;
+}
+
+.error-zone{
+  margin-top:22px;
+  padding:30px 18px 24px;
+  background:var(--orange);
+}
+.error-card{
+  padding:22px;
+  background:var(--ink);
+  color:#fff;
+}
+.error-card .eyebrow{color:#aaa}
+.error-context{
+  margin:3px 0 18px;
+  font-size:14px;
+}
+.error-word{
+  margin:7px 0 21px;
+  font-size:clamp(56px,8vw,104px);
+  line-height:.82;
+  letter-spacing:-.065em;
+  font-weight:900;
+}
+.error-collision{
+  margin:5px 0 22px;
+  font-size:clamp(23px,2.6vw,34px);
+}
+.error-statement{
+  margin:6px 0 24px;
+  font-size:clamp(27px,3.4vw,43px);
+  line-height:1.07;
+  letter-spacing:-.035em;
+}
+.error-opening{
+  margin:6px 0 22px;
+  font-size:clamp(18px,2vw,24px);
+  line-height:1.34;
+}
+.error-question{
+  margin:6px 0 0;
+  font-size:clamp(21px,2.4vw,31px);
+  line-height:1.2;
+}
+.reject{
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  gap:12px;
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid rgba(0,0,0,.45);
+}
+.reject-x{
+  font-size:50px;
+  line-height:1;
+}
+.reject-text{
+  font-size:clamp(19px,2vw,27px);
+  line-height:1.22;
+}
+.reject-note{
+  margin-top:8px;
+  font-size:12px;
+}
+.carry{
+  padding:18px;
+  border:2px solid var(--ink);
+  font-size:clamp(24px,2.8vw,36px);
+  line-height:1.16;
+  letter-spacing:-.028em;
+}
+.about-machine{
+  max-width:780px;
+  font-size:13px;
+  line-height:1.5;
+}
+.identity{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:11px;
+}
+.identity a{
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid currentColor;
+}
+
+@media(max-width:760px){
+  .shell{width:min(var(--max), calc(100% - 24px))}
+  .hero{padding:48px 0 42px}
+  .hero h1{font-size:clamp(58px,19vw,110px)}
+  .intro{margin-top:32px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .post-card{grid-template-columns:42px minmax(0,1fr)}
+  .post-arrow{grid-column:2}
+  .branches{grid-template-columns:1fr}
+  .article-hero{padding:46px 0 38px}
+}
+
+.random-start{
+  margin:0 0 18px;display:flex;align-items:center;justify-content:space-between;
+  gap:20px;padding:15px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)
+}
+.random-start button{
+  border:0;background:none;padding:0;color:var(--ink);font:inherit;
+  font-size:clamp(20px,2.2vw,29px);line-height:1.15;letter-spacing:-.025em;
+  cursor:pointer;text-align:left
+}
+.random-start button:hover{color:var(--orange)}
+.random-start .random-arrow{font-size:28px;transform:rotate(-7deg)}
+
+
+.mde-window{
+  display:block;
+  margin-bottom:14px;
+  padding:26px 22px;
+  background:var(--orange);
+  text-decoration:none;
+  color:#000;
+  position:relative;
+}
+.mde-window-title{
+  font-size:clamp(30px,4.4vw,54px);
+  line-height:.96;
+  letter-spacing:-.045em;
+  font-weight:900;
+}
+.mde-window-copy{
+  max-width:620px;
+  margin-top:10px;
+  font-size:15px;
+  line-height:1.4;
+}
+.mde-window-arrow{
+  position:absolute;
+  right:22px;
+  bottom:22px;
+  font-size:30px;
+}
+.mde-random{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:15px 0;
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--line);
+  text-decoration:none;
+  color:var(--ink);
+  font-size:clamp(18px,2vw,25px);
+  line-height:1.2;
+}
+.mde-random:hover{color:var(--orange)}
+.mde-random-arrow{font-size:26px;transform:rotate(-7deg)}
+
+
+</style>
+
+<style>
+.res-hero{
+  margin:0 0 58px;
+  padding:0 0 48px;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.topbar .brand{font-weight:700;letter-spacing:.16em}
+.topbar .brand span{color:var(--orange)}
+.lang-switch button{font-size:11px;letter-spacing:.12em}
+.lang-switch button:hover{color:var(--orange)}
+.res-kicker{
+  margin:58px 0 18px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.res-title{
+  max-width:1000px;
+  margin:0;
+  color:var(--ink);
+  font-size:clamp(58px,10.5vw,132px);
+  line-height:.82;
+  letter-spacing:-.075em;
+  font-weight:800;
+}
+.res-title .year{
+  position:relative;
+  display:inline-block;
+  color:var(--orange);
+  -webkit-text-stroke:.7px var(--orange);
+}
+.res-title .year::after{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  transform:translate(5px,-3px);
+  color:transparent;
+  -webkit-text-stroke:1px var(--ink);
+  pointer-events:none;
+}
+.res-lead{
+  max-width:780px;
+  margin-top:32px;
+  color:var(--ink);
+  font-size:clamp(21px,2.7vw,31px);
+  line-height:1.2;
+  letter-spacing:-.02em;
+}
+.grid{gap:34px;padding:27px 0 42px}
+.application-section{
+  margin:42px 0 0;
+  padding:30px 0 42px;
+  border-top:0;
+}
+.application-section .eyebrow{color:var(--orange)}
+.application-content{min-width:0}
+.application-intro{
+  max-width:900px;
+  margin:0 0 30px;
+  padding:22px 24px;
+  background:#e9e5db;
+  border-left:3px solid var(--orange);
+}
+.application-heading{
+  margin:0;
+  padding-top:4px;
+  font-size:clamp(28px,3.8vw,46px);
+  line-height:.98;
+  letter-spacing:-.05em;
+  font-weight:700;
+}
+.application-summary{
+  max-width:620px;
+  margin:12px 0 0;
+  color:#4d4943;
+  font-size:16px;
+  line-height:1.45;
+}
+.res-form{max-width:780px;margin:0 0 26px}
+.res-field{margin-bottom:20px}
+.res-field label{display:block;margin:0 0 8px;color:#45413c;font-size:10px;letter-spacing:.13em}
+.res-field input,.res-field textarea{
+  display:block;
+  width:100%;
+  max-width:100%;
+  border-radius:0;
+  font:inherit;
+  line-height:1.35;
+  padding:12px 14px;
+  border:1px solid #bbb4aa;
+  background:rgba(255,255,255,.36);
+  color:var(--ink);
+  font-size:17px;
+}
+.res-field input:focus,.res-field textarea:focus{
+  outline:none;
+  border-color:#8f8980;
+  box-shadow:inset 0 -2px var(--orange);
+}
+.res-submit{
+  background:var(--orange);
+  color:var(--ink);
+  padding:15px 20px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+.res-submit:hover{background:var(--ink);color:var(--paper)}
+.res-note{max-width:780px;font-size:12px;line-height:1.55;color:#55514c}
+.eyebrow{padding-top:7px;color:var(--orange)}
+.copy{max-width:790px;font-size:clamp(18px,1.8vw,21px);line-height:1.48}
+.copy p{margin:0 0 18px}
+.footer{margin-top:42px}
+@media(max-width:760px){
+  .shell{width:min(var(--max),calc(100% - 28px))}
+  .topbar{min-height:54px}
+  .res-hero{margin-bottom:42px;padding-bottom:38px}
+  .res-kicker{margin-top:42px}
+  .res-title{font-size:clamp(56px,15vw,96px)}
+  .res-lead{margin-top:25px}
+  .grid{grid-template-columns:1fr;gap:14px;padding:20px 0 34px}
+  .application-section{margin:28px 0 0;padding:24px 0 34px}
+  .application-intro{padding:18px}
+  .res-form{margin-bottom:24px}
+  .res-submit{width:100%;text-align:left}
+}
+@media(max-width:480px){
+  .application-intro{padding:18px 15px}
+  .application-heading{font-size:clamp(27px,8vw,36px)}
+  .application-summary{font-size:14px}
+}
+</style>
+
+<script>
+(function () {
+  const saved = localStorage.getItem("tsil-lang");
+  const browser = (navigator.language || "en").toLowerCase();
+  const initial = saved || (browser.startsWith("es") ? "es" : "en");
+
+  function setLang(lang) {
+    document.documentElement.setAttribute("data-lang", lang);
+    document.documentElement.lang = lang;
+    localStorage.setItem("tsil-lang", lang);
+    document.querySelectorAll("[data-switch]").forEach(btn => {
+      const active = btn.dataset.switch === lang;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  window.setTSILLang = setLang;
+  document.addEventListener("DOMContentLoaded", () => {
+    setLang(initial);
+    document.querySelectorAll("[data-switch]").forEach(btn => {
+      btn.addEventListener("click", () => setLang(btn.dataset.switch));
+    });
+  });
+})();
+</script>
+
+</head>
+<body>
+<div class="shell">
+  <nav class="topbar" aria-label="Language and site navigation">
+    <a class="brand" href="../">THE SOMATIC IMAGE <span>LAB</span></a>
+    <div class="lang-switch" aria-label="Language">
+      <button type="button" data-switch="es" aria-label="Español">ES</button>
+      <button type="button" data-switch="en" aria-label="English">EN</button>
+    </div>
+  </nav>
+</div>
+<div class="res-hero">
+  <div class="shell">
+    <div class="res-kicker"><span data-inline="es">Convocatoria abierta · Encuentro en línea · 2028</span><span data-inline="en">Open call · Online gathering · 2028</span></div>
+    <h1 class="res-title">
+      <span data-copy="es">CONVOCATORIA<br>ABIERTA <span class="year" data-text="2028">2028</span></span>
+      <span data-copy="en">TSIL<br>OPEN CALL <span class="year" data-text="2028">2028</span></span>
+    </h1>
+    <div class="res-lead" data-copy="es">
+      Una convocatoria para participar en The Somatic Image Lab: una jornada en línea para conversar sobre imágenes, compartir prácticas y empezar a formar una red de personas interesadas.
+    </div>
+    <div class="res-lead" data-copy="en">
+      An open call to take part in The Somatic Image Lab: an online gathering to talk about images, share practices, and begin building a network of people with shared interests.
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+<main>
+  <section class="grid">
+    <div class="eyebrow" data-copy="es">el espacio</div>
+    <div class="eyebrow" data-copy="en">the platform</div>
+
+    <div>
+      <div class="copy" data-copy="es">
+        <p>Esta convocatoria invita a formar parte de The Somatic Image Lab como una comunidad de conversación y exhibición. Propone una jornada en línea para encontrarnos alrededor de la imagen técnica, la pintura híbrida y las formas de producir, ver y pensar imágenes.</p>
+        <p>Durante el encuentro, cada persona podrá presentar brevemente su obra, una idea o un proceso en desarrollo. Habrá tiempo para escuchar, compartir referencias y descubrir afinidades con otras prácticas. Queremos que la jornada ayude a crear una red de personas interesadas que pueda seguir en contacto más allá de ese encuentro.</p>
+        <p>Participar también puede abrir la posibilidad de presentar o publicar una obra en The Somatic Image Lab, como plataforma expositiva y espacio editorial. Esa posibilidad se conversará con cada participante; enviar una postulación no garantiza una publicación o presentación.</p>
+      </div>
+      <div class="copy" data-copy="en">
+        <p>This open call invites you to become part of The Somatic Image Lab as a community for conversation and exhibition. It proposes an online gathering around technical images, hybrid painting, and the ways images are made, seen, and thought.</p>
+        <p>During the gathering, each person can briefly introduce their work, an idea, or a process in progress. There will be time to listen, share references, and find affinities with other practices. We hope the gathering can help build a network of people who stay in touch beyond that day.</p>
+        <p>Taking part may also open the possibility of presenting or publishing a work through The Somatic Image Lab as an exhibition platform and editorial space. We would discuss that possibility with each participant; applying does not guarantee publication or presentation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid application-section">
+    <div class="eyebrow" data-copy="es">participación</div>
+    <div class="eyebrow" data-copy="en">take part</div>
+
+    <div class="application-content">
+      <div class="application-intro">
+        <h2 class="application-heading" data-copy="es">Participa en la conversación</h2>
+        <h2 class="application-heading" data-copy="en">Join the conversation</h2>
+        <p class="application-summary" data-copy="es">Cuéntanos qué te gustaría compartir en la jornada y qué te interesa de The Somatic Image Lab.</p>
+        <p class="application-summary" data-copy="en">Tell us what you would like to share during the gathering and what interests you about The Somatic Image Lab.</p>
+      </div>
+      <form class="res-form" method="POST" action="mailto:kurtwesp@ucm.es" enctype="text/plain">
+        <div class="res-field">
+          <label for="applicant-name" data-copy="es">Nombre</label>
+          <label for="applicant-name" data-copy="en">Name</label>
+          <input id="applicant-name" type="text" name="Nombre" required>
+        </div>
+        <div class="res-field">
+          <label for="applicant-email" data-copy="es">Email de contacto</label>
+          <label for="applicant-email" data-copy="en">Contact email</label>
+          <input id="applicant-email" type="email" name="Email" required>
+        </div>
+        <div class="res-field">
+          <label for="applicant-link" data-copy="es">Portafolio / Instagram / enlace (opcional)</label>
+          <label for="applicant-link" data-copy="en">Portfolio / Instagram / link (optional)</label>
+          <input id="applicant-link" type="text" name="Enlace">
+        </div>
+        <div class="res-field">
+          <label for="applicant-message" data-copy="es">¿Qué te gustaría compartir en la jornada y qué te interesa de TSIL?</label>
+          <label for="applicant-message" data-copy="en">What would you like to share during the gathering, and what interests you about TSIL?</label>
+          <textarea id="applicant-message" name="Mensaje" required></textarea>
+        </div>
+        <button class="res-submit" type="submit">
+          <span data-inline="es">Enviar postulación</span>
+          <span data-inline="en">Submit application</span>
+        </button>
+      </form>
+      <div class="res-note" data-copy="es">
+        Al enviar, tu programa de correo abrirá un mensaje dirigido a kurtwesp@ucm.es con estos datos. Revísalo y confirma el envío desde ahí. Enviar una postulación no garantiza que la obra sea presentada o publicada. Si prefieres, puedes escribir directamente a esa dirección.
+      </div>
+      <div class="res-note" data-copy="en">
+        On submit, your email program will open a message to kurtwesp@ucm.es with your information. Review it and confirm sending there. Applying does not guarantee that a work will be presented or published. You can also write to that address directly.
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<footer class="footer">
+  <div>The Somatic Image Lab · Kurt Wesp Yianatos · KWY-A⁰¹BORG</div>
+  <div>
+    <a href="https://www.kurtwespyianatos.com/">kurtwespyianatos.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.kwydesign.com/">kwydesign.com</a>
+  </div>
+</footer>
+</div>
+</body>
+</html>
