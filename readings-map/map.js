@@ -16,7 +16,8 @@ surface.width=W;surface.height=H;
 let savedLanguage;
 try{savedLanguage=localStorage.getItem('tsil-map-lang');}catch(error){}
 let language=savedLanguage==='en'||savedLanguage==='es'?savedLanguage:(navigator.language||'').toLowerCase().startsWith('es')?'es':'en';
-let selected=readings[readings.length-1]?.id||'001',imageReady=false,dragging=false;
+const openingReadings=readings.slice(0,-1);
+let selected=openingReadings[Math.floor(Math.random()*openingReadings.length)]?.id||readings[0]?.id||'001',imageReady=false,dragging=false;
 let focus={x:500,y:370},frameRect={left:0,top:0,width:1,height:1};
 let renderer,scene,camera,texture,imageGroup,photoMesh,frameMeshes=[];
 let targetX=0,targetY=0,currentX=0,currentY=0,baseGroupX=0,baseGroupY=0,frameId=0;
