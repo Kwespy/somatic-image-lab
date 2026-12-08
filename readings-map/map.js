@@ -1,6 +1,6 @@
 import * as THREE from '/prototipos/portada-3d/vendor/three.module.js';
 import { readings } from '../prototipos/mapa-readings-001-005/data.js?v=71f165bc1c81';
-import { drawEffect, activeEffects } from './effects.js?v=20261208k';
+import { drawEffect, activeEffects } from './effects.js?v=20261208l';
 
 const copy={
   es:{info:'Sobre la fotografía',field:'Santiago de Chile / 2019',credit:'Foto: SRiffo, Plaza de la Dignidad, 13.12.2019. Recortes y capas: intervenciones de TSIL, no fotografías adicionales. Adaptaciones de la imagen bajo CC BY-SA 4.0.',source:'Fuente y licencia ↗',read:'Ir al reading ↗',all:'Ver todos los readings',move:'Arrastra la imagen para cambiar el encuadre',explore:'Mueve la imagen para explorar',visual:'Fotografía de una protesta intervenida según cada reading',previous:'Reading anterior',next:'Reading siguiente',select:'Seleccionar reading',failed:'No se pudo cargar la fotografía'},
