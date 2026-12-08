@@ -67,7 +67,7 @@ const englishQuestions={
   '050':'Who profits from what you do after looking at an image?',
   '051':'Who decides which images deserve to be seen?',
   '052':'Do you see the same thing?',
-  '053':'What does a reviewer need to know to understand why an image was posted?'
+  '053':'What happens when someone reviews an image without knowing its context?'
 };
 const englishBooks={
   '001':'The Post-Media Condition','003':'Memory, History, Forgetting','004':'Before Time',

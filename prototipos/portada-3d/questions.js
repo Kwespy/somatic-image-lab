@@ -368,7 +368,7 @@ export const questions = [
   {
     "id": "053",
     "slug": "053-tarleton-gillespie-human-labor-of-moderation",
-    "question": "¿Qué necesita saber quien revisa una imagen para entender por qué fue publicada?",
+    "question": "¿Qué pasa cuando alguien revisa una imagen sin conocer su contexto?",
     "author": "Tarleton Gillespie",
     "book": "Los custodios de internet"
   }

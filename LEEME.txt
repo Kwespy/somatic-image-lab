@@ -95,6 +95,15 @@ reading antes de entregarlo.
 La máquina virtual todavía no existe. Su configuración y despliegue quedan
 pendientes para cuando decida retomar ese tema.
 
+
+PREGUNTA PARA INVITAR A LA LECTURA
+
+La pregunta de portada, del reading y de la Story invita a abrir la lectura. No resume el texto ni adelanta su argumento. Usa palabras sencillas y comprueba que la persona entienda que puede entrar a leer.
+
+La ubicación de la fuente —capítulo, página o sección— queda solo en la ficha y los metadatos internos. No va en el texto público ni en «en 1 minuto», salvo que yo pida explicar la estructura del libro.
+
+En «por ejemplo», Codex elige una observación concreta que ayude a entender esa lectura. No repite siempre consejos generales como mirar el pie de foto, la fuente o la fecha.
+
 IDIOMAS
 
 Esta guía es para mí y está en español. El sitio debe estar en español e inglés.
