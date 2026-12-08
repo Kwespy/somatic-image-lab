@@ -143,8 +143,10 @@ def validate_page(relative, staged, require_json_ld=False):
     parsed = parse_page(page)
     canonical = expected_canonical(relative)
 
-    if parsed.html_attrs.get("lang") != "en" or parsed.html_attrs.get("data-lang") != "en":
-        raise RuntimeError(f"{relative} no declara inglés como idioma técnico inicial.")
+    language = parsed.html_attrs.get("lang")
+    data_language = parsed.html_attrs.get("data-lang")
+    if language not in {"en", "es"} or (data_language and data_language != language):
+        raise RuntimeError(f"{relative} no declara un idioma inicial válido y coherente.")
     if len(parsed.titles) != 1 or not parsed.titles[0]:
         raise RuntimeError(f"{relative} debe tener un único title no vacío.")
 

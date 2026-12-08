@@ -1,5 +1,5 @@
-import * as THREE from '/prototipos/portada-3d/vendor/three.module.js';
-import { readings } from '../prototipos/mapa-readings-001-005/data.js?v=71f165bc1c81';
+import * as THREE from '/assets/home/vendor/three.module.js';
+import { readings } from './data.js?v=71f165bc1c81';
 import { drawEffect, activeEffects } from './effects.js?v=mobile-20261208a';
 
 const copy={
@@ -10,7 +10,7 @@ const $=id=>document.getElementById(id);
 const imageArea=$('image-area'),labelLayer=$('effect-labels'),sceneCanvas=$('scene');
 const surface=document.createElement('canvas');
 const photograph=new Image();
-photograph.src='../prototipos/mapa-readings-001-005/protesta-plaza-dignidad-sriffo.jpg';
+photograph.src='../assets/readings-map/protesta-plaza-dignidad-sriffo.jpg';
 const W=1000,H=740,imageTop=0,imageHeight=740;
 surface.width=W;surface.height=H;
 let savedLanguage;

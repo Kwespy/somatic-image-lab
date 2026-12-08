@@ -456,17 +456,17 @@ def update_home_questions(items):
     catalog="// Generado por scripts/add_post.py desde los readings publicados.\n"
     catalog+="export const questions = "+json.dumps(entries,ensure_ascii=False,indent=2)+";\n"
     version=hashlib.sha256(catalog.encode("utf-8")).hexdigest()[:12]
-    (ROOT/"prototipos"/"portada-3d"/"questions.js").write_text(catalog,encoding="utf-8")
+    (ROOT/"assets"/"home"/"questions.js").write_text(catalog,encoding="utf-8")
 
-    hero_path=ROOT/"prototipos"/"portada-3d"/"hero.js"
+    hero_path=ROOT/"assets"/"home"/"hero.js"
     hero=hero_path.read_text(encoding="utf-8")
     hero,hero_count=re.subn(
-        r"(from\s+['\"]/prototipos/portada-3d/questions\.js)(?:\?v=[^'\"]*)?(['\"])",
+        r"(from\s+['\"]/assets/home/questions\.js)(?:\?v=[^'\"]*)?(['\"])",
         lambda match:match.group(1)+"?v="+version+match.group(2),
         hero,count=1
     )
     if hero_count!=1:
-        die("ERROR: no encuentro la importación del catálogo en prototipos/portada-3d/hero.js.")
+        die("ERROR: no encuentro la importación del catálogo en assets/home/hero.js.")
     hero_path.write_text(hero,encoding="utf-8")
 
     homepage_path=ROOT/"index.html"
@@ -487,7 +487,7 @@ def update_home_questions(items):
         if updated!=1:
             die("ERROR: no puedo actualizar la pregunta inicial de respaldo en index.html.")
     homepage,home_count=re.subn(
-        r'(<script\s+type="module"\s+src="/prototipos/portada-3d/hero\.js\?v=)[^"\s]+("></script>)',
+        r'(<script\s+type="module"\s+src="/assets/home/hero\.js\?v=)[^"\s]+("></script>)',
         lambda match:match.group(1)+"home-"+version+match.group(2),
         homepage,count=1
     )
@@ -499,7 +499,7 @@ def update_home_questions(items):
 
 def update_readings_map(items):
     """Keep the image-led reading map in sync while preserving edited entries."""
-    map_data_path=ROOT/"prototipos"/"mapa-readings-001-005"/"data.js"
+    map_data_path=ROOT/"readings-map"/"data.js"
     map_page_path=ROOT/"readings-map"/"index.html"
     map_script_path=ROOT/"readings-map"/"map.js"
     source=map_data_path.read_text(encoding="utf-8")
@@ -561,7 +561,7 @@ def update_readings_map(items):
 
     script=map_script_path.read_text(encoding="utf-8")
     script,script_count=re.subn(
-        r"(from\s+['\"]\.\./prototipos/mapa-readings-001-005/data\.js)(?:\?v=[^'\"]*)?(['\"])",
+        r"(from\s+['\"]\./data\.js)(?:\?v=[^'\"]*)?(['\"])",
         lambda result:result.group(1)+"?v="+version+result.group(2),
         script,count=1
     )
