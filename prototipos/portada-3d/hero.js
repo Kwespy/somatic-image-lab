@@ -56,6 +56,8 @@ document.getElementById('another-question').addEventListener('click',showRandomQ
 renderQuestion();
 setLanguage(language);
 const visual = document.getElementById('visual');
+const pageMotionArea = document.querySelector('.page');
+const desktopPointer = matchMedia('(min-width: 601px) and (hover: hover) and (pointer: fine)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try {
@@ -288,6 +290,14 @@ if (renderer) {
 
   visual.addEventListener('pointermove',event=>pointerMove(event.clientX,event.clientY),{passive:true});
   visual.addEventListener('pointerdown',event=>pointerMove(event.clientX,event.clientY),{passive:true});
+  pageMotionArea?.addEventListener('pointermove',event=>{
+    if(!desktopPointer.matches||event.pointerType!=='mouse')return;
+    const rect=pageMotionArea.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    targetX=THREE.MathUtils.clamp(((event.clientX-rect.left)/rect.width-.5)*2,-1,1);
+    targetY=THREE.MathUtils.clamp(((event.clientY-rect.top)/rect.height-.5)*2,-1,1);
+    if(imageReady)schedule();
+  },{passive:true});
   addEventListener('pointerout',event=>{
     if (event.relatedTarget) return;
     targetX=targetY=0;if (imageReady) schedule();
