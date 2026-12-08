@@ -496,6 +496,115 @@ def update_home_questions(items):
     homepage_path.write_text(homepage,encoding="utf-8")
     print(f"PORTADA ACTUALIZADA ✓  Reading {entries[0]['id']} — pregunta bilingüe")
 
+
+def update_readings_map(items):
+    """Keep the image-led reading map in sync while preserving edited entries."""
+    map_data_path=ROOT/"prototipos"/"mapa-readings-001-005"/"data.js"
+    map_page_path=ROOT/"readings-map"/"index.html"
+    map_script_path=ROOT/"readings-map"/"map.js"
+    source=map_data_path.read_text(encoding="utf-8")
+    match=re.search(r"export const readings\s*=\s*(\[.*\]);\s*$",source,re.S)
+    if not match:
+        die("ERROR: no puedo leer el catálogo actual del mapa de readings.")
+    try:
+        existing=json.loads(match.group(1))
+    except json.JSONDecodeError as error:
+        die(f"ERROR: el catálogo del mapa no es JSON válido: {error}")
+    by_id={entry["id"]:entry for entry in existing}
+
+    for item in sorted(items,key=lambda value:int(value["number"])):
+        reading_id=f"{int(item['number']):03d}"
+        page_path=READINGS/item["slug"]/"index.html"
+        if not page_path.is_file():
+            die(f"ERROR: falta el HTML del reading {reading_id} para el mapa.")
+        page=page_path.read_text(encoding="utf-8")
+        metadata_match=re.search(
+            r'<script\b[^>]*\bid=["\']tsil-social-data["\'][^>]*>(.*?)</script>',
+            page,flags=re.I|re.S
+        )
+        if not metadata_match:
+            die(f"ERROR: el reading {reading_id} no tiene metadatos para el mapa.")
+        try:
+            metadata=json.loads(metadata_match.group(1))
+        except json.JSONDecodeError as error:
+            die(f"ERROR: metadatos inválidos en reading {reading_id}: {error}")
+        ante=metadata.get("ante",{})
+        description=metadata.get("description",{})
+        if not all(str(value.get(language,"")).strip() for value in (ante,description) for language in ("es","en")):
+            die(f"ERROR: falta pregunta o introducción bilingüe para el mapa en reading {reading_id}.")
+
+        entry=by_id.get(reading_id)
+        if entry is None:
+            entry={
+                "id":reading_id,
+                "author":item["author"],
+                "slug":item["slug"],
+                "book":{"es":item["title_es"],"en":item["title_en"]},
+                "es":{"question":ante["es"],"intro":description["es"]},
+                "en":{"question":ante["en"],"intro":description["en"]},
+                "auto":True
+            }
+            by_id[reading_id]=entry
+        else:
+            entry["author"]=item["author"]
+            entry["slug"]=item["slug"]
+            entry["book"]={"es":item["title_es"],"en":item["title_en"]}
+            if entry.get("auto"):
+                entry["es"]={"question":ante["es"],"intro":description["es"]}
+                entry["en"]={"question":ante["en"],"intro":description["en"]}
+
+    entries=sorted(by_id.values(),key=lambda value:int(value["id"]))
+    catalog="// Preguntas editoriales del mapa; las nuevas lecturas se generan desde sus metadatos.\n"
+    catalog+="export const readings = "+json.dumps(entries,ensure_ascii=False,indent=2)+";\n"
+    version=hashlib.sha256(catalog.encode("utf-8")).hexdigest()[:12]
+    map_data_path.write_text(catalog,encoding="utf-8")
+
+    script=map_script_path.read_text(encoding="utf-8")
+    script,script_count=re.subn(
+        r"(from\s+['\"]\.\./prototipos/mapa-readings-001-005/data\.js)(?:\?v=[^'\"]*)?(['\"])",
+        lambda result:result.group(1)+"?v="+version+result.group(2),
+        script,count=1
+    )
+    if script_count!=1:
+        die("ERROR: no encuentro el catálogo importado por readings-map/map.js.")
+    map_script_path.write_text(script,encoding="utf-8")
+
+    page=map_page_path.read_text(encoding="utf-8")
+    latest=entries[-1]
+    fallback_updates=[
+        (r'(<div\s+class="index"\s+id="index">).*?(</div>)',
+         lambda result:result.group(1)+latest["id"]+" / "+str(len(entries)).zfill(3)+result.group(2)),
+        (r'(<span\s+class="range-number current"\s+id="range-current">).*?(</span>)',
+         lambda result:result.group(1)+latest["id"]+result.group(2)),
+        (r'(<span\s+class="range-number"\s+id="range-total">).*?(</span>)',
+         lambda result:result.group(1)+str(len(entries)).zfill(3)+result.group(2)),
+        (r'(<input\s+id="reading-range"\s+type="range"\s+min="0"\s+max=")\d+("\s+value=")\d+',
+         lambda result:result.group(1)+str(len(entries)-1)+result.group(2)+str(len(entries)-1)),
+        (r'(<span\s+id="author">).*?(</span>)',
+         lambda result:result.group(1)+html.escape(latest["author"])+result.group(2)),
+        (r'(<cite\s+id="book">).*?(</cite>)',
+         lambda result:result.group(1)+html.escape(latest["book"]["es"])+result.group(2)),
+        (r'(<h1\s+class="question"\s+id="question">).*?(</h1>)',
+         lambda result:result.group(1)+html.escape(latest["es"]["question"])+result.group(2)),
+        (r'(<p\s+class="intro"\s+id="intro">).*?(</p>)',
+         lambda result:result.group(1)+html.escape(latest["es"]["intro"])+result.group(2)),
+        (r'(<a\s+class="read-link"\s+id="read-link"\s+href=")[^"]*(")',
+         lambda result:result.group(1)+"../readings/"+latest["slug"]+"/"+result.group(2)),
+    ]
+    for pattern,replacement in fallback_updates:
+        page,updated=re.subn(pattern,replacement,page,count=1,flags=re.S)
+        if updated!=1:
+            die("ERROR: no puedo actualizar la lectura inicial de respaldo en el mapa.")
+    page,page_count=re.subn(
+        r'(<script\s+type="module"\s+src="\./map\.js\?v=)[^"\s]+("></script>)',
+        lambda result:result.group(1)+"map-"+version+result.group(2),
+        page,count=1
+    )
+    if page_count!=1:
+        die("ERROR: no encuentro el módulo del mapa en readings-map/index.html.")
+    map_page_path.write_text(page,encoding="utf-8")
+    print(f"MAPA ACTUALIZADO ✓  {len(entries)} readings — {latest['id']} al inicio")
+
 def batch_sort_key(src):
     name=Path(src).name
     m=re.search(r'POST[_ -]?(\d+)',name,re.I)
@@ -661,6 +770,7 @@ def main():
                 apply_social_to_reading(ROOT,it,generate=False)
 
         update_home_questions(items)
+        update_readings_map(items)
 
         # Metadata changes are part of the HTML update, so generate lastmod
         # only after the final reading files have been written.
