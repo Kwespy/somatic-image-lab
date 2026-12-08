@@ -364,4 +364,12 @@ export const questions = [
     "author": "Kate Crawford",
     "book": "Atlas de la inteligencia artificial"
   }
+,
+  {
+    "id": "053",
+    "slug": "053-tarleton-gillespie-human-labor-of-moderation",
+    "question": "¿Qué necesita saber quien revisa una imagen para entender por qué fue publicada?",
+    "author": "Tarleton Gillespie",
+    "book": "Los custodios de internet"
+  }
 ];

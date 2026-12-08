@@ -66,7 +66,8 @@ const englishQuestions={
   '049':'Who decides whether others get to see it?',
   '050':'Who profits from what you do after looking at an image?',
   '051':'Who decides which images deserve to be seen?',
-  '052':'Do you see the same thing?'
+  '052':'Do you see the same thing?',
+  '053':'What does a reviewer need to know to understand why an image was posted?'
 };
 const englishBooks={
   '001':'The Post-Media Condition','003':'Memory, History, Forgetting','004':'Before Time',
@@ -81,7 +82,7 @@ const englishBooks={
   '044':'Postphenomenology and Technoscience','045':'Perspective as Symbolic Form',
   '046':'Techniques of the Observer','047':'Workers Leaving the Factory','048':'The Minor Gesture',
   '049':'Custodians of the Internet','050':'The Age of Surveillance Capitalism',
-  '051':'Algorithms of Oppression','052':'Atlas of AI'
+  '051':'Algorithms of Oppression','052':'Atlas of AI','053':'Custodians of the Internet'
 };
 let language='es';
 try {if(localStorage.getItem(languageStorageKey)==='en')language='en';} catch {}

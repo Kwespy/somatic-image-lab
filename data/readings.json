@@ -518,5 +518,15 @@
     "title_en": "Atlas of AI",
     "error_es": "aduana",
     "error_en": "customs"
+  },
+  {
+    "number": 53,
+    "slug": "053-tarleton-gillespie-human-labor-of-moderation",
+    "author": "Tarleton Gillespie",
+    "title_es": "Una imagen fuera de contexto",
+    "title_en": "An Image Out of Context",
+    "date": "2026-12-08",
+    "error_es": "plano secuencia",
+    "error_en": "long take"
   }
 ]
