@@ -901,5 +901,23 @@ export const readings = [
       "intro": "An image can look different when seen on its own. In an initial review, someone may have only a few seconds to decide whether to leave a post up, remove it, or ask for another review."
     },
     "auto": true
+  },
+  {
+    "id": "054",
+    "author": "Kate Crawford",
+    "slug": "054-kate-crawford-image-training-labor",
+    "book": {
+      "es": "¿Quién le enseña a una máquina a mirar?",
+      "en": "Who Teaches a Machine to Look?"
+    },
+    "es": {
+      "question": "¿Qué tiene que pasar antes de que una máquina reconozca lo que ve?",
+      "intro": "Una máquina no empieza mirando una imagen como nosotros. Para aprender a reconocer objetos, necesita muchos ejemplos que ya hayan sido ordenados. En ese trabajo participaron personas que miraron imágenes y las relacionaron con categorías."
+    },
+    "en": {
+      "question": "What has to happen before a machine can recognize what it sees?",
+      "intro": "A machine does not start by looking at an image the way we do. To learn to recognize objects, it needs many examples that have already been sorted. People took part in this work by looking at images and matching them with categories."
+    },
+    "auto": true
   }
 ];
