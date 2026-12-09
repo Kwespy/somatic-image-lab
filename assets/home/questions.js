@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "054",
+    "slug": "054-kate-crawford-image-training-labor",
+    "question": {
+      "es": "¿Qué tiene que pasar antes de que una máquina reconozca lo que ve?",
+      "en": "What has to happen before a machine can recognize what it sees?"
+    },
+    "author": "Kate Crawford",
+    "book": {
+      "es": "¿Quién le enseña a una máquina a mirar?",
+      "en": "Who Teaches a Machine to Look?"
+    }
+  },
+  {
     "id": "053",
     "slug": "053-tarleton-gillespie-human-labor-of-moderation",
     "question": {
