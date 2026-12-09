@@ -528,5 +528,15 @@
     "date": "2026-12-08",
     "error_es": "plano secuencia",
     "error_en": "long take"
+  },
+  {
+    "number": 54,
+    "slug": "054-kate-crawford-image-training-labor",
+    "author": "Kate Crawford",
+    "title_es": "¿Quién le enseña a una máquina a mirar?",
+    "title_en": "Who Teaches a Machine to Look?",
+    "date": "2026-12-09",
+    "error_es": "girasol",
+    "error_en": "sunflower"
   }
 ]
