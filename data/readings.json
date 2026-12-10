@@ -538,5 +538,15 @@
     "date": "2026-12-09",
     "error_es": "girasol",
     "error_en": "sunflower"
+  },
+  {
+    "number": 55,
+    "slug": "055-shoshana-zuboff-economies-of-action",
+    "author": "Shoshana Zuboff",
+    "title_es": "¿Puede una imagen influir en lo que hacemos?",
+    "title_en": "Can an Image Influence What We Do?",
+    "date": "2026-12-10",
+    "error_es": "ensayo",
+    "error_en": "rehearsal"
   }
 ]
