@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "055",
+    "slug": "055-shoshana-zuboff-economies-of-action",
+    "question": {
+      "es": "¿Puede una imagen influir en lo que hacemos?",
+      "en": "Can an image influence what we do?"
+    },
+    "author": "Shoshana Zuboff",
+    "book": {
+      "es": "¿Puede una imagen influir en lo que hacemos?",
+      "en": "Can an Image Influence What We Do?"
+    }
+  },
+  {
     "id": "054",
     "slug": "054-kate-crawford-image-training-labor",
     "question": {
