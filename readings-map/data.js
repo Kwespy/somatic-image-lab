@@ -919,5 +919,23 @@ export const readings = [
       "intro": "A machine does not start by looking at an image the way we do. To learn to recognize objects, it needs many examples that have already been sorted. People took part in this work by looking at images and matching them with categories."
     },
     "auto": true
+  },
+  {
+    "id": "055",
+    "author": "Shoshana Zuboff",
+    "slug": "055-shoshana-zuboff-economies-of-action",
+    "book": {
+      "es": "¿Puede una imagen influir en lo que hacemos?",
+      "en": "Can an Image Influence What We Do?"
+    },
+    "es": {
+      "question": "¿Puede una imagen influir en lo que hacemos?",
+      "intro": "Una pantalla puede hacer más que mostrarnos información. También puede ordenar lo que vemos y dar señales que influyen en lo que hacemos después."
+    },
+    "en": {
+      "question": "Can an image influence what we do?",
+      "intro": "A screen can do more than show us information. It can also arrange what we see and give us cues that influence what we do next."
+    },
+    "auto": true
   }
 ];
