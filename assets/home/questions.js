@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "056",
+    "slug": "056-ariella-azoulay-showing-harm-again",
+    "question": {
+      "es": "¿Puede una foto volver a humillar a alguien?",
+      "en": "Can a photo humiliate someone again?"
+    },
+    "author": "Ariella Azoulay",
+    "book": {
+      "es": "¿Puede una foto volver a humillar a alguien?",
+      "en": "Can a Photo Humiliate Someone Again?"
+    }
+  },
+  {
     "id": "055",
     "slug": "055-shoshana-zuboff-economies-of-action",
     "question": {
