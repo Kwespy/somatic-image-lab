@@ -1,5 +1,5 @@
 import * as THREE from '/assets/home/vendor/three.module.js';
-import { readings } from './data.js?v=b7554d84eeeb';
+import { readings } from './data.js?v=dd2be58ea641';
 import { drawEffect, activeEffects } from './effects.js?v=mobile-20261208a';
 
 const copy={
