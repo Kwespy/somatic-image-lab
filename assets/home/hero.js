@@ -1,5 +1,5 @@
 import * as THREE from '/assets/home/vendor/three.module.js';
-import { questions } from '/assets/home/questions.js?v=3acd3d986275';
+import { questions } from '/assets/home/questions.js?v=713e6ca2f6cf';
 
 const questionLink = document.getElementById('question-link');
 const questionBlock = document.getElementById('question');
