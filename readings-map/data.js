@@ -937,5 +937,23 @@ export const readings = [
       "intro": "A screen can do more than show us information. It can also arrange what we see and give us cues that influence what we do next."
     },
     "auto": true
+  },
+  {
+    "id": "056",
+    "author": "Ariella Azoulay",
+    "slug": "056-ariella-azoulay-showing-harm-again",
+    "book": {
+      "es": "¿Puede una foto volver a humillar a alguien?",
+      "en": "Can a Photo Humiliate Someone Again?"
+    },
+    "es": {
+      "question": "¿Puede una foto volver a humillar a alguien?",
+      "intro": "Una fotografía puede mostrar un daño que otras personas necesitan conocer. Pero mostrarla de nuevo también puede exponer a quien aparece a otra humillación."
+    },
+    "en": {
+      "question": "Can a photo humiliate someone again?",
+      "intro": "A photograph can show harm that others need to know about. But showing it again may also humiliate the person pictured. How do we decide what to do with it?"
+    },
+    "auto": true
   }
 ];
