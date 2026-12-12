@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "057",
+    "slug": "057-hito-steyerl-museum-as-factory",
+    "question": {
+      "es": "¿Qué se produce mientras miras una obra?",
+      "en": "What is made while you look at art?"
+    },
+    "author": "Hito Steyerl",
+    "book": {
+      "es": "¿Qué se produce mientras miras una obra?",
+      "en": "What Is Made While You Look at Art?"
+    }
+  },
+  {
     "id": "056",
     "slug": "056-ariella-azoulay-showing-harm-again",
     "question": {

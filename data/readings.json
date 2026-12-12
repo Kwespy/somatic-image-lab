@@ -558,5 +558,15 @@
     "date": "2026-12-11",
     "error_es": "vendaje",
     "error_en": "bandage"
+  },
+  {
+    "number": 57,
+    "slug": "057-hito-steyerl-museum-as-factory",
+    "author": "Hito Steyerl",
+    "title_es": "¿Qué se produce mientras miras una obra?",
+    "title_en": "What Is Made While You Look at Art?",
+    "date": "2026-12-12",
+    "error_es": "lista de asistencia",
+    "error_en": "attendance sheet"
   }
 ]

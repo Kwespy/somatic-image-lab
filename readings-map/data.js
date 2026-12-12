@@ -955,5 +955,23 @@ export const readings = [
       "intro": "A photograph can show harm that others need to know about. But showing it again may also humiliate the person pictured. How do we decide what to do with it?"
     },
     "auto": true
+  },
+  {
+    "id": "057",
+    "author": "Hito Steyerl",
+    "slug": "057-hito-steyerl-museum-as-factory",
+    "book": {
+      "es": "¿Qué se produce mientras miras una obra?",
+      "en": "What Is Made While You Look at Art?"
+    },
+    "es": {
+      "question": "¿Qué se produce mientras miras una obra?",
+      "intro": "En un museo ves una película. Alguien preparó la sala, instaló las pantallas y mantiene los equipos funcionando. Tú eliges dónde mirar y cuánto tiempo quedarte."
+    },
+    "en": {
+      "question": "What is made while you look at art?",
+      "intro": "You watch a film in a museum. Someone prepared the room, installed the screens, and keeps the equipment running. You choose where to look and how long to stay."
+    },
+    "auto": true
   }
 ];
