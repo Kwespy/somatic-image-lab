@@ -568,5 +568,15 @@
     "date": "2026-12-12",
     "error_es": "lista de asistencia",
     "error_en": "attendance sheet"
+  },
+  {
+    "number": 58,
+    "slug": "058-claire-bishop-delegated-performance-image",
+    "author": "Claire Bishop",
+    "title_es": "¿Quién decide cómo aparecen las personas en la foto de una obra?",
+    "title_en": "Who Decides How People Appear in a Photo of an Artwork?",
+    "date": "2026-12-12",
+    "error_es": "doble de riesgo",
+    "error_en": "stunt double"
   }
 ]

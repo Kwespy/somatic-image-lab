@@ -973,5 +973,23 @@ export const readings = [
       "intro": "You watch a film in a museum. Someone prepared the room, installed the screens, and keeps the equipment running. You choose where to look and how long to stay."
     },
     "auto": true
+  },
+  {
+    "id": "058",
+    "author": "Claire Bishop",
+    "slug": "058-claire-bishop-delegated-performance-image",
+    "book": {
+      "es": "¿Quién decide cómo aparecen las personas en la foto de una obra?",
+      "en": "Who Decides How People Appear in a Photo of an Artwork?"
+    },
+    "es": {
+      "question": "¿Quién decide cómo aparecen las personas en la foto de una obra?",
+      "intro": "Vemos una fotografía de un equipo de fútbol. Los jugadores hicieron la acción, pero un artista organizó la obra y eligió las palabras que llevan en sus camisetas."
+    },
+    "en": {
+      "question": "Who decides how people appear in a photo of an artwork?",
+      "intro": "We see a photo of a football team. The players took part in the action, but an artist set up the work and chose the words on their shirts. The photo can keep circulating long after the match."
+    },
+    "auto": true
   }
 ];

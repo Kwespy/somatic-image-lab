@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "058",
+    "slug": "058-claire-bishop-delegated-performance-image",
+    "question": {
+      "es": "¿Quién decide cómo aparecen las personas en la foto de una obra?",
+      "en": "Who decides how people appear in a photo of an artwork?"
+    },
+    "author": "Claire Bishop",
+    "book": {
+      "es": "¿Quién decide cómo aparecen las personas en la foto de una obra?",
+      "en": "Who Decides How People Appear in a Photo of an Artwork?"
+    }
+  },
+  {
     "id": "057",
     "slug": "057-hito-steyerl-museum-as-factory",
     "question": {
