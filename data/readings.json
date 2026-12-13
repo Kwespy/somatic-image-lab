@@ -578,5 +578,15 @@
     "date": "2026-12-12",
     "error_es": "doble de riesgo",
     "error_en": "stunt double"
+  },
+  {
+    "number": 59,
+    "slug": "059-lev-manovich-database-and-narrative",
+    "author": "Lev Manovich",
+    "title_es": "¿Pueden dos fotos sin retocar contar algo que nunca pasó?",
+    "title_en": "Can two unedited photos tell a story that never happened?",
+    "date": "2026-12-13",
+    "error_es": "joystick",
+    "error_en": "joystick"
   }
 ]

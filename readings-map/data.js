@@ -991,5 +991,23 @@ export const readings = [
       "intro": "We see a photo of a football team. The players took part in the action, but an artist set up the work and chose the words on their shirts. The photo can keep circulating long after the match."
     },
     "auto": true
+  },
+  {
+    "id": "059",
+    "author": "Lev Manovich",
+    "slug": "059-lev-manovich-database-and-narrative",
+    "book": {
+      "es": "¿Pueden dos fotos sin retocar contar algo que nunca pasó?",
+      "en": "Can two unedited photos tell a story that never happened?"
+    },
+    "es": {
+      "question": "¿Pueden dos fotos sin retocar contar algo que nunca pasó?",
+      "intro": "Imagina que te llegan dos fotografías al teléfono. En la primera ves decenas de pájaros azules pintados en el muro de una escuela. En la segunda, una mujer pasa un rodillo con pintura blanca por ese mismo muro."
+    },
+    "en": {
+      "question": "Can two unedited photos tell a story that never happened?",
+      "intro": "Imagine you get two photos on your phone. The first shows dozens of blue birds painted on a school wall. In the second, a woman runs a roller covered in white paint over that same wall."
+    },
+    "auto": true
   }
 ];

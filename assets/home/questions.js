@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "059",
+    "slug": "059-lev-manovich-database-and-narrative",
+    "question": {
+      "es": "¿Pueden dos fotos sin retocar contar algo que nunca pasó?",
+      "en": "Can two unedited photos tell a story that never happened?"
+    },
+    "author": "Lev Manovich",
+    "book": {
+      "es": "¿Pueden dos fotos sin retocar contar algo que nunca pasó?",
+      "en": "Can two unedited photos tell a story that never happened?"
+    }
+  },
+  {
     "id": "058",
     "slug": "058-claire-bishop-delegated-performance-image",
     "question": {
