@@ -588,5 +588,15 @@
     "date": "2026-12-13",
     "error_es": "joystick",
     "error_en": "joystick"
+  },
+  {
+    "number": 60,
+    "slug": "060-jonathan-crary-afterimage",
+    "author": "Jonathan Crary",
+    "title_es": "¿Puedes ver un color que no está en la fotografía?",
+    "title_en": "Can you see a color that isn’t in the photo?",
+    "date": "2026-12-14",
+    "error_es": "subasta",
+    "error_en": "auction"
   }
 ]

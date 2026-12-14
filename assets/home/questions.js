@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "060",
+    "slug": "060-jonathan-crary-afterimage",
+    "question": {
+      "es": "¿Puedes ver un color que no está en la fotografía?",
+      "en": "Can you see a color that isn’t in the photo?"
+    },
+    "author": "Jonathan Crary",
+    "book": {
+      "es": "Techniques of the Observer",
+      "en": "Techniques of the Observer"
+    }
+  },
+  {
     "id": "059",
     "slug": "059-lev-manovich-database-and-narrative",
     "question": {

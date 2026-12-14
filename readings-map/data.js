@@ -1009,5 +1009,23 @@ export const readings = [
       "intro": "Imagine you get two photos on your phone. The first shows dozens of blue birds painted on a school wall. In the second, a woman runs a roller covered in white paint over that same wall."
     },
     "auto": true
+  },
+  {
+    "id": "060",
+    "author": "Jonathan Crary",
+    "slug": "060-jonathan-crary-afterimage",
+    "book": {
+      "es": "Techniques of the Observer",
+      "en": "Techniques of the Observer"
+    },
+    "es": {
+      "question": "¿Puedes ver un color que no está en la fotografía?",
+      "intro": "Imagina que estás mirando una fotografía en blanco y negro. De repente, sobre la camisa blanca de una persona aparece una pequeña mancha verde."
+    },
+    "en": {
+      "question": "Can you see a color that isn’t in the photo?",
+      "intro": "Imagine looking at a black-and-white photo. Suddenly, you see a small green spot on someone’s white shirt."
+    },
+    "auto": true
   }
 ];
