@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "061",
+    "slug": "061-john-berger-advertising-and-envy",
+    "question": {
+      "es": "¿Alguna vez has sentido envidia de una foto tuya?",
+      "en": "Have you ever felt jealous of yourself in a photo?"
+    },
+    "author": "John Berger",
+    "book": {
+      "es": "Modos de ver",
+      "en": "Ways of Seeing"
+    }
+  },
+  {
     "id": "060",
     "slug": "060-jonathan-crary-afterimage",
     "question": {

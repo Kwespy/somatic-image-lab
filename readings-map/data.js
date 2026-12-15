@@ -1027,5 +1027,23 @@ export const readings = [
       "intro": "Imagine looking at a black-and-white photo. Suddenly, you see a small green spot on someone’s white shirt."
     },
     "auto": true
+  },
+  {
+    "id": "061",
+    "author": "John Berger",
+    "slug": "061-john-berger-advertising-and-envy",
+    "book": {
+      "es": "Modos de ver",
+      "en": "Ways of Seeing"
+    },
+    "es": {
+      "question": "¿Alguna vez has sentido envidia de una foto tuya?",
+      "intro": "Vas en el bus camino a una entrevista de trabajo. En tu teléfono miras una fotografía tuya en una oficina enorme, con vista a toda la ciudad."
+    },
+    "en": {
+      "question": "Have you ever felt jealous of yourself in a photo?",
+      "intro": "You’re on the bus, on your way to a job interview. On your phone, you’re looking at a photo of yourself in a huge office overlooking the city."
+    },
+    "auto": true
   }
 ];

@@ -598,5 +598,15 @@
     "date": "2026-12-14",
     "error_es": "subasta",
     "error_en": "auction"
+  },
+  {
+    "number": 61,
+    "slug": "061-john-berger-advertising-and-envy",
+    "author": "John Berger",
+    "title_es": "¿Alguna vez has sentido envidia de una foto tuya?",
+    "title_en": "Have you ever felt jealous of yourself in a photo?",
+    "date": "2026-12-15",
+    "error_es": "excavadora",
+    "error_en": "excavator"
   }
 ]
