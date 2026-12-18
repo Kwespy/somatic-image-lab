@@ -1015,8 +1015,8 @@ export const readings = [
     "author": "Jonathan Crary",
     "slug": "060-jonathan-crary-afterimage",
     "book": {
-      "es": "Techniques of the Observer",
-      "en": "Techniques of the Observer"
+      "es": "¿Puedes ver un color que no está en la fotografía?",
+      "en": "Can you see a color that isn’t in the photo?"
     },
     "es": {
       "question": "¿Puedes ver un color que no está en la fotografía?",
@@ -1033,8 +1033,8 @@ export const readings = [
     "author": "John Berger",
     "slug": "061-john-berger-advertising-and-envy",
     "book": {
-      "es": "Modos de ver",
-      "en": "Ways of Seeing"
+      "es": "¿Alguna vez has sentido envidia de una foto tuya?",
+      "en": "Have you ever felt jealous of yourself in a photo?"
     },
     "es": {
       "question": "¿Alguna vez has sentido envidia de una foto tuya?",
@@ -1043,6 +1043,24 @@ export const readings = [
     "en": {
       "question": "Have you ever felt jealous of yourself in a photo?",
       "intro": "You’re on the bus, on your way to a job interview. On your phone, you’re looking at a photo of yourself in a huge office overlooking the city."
+    },
+    "auto": true
+  },
+  {
+    "id": "062",
+    "author": "Susan Sontag",
+    "slug": "062-susan-sontag-photographic-selection",
+    "book": {
+      "es": "¿Por qué no publicaron la foto en la que sonreías?",
+      "en": "Why didn’t they publish the photo of you smiling?"
+    },
+    "es": {
+      "question": "¿Por qué no publicaron la foto en la que sonreías?",
+      "intro": "Se quemó tu casa. Un bombero te dice que no encuentran a tu perro. Te pones a llorar."
+    },
+    "en": {
+      "question": "Why didn’t they publish the photo of you smiling?",
+      "intro": "Your house has burned down. A firefighter tells you they can’t find your dog. You start to cry."
     },
     "auto": true
   }

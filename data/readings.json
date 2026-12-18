@@ -608,5 +608,15 @@
     "date": "2026-12-15",
     "error_es": "excavadora",
     "error_en": "excavator"
+  },
+  {
+    "number": 62,
+    "slug": "062-susan-sontag-photographic-selection",
+    "author": "Susan Sontag",
+    "title_es": "¿Por qué no publicaron la foto en la que sonreías?",
+    "title_en": "Why didn’t they publish the photo of you smiling?",
+    "date": "2026-12-18",
+    "error_es": "tazón chino",
+    "error_en": "Chinese bowl"
   }
 ]

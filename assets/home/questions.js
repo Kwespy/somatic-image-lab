@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "062",
+    "slug": "062-susan-sontag-photographic-selection",
+    "question": {
+      "es": "¿Por qué no publicaron la foto en la que sonreías?",
+      "en": "Why didn’t they publish the photo of you smiling?"
+    },
+    "author": "Susan Sontag",
+    "book": {
+      "es": "¿Por qué no publicaron la foto en la que sonreías?",
+      "en": "Why didn’t they publish the photo of you smiling?"
+    }
+  },
+  {
     "id": "061",
     "slug": "061-john-berger-advertising-and-envy",
     "question": {
@@ -9,8 +22,8 @@ export const questions = [
     },
     "author": "John Berger",
     "book": {
-      "es": "Modos de ver",
-      "en": "Ways of Seeing"
+      "es": "¿Alguna vez has sentido envidia de una foto tuya?",
+      "en": "Have you ever felt jealous of yourself in a photo?"
     }
   },
   {
@@ -22,8 +35,8 @@ export const questions = [
     },
     "author": "Jonathan Crary",
     "book": {
-      "es": "Techniques of the Observer",
-      "en": "Techniques of the Observer"
+      "es": "¿Puedes ver un color que no está en la fotografía?",
+      "en": "Can you see a color that isn’t in the photo?"
     }
   },
   {
