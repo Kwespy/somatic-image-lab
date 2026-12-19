@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "064",
+    "slug": "064-john-berger-ownership-and-image",
+    "question": {
+      "es": "¿Por qué te sacaste una foto con ese auto?",
+      "en": "Why did you take a photo with that car?"
+    },
+    "author": "John Berger",
+    "book": {
+      "es": "¿Por qué te sacaste una foto con ese auto?",
+      "en": "Why did you take a photo with that car?"
+    }
+  },
+  {
     "id": "063",
     "slug": "063-lev-manovich-navigable-space",
     "question": {

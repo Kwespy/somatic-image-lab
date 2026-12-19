@@ -1081,5 +1081,23 @@ export const readings = [
       "intro": "You’re looking for a place to live. You find an apartment you like and it comes with a 360° virtual tour."
     },
     "auto": true
+  },
+  {
+    "id": "064",
+    "author": "John Berger",
+    "slug": "064-john-berger-ownership-and-image",
+    "book": {
+      "es": "¿Por qué te sacaste una foto con ese auto?",
+      "en": "Why did you take a photo with that car?"
+    },
+    "es": {
+      "question": "¿Por qué te sacaste una foto con ese auto?",
+      "intro": "Estás caminando por la calle y encuentras un Ferrari estacionado."
+    },
+    "en": {
+      "question": "Why did you take a photo with that car?",
+      "intro": "You’re walking down the street when you spot a parked Ferrari."
+    },
+    "auto": true
   }
 ];

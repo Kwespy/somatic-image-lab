@@ -628,5 +628,15 @@
     "date": "2026-12-19",
     "error_es": "levadura",
     "error_en": "yeast"
+  },
+  {
+    "number": 64,
+    "slug": "064-john-berger-ownership-and-image",
+    "author": "John Berger",
+    "title_es": "¿Por qué te sacaste una foto con ese auto?",
+    "title_en": "Why did you take a photo with that car?",
+    "date": "2026-12-19",
+    "error_es": "polen",
+    "error_en": "pollen"
   }
 ]
