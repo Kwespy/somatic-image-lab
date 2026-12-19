@@ -618,5 +618,15 @@
     "date": "2026-12-18",
     "error_es": "tazón chino",
     "error_en": "Chinese bowl"
+  },
+  {
+    "number": 63,
+    "slug": "063-lev-manovich-navigable-space",
+    "author": "Lev Manovich",
+    "title_es": "¿Cómo entraste a esa casa?",
+    "title_en": "How did you get into that house?",
+    "date": "2026-12-19",
+    "error_es": "levadura",
+    "error_en": "yeast"
   }
 ]

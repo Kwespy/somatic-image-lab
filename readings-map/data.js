@@ -1063,5 +1063,23 @@ export const readings = [
       "intro": "Your house has burned down. A firefighter tells you they can’t find your dog. You start to cry."
     },
     "auto": true
+  },
+  {
+    "id": "063",
+    "author": "Lev Manovich",
+    "slug": "063-lev-manovich-navigable-space",
+    "book": {
+      "es": "¿Cómo entraste a esa casa?",
+      "en": "How did you get into that house?"
+    },
+    "es": {
+      "question": "¿Cómo entraste a esa casa?",
+      "intro": "Estás buscando un departamento para vivir. Encuentras uno que te gusta. Tiene una visita virtual en 360°."
+    },
+    "en": {
+      "question": "How did you get into that house?",
+      "intro": "You’re looking for a place to live. You find an apartment you like and it comes with a 360° virtual tour."
+    },
+    "auto": true
   }
 ];

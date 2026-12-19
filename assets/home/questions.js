@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "063",
+    "slug": "063-lev-manovich-navigable-space",
+    "question": {
+      "es": "¿Cómo entraste a esa casa?",
+      "en": "How did you get into that house?"
+    },
+    "author": "Lev Manovich",
+    "book": {
+      "es": "¿Cómo entraste a esa casa?",
+      "en": "How did you get into that house?"
+    }
+  },
+  {
     "id": "062",
     "slug": "062-susan-sontag-photographic-selection",
     "question": {
