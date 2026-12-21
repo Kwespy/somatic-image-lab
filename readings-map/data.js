@@ -1099,5 +1099,23 @@ export const readings = [
       "intro": "You’re walking down the street when you spot a parked Ferrari."
     },
     "auto": true
+  },
+  {
+    "id": "065",
+    "author": "Jonathan Crary",
+    "slug": "065-jonathan-crary-binocular-vision",
+    "book": {
+      "es": "¿Cuál de tus dos ojos está equivocado?",
+      "en": "Which of your eyes is wrong?"
+    },
+    "es": {
+      "question": "¿Cuál de tus dos ojos está equivocado?",
+      "intro": "Mantén la pantalla frente a ti. Cierra el ojo izquierdo y coloca el pulgar a medio camino entre tu cara y la pantalla hasta tapar esta letra."
+    },
+    "en": {
+      "question": "Which of your eyes is wrong?",
+      "intro": "Hold the screen in front of you. Close your left eye. Place your thumb halfway between your face and the screen so it covers this letter."
+    },
+    "auto": true
   }
 ];

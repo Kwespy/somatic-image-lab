@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "065",
+    "slug": "065-jonathan-crary-binocular-vision",
+    "question": {
+      "es": "¿Cuál de tus dos ojos está equivocado?",
+      "en": "Which of your eyes is wrong?"
+    },
+    "author": "Jonathan Crary",
+    "book": {
+      "es": "¿Cuál de tus dos ojos está equivocado?",
+      "en": "Which of your eyes is wrong?"
+    }
+  },
+  {
     "id": "064",
     "slug": "064-john-berger-ownership-and-image",
     "question": {

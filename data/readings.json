@@ -638,5 +638,15 @@
     "date": "2026-12-19",
     "error_es": "polen",
     "error_en": "pollen"
+  },
+  {
+    "number": 65,
+    "slug": "065-jonathan-crary-binocular-vision",
+    "author": "Jonathan Crary",
+    "title_es": "¿Cuál de tus dos ojos está equivocado?",
+    "title_en": "Which of your eyes is wrong?",
+    "date": "2026-12-21",
+    "error_es": "goma de borrar",
+    "error_en": "eraser"
   }
 ]
