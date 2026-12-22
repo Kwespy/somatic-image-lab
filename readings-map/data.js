@@ -1117,5 +1117,23 @@ export const readings = [
       "intro": "Hold the screen in front of you. Close your left eye. Place your thumb halfway between your face and the screen so it covers this letter."
     },
     "auto": true
+  },
+  {
+    "id": "066",
+    "author": "Lev Manovich",
+    "slug": "066-lev-manovich-spatial-montage",
+    "book": {
+      "es": "¿De qué color es la alfombra?",
+      "en": "What colour is the rug?"
+    },
+    "es": {
+      "question": "¿De qué color es la alfombra?",
+      "intro": "Estás mirando un reel en Instagram. En la mitad superior de la pantalla, un hombre explica cómo mejorar tu productividad levantándote a las cinco de la mañana."
+    },
+    "en": {
+      "question": "What colour is the rug?",
+      "intro": "You’re watching a reel on Instagram. In the top half of the screen, a man explains how getting up at five in the morning can make you more productive."
+    },
+    "auto": true
   }
 ];

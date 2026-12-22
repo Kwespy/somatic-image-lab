@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "066",
+    "slug": "066-lev-manovich-spatial-montage",
+    "question": {
+      "es": "¿De qué color es la alfombra?",
+      "en": "What colour is the rug?"
+    },
+    "author": "Lev Manovich",
+    "book": {
+      "es": "¿De qué color es la alfombra?",
+      "en": "What colour is the rug?"
+    }
+  },
+  {
     "id": "065",
     "slug": "065-jonathan-crary-binocular-vision",
     "question": {
