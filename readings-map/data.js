@@ -1135,5 +1135,23 @@ export const readings = [
       "intro": "You’re watching a reel on Instagram. In the top half of the screen, a man explains how getting up at five in the morning can make you more productive."
     },
     "auto": true
+  },
+  {
+    "id": "067",
+    "author": "Hito Steyerl",
+    "slug": "067-hito-steyerl-imperceptible-strike",
+    "book": {
+      "es": "¿Nos sacas una foto?",
+      "en": "Could you take our photo?"
+    },
+    "es": {
+      "question": "¿Nos sacas una foto?",
+      "intro": "Imagina que trabajas en las redes sociales de una aerolínea. Acaba de aterrizar el último vuelo de la noche. Seis tripulantes se juntan frente al avión y una de ellas te pasa su teléfono."
+    },
+    "en": {
+      "question": "Could you take our photo?",
+      "intro": "Imagine you run an airline’s social media accounts. The last flight of the night has just landed. Six flight attendants get together in front of the plane. One of them hands you her phone."
+    },
+    "auto": true
   }
 ];

@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "067",
+    "slug": "067-hito-steyerl-imperceptible-strike",
+    "question": {
+      "es": "¿Nos sacas una foto?",
+      "en": "Could you take our photo?"
+    },
+    "author": "Hito Steyerl",
+    "book": {
+      "es": "¿Nos sacas una foto?",
+      "en": "Could you take our photo?"
+    }
+  },
+  {
     "id": "066",
     "slug": "066-lev-manovich-spatial-montage",
     "question": {
