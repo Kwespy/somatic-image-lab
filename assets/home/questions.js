@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "068",
+    "slug": "068-marshall-mcluhan-narcissus-and-the-vote",
+    "question": {
+      "es": "¿Cuál de estos dos videos abrirías primero?",
+      "en": "Which of these two videos would you watch first?"
+    },
+    "author": "Marshall McLuhan",
+    "book": {
+      "es": "¿Cuál de estos dos videos abrirías primero?",
+      "en": "Which of these two videos would you watch first?"
+    }
+  },
+  {
     "id": "067",
     "slug": "067-hito-steyerl-imperceptible-strike",
     "question": {

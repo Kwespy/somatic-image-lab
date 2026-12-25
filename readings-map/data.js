@@ -1153,5 +1153,23 @@ export const readings = [
       "intro": "Imagine you run an airline’s social media accounts. The last flight of the night has just landed. Six flight attendants get together in front of the plane. One of them hands you her phone."
     },
     "auto": true
+  },
+  {
+    "id": "068",
+    "author": "Marshall McLuhan",
+    "slug": "068-marshall-mcluhan-narcissus-and-the-vote",
+    "book": {
+      "es": "¿Cuál de estos dos videos abrirías primero?",
+      "en": "Which of these two videos would you watch first?"
+    },
+    "es": {
+      "question": "¿Cuál de estos dos videos abrirías primero?",
+      "intro": "Estás mirando tu teléfono. Aparecen dos videos grabados en la plaza de tu barrio."
+    },
+    "en": {
+      "question": "Which of these two videos would you watch first?",
+      "intro": "You’re looking at your phone. Two videos pop up. Both were filmed in the square near your home."
+    },
+    "auto": true
   }
 ];

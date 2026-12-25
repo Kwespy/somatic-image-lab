@@ -668,5 +668,15 @@
     "date": "2026-12-23",
     "error_es": "siesta",
     "error_en": "nap"
+  },
+  {
+    "number": 68,
+    "slug": "068-marshall-mcluhan-narcissus-and-the-vote",
+    "author": "Marshall McLuhan",
+    "title_es": "¿Cuál de estos dos videos abrirías primero?",
+    "title_en": "Which of these two videos would you watch first?",
+    "date": "2026-12-25",
+    "error_es": "voto",
+    "error_en": "vote"
   }
 ]
