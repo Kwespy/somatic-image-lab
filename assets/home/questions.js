@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "069",
+    "slug": "069-gisele-freund-can-i-post-this-photo",
+    "question": {
+      "es": "¿Me dejas subir esta foto?",
+      "en": "Can I post this photo?"
+    },
+    "author": "Gisèle Freund",
+    "book": {
+      "es": "¿Me dejas subir esta foto?",
+      "en": "Can I post this photo?"
+    }
+  },
+  {
     "id": "068",
     "slug": "068-marshall-mcluhan-narcissus-and-the-vote",
     "question": {

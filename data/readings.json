@@ -678,5 +678,15 @@
     "date": "2026-12-25",
     "error_es": "voto",
     "error_en": "vote"
+  },
+  {
+    "number": 69,
+    "slug": "069-gisele-freund-can-i-post-this-photo",
+    "author": "Gisèle Freund",
+    "title_es": "¿Me dejas subir esta foto?",
+    "title_en": "Can I post this photo?",
+    "date": "2026-12-27",
+    "error_es": "garantía",
+    "error_en": "warranty"
   }
 ]

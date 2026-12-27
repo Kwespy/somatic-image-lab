@@ -1171,5 +1171,23 @@ export const readings = [
       "intro": "You’re looking at your phone. Two videos pop up. Both were filmed in the square near your home."
     },
     "auto": true
+  },
+  {
+    "id": "069",
+    "author": "Gisèle Freund",
+    "slug": "069-gisele-freund-can-i-post-this-photo",
+    "book": {
+      "es": "¿Me dejas subir esta foto?",
+      "en": "Can I post this photo?"
+    },
+    "es": {
+      "question": "¿Me dejas subir esta foto?",
+      "intro": "Una amiga te manda por WhatsApp una foto de anoche. Están los dos en un bar. Quiere subirla a Instagram."
+    },
+    "en": {
+      "question": "Can I post this photo?",
+      "intro": "A friend sends you a photo on WhatsApp. It’s the two of you at a bar last night. She wants to post it on Instagram."
+    },
+    "auto": true
   }
 ];
