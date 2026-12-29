@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "070",
+    "slug": "070-gisele-freund-how-big-is-this-painting",
+    "question": {
+      "es": "¿Cuánto mide esta pintura?",
+      "en": "How big is this painting?"
+    },
+    "author": "Gisèle Freund",
+    "book": {
+      "es": "¿Cuánto mide esta pintura?",
+      "en": "How big is this painting?"
+    }
+  },
+  {
     "id": "069",
     "slug": "069-gisele-freund-can-i-post-this-photo",
     "question": {

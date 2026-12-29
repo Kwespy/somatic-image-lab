@@ -1189,5 +1189,23 @@ export const readings = [
       "intro": "A friend sends you a photo on WhatsApp. It’s the two of you at a bar last night. She wants to post it on Instagram."
     },
     "auto": true
+  },
+  {
+    "id": "070",
+    "author": "Gisèle Freund",
+    "slug": "070-gisele-freund-how-big-is-this-painting",
+    "book": {
+      "es": "¿Cuánto mide esta pintura?",
+      "en": "How big is this painting?"
+    },
+    "es": {
+      "question": "¿Cuánto mide esta pintura?",
+      "intro": "Estás mirando el Instagram de un artista que acabas de descubrir. Hay una pintura que te gusta particularmente."
+    },
+    "en": {
+      "question": "How big is this painting?",
+      "intro": "You’re looking at the Instagram page of an artist you’ve just discovered. One painting catches your eye."
+    },
+    "auto": true
   }
 ];

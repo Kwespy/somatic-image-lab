@@ -688,5 +688,15 @@
     "date": "2026-12-27",
     "error_es": "garantía",
     "error_en": "warranty"
+  },
+  {
+    "number": 70,
+    "slug": "070-gisele-freund-how-big-is-this-painting",
+    "author": "Gisèle Freund",
+    "title_es": "¿Cuánto mide esta pintura?",
+    "title_en": "How big is this painting?",
+    "date": "2026-12-29",
+    "error_es": "arriendo",
+    "error_en": "rent"
   }
 ]
