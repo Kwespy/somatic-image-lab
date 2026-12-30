@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "071",
+    "slug": "071-john-berger-video-call",
+    "question": {
+      "es": "¿A quién miras cuando haces una videollamada?",
+      "en": "Who do you look at on a video call?"
+    },
+    "author": "John Berger",
+    "book": {
+      "es": "¿A quién miras cuando haces una videollamada?",
+      "en": "Who do you look at on a video call?"
+    }
+  },
+  {
     "id": "070",
     "slug": "070-gisele-freund-how-big-is-this-painting",
     "question": {

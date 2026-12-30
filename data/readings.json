@@ -698,5 +698,15 @@
     "date": "2026-12-29",
     "error_es": "arriendo",
     "error_en": "rent"
+  },
+  {
+    "number": 71,
+    "slug": "071-john-berger-video-call",
+    "author": "John Berger",
+    "title_es": "¿A quién miras cuando haces una videollamada?",
+    "title_en": "Who do you look at on a video call?",
+    "date": "2026-12-30",
+    "error_es": "créditos",
+    "error_en": "credits"
   }
 ]

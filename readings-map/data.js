@@ -1207,5 +1207,23 @@ export const readings = [
       "intro": "You’re looking at the Instagram page of an artist you’ve just discovered. One painting catches your eye."
     },
     "auto": true
+  },
+  {
+    "id": "071",
+    "author": "John Berger",
+    "slug": "071-john-berger-video-call",
+    "book": {
+      "es": "¿A quién miras cuando haces una videollamada?",
+      "en": "Who do you look at on a video call?"
+    },
+    "es": {
+      "question": "¿A quién miras cuando haces una videollamada?",
+      "intro": "Estás hablando con alguien por videollamada. En la pantalla aparecen dos personas. La otra persona y tú."
+    },
+    "en": {
+      "question": "Who do you look at on a video call?",
+      "intro": "You’re talking to someone on a video call. There are two people on your screen. The other person and you."
+    },
+    "auto": true
   }
 ];
