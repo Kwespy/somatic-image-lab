@@ -1,6 +1,19 @@
 // Generado por scripts/add_post.py desde los readings publicados.
 export const questions = [
   {
+    "id": "072",
+    "slug": "072-maurice-halbwachs-photo-of-a-stranger",
+    "question": {
+      "es": "¿Alguna vez has reconocido a alguien en la fotografía de un desconocido?",
+      "en": "Have you ever recognized someone in a photo of a stranger?"
+    },
+    "author": "Maurice Halbwachs",
+    "book": {
+      "es": "¿Alguna vez has reconocido a alguien en la fotografía de un desconocido?",
+      "en": "Have you ever recognized someone in a photo of a stranger?"
+    }
+  },
+  {
     "id": "071",
     "slug": "071-john-berger-video-call",
     "question": {

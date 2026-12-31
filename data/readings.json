@@ -708,5 +708,15 @@
     "date": "2026-12-30",
     "error_es": "créditos",
     "error_en": "credits"
+  },
+  {
+    "number": 72,
+    "slug": "072-maurice-halbwachs-photo-of-a-stranger",
+    "author": "Maurice Halbwachs",
+    "title_es": "¿Alguna vez has reconocido a alguien en la fotografía de un desconocido?",
+    "title_en": "Have you ever recognized someone in a photo of a stranger?",
+    "date": "2026-12-31",
+    "error_es": "regalías",
+    "error_en": "royalties"
   }
 ]

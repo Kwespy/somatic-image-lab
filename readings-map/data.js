@@ -1225,5 +1225,23 @@ export const readings = [
       "intro": "You’re talking to someone on a video call. There are two people on your screen. The other person and you."
     },
     "auto": true
+  },
+  {
+    "id": "072",
+    "author": "Maurice Halbwachs",
+    "slug": "072-maurice-halbwachs-photo-of-a-stranger",
+    "book": {
+      "es": "¿Alguna vez has reconocido a alguien en la fotografía de un desconocido?",
+      "en": "Have you ever recognized someone in a photo of a stranger?"
+    },
+    "es": {
+      "question": "¿Alguna vez has reconocido a alguien en la fotografía de un desconocido?",
+      "intro": "Estás mirando una fotografía en Instagram. Una mujer trabaja junto a la ventana de una cocina.Nunca la has visto.Pero reconoces el delantal. O, mejor dicho, reconoces a alguien que usaba uno igual."
+    },
+    "en": {
+      "question": "Have you ever recognized someone in a photo of a stranger?",
+      "intro": "You’re scrolling through Instagram. In one photo, a woman is working by a kitchen window.You’ve never seen her before.But you recognize the apron. Or rather, you remember someone who wore one just like it."
+    },
+    "auto": true
   }
 ];
